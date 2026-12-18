@@ -204,6 +204,11 @@ func _build_facility() -> void:
 	_add_box("Security gate left frame", Vector3(0.18, 3.35, 0.24), Vector3(-1.18, 1.65, GATE_Z), dark, false)
 	_add_box("Security gate right frame", Vector3(0.18, 3.35, 0.24), Vector3(1.18, 1.65, GATE_Z), dark, false)
 	_add_box("Security gate top frame", Vector3(2.55, 0.22, 0.24), Vector3(0, 3.22, GATE_Z), dark, false)
+	# Compact access hardware integrated into the gate frame.
+	_add_box("Gate left status housing", Vector3(0.30, 0.42, 0.12), Vector3(-1.18, 2.78, GATE_Z + 0.18), dark, false)
+	_add_box("Gate right status housing", Vector3(0.30, 0.42, 0.12), Vector3(1.18, 2.78, GATE_Z + 0.18), dark, false)
+	_add_box("Gate left status lens", Vector3(0.10, 0.10, 0.035), Vector3(-1.18, 2.86, GATE_Z + 0.105), _emission_material(Color(0.12, 0.62, 0.40)), false)
+	_add_box("Gate right status lens", Vector3(0.10, 0.10, 0.035), Vector3(1.18, 2.86, GATE_Z + 0.105), _emission_material(Color(0.12, 0.62, 0.40)), false)
 	_create_security_gate(metal, dark)
 
 	_add_sign("SECTOR 01  //  ACCESS CORRIDOR", Vector3(0, 3.05, -ROOM_DEPTH / 2.0 + 0.24), 0.24)
@@ -477,6 +482,22 @@ func _make_gate_leaf(leaf_name: String, leaf_position: Vector3, metal: Material,
 	inset.material_override = dark
 	inset.position = Vector3(0, 0, -0.095)
 	body.add_child(inset)
+	# Pressed reinforcing ribs and a lower service seam on each sliding leaf.
+	for y in [-0.88, 0.0, 0.88]:
+		var rib := MeshInstance3D.new()
+		var rib_mesh := BoxMesh.new()
+		rib_mesh.size = Vector3(0.88, 0.045, 0.035)
+		rib.mesh = rib_mesh
+		rib.material_override = dark
+		rib.position = Vector3(0, y, -0.112)
+		body.add_child(rib)
+	var lower_seam := MeshInstance3D.new()
+	var seam_mesh := BoxMesh.new()
+	seam_mesh.size = Vector3(0.88, 0.018, 0.04)
+	lower_seam.mesh = seam_mesh
+	lower_seam.material_override = dark
+	lower_seam.position = Vector3(0, -1.18, -0.115)
+	body.add_child(lower_seam)
 	return body
 
 func _build_extension() -> void:
@@ -490,6 +511,19 @@ func _build_extension() -> void:
 	_add_box("Beyond gate ceiling", Vector3(CORRIDOR_WIDTH, 0.3, 22.0), Vector3(0, WALL_HEIGHT, floor_z), ceiling)
 	_add_box("Beyond gate west wall", Vector3(0.3, WALL_HEIGHT, 22.0), Vector3(-CORRIDOR_WIDTH / 2.0, WALL_HEIGHT / 2.0, floor_z), wall)
 	_add_box("Beyond gate east wall", Vector3(0.3, WALL_HEIGHT, 22.0), Vector3(CORRIDOR_WIDTH / 2.0, WALL_HEIGHT / 2.0, floor_z), wall)
+	# Service infrastructure in the post-checkpoint corridor.
+	for z in [-34.0, -40.0, -46.0, -52.0]:
+		_add_box("Post gate floor expansion joint", Vector3(4.0, 0.012, 0.025), Vector3(0, 0.008, z), trim, false)
+		_add_box("Post gate west wall panel surround", Vector3(0.10, 1.15, 0.92), Vector3(-1.92, 1.82, z), dark, false)
+		_add_box("Post gate west wall panel face", Vector3(0.035, 0.98, 0.76), Vector3(-1.855, 1.82, z), metal, false)
+		_add_box("Post gate east wall panel surround", Vector3(0.10, 1.15, 0.92), Vector3(1.92, 1.82, z), dark, false)
+		_add_box("Post gate east wall panel face", Vector3(0.035, 0.98, 0.76), Vector3(1.855, 1.82, z), metal, false)
+		_add_box("Post gate panel status lamp", Vector3(0.035, 0.08, 0.08), Vector3(-1.825, 2.12, z - 0.28), _emission_material(Color(0.12, 0.62, 0.42)), false)
+		_add_box("Post gate panel status lamp", Vector3(0.035, 0.08, 0.08), Vector3(1.825, 2.12, z - 0.28), _emission_material(Color(0.12, 0.62, 0.42)), false)
+	_add_box("Post gate west ceiling service rail", Vector3(0.10, 0.12, 20.0), Vector3(-1.35, 3.70, -42.0), trim, false)
+	_add_box("Post gate east ceiling service rail", Vector3(0.10, 0.12, 20.0), Vector3(1.35, 3.70, -42.0), trim, false)
+	for z in [-35.0, -39.0, -43.0, -47.0, -51.0]:
+		_add_box("Post gate service rail hanger", Vector3(2.8, 0.08, 0.08), Vector3(0, 3.58, z), metal, false)
 	# A wider observation / processing room at the end of the new corridor.
 	var room_z := -58.0
 	_add_box("Control room floor", Vector3(12.0, 0.3, 12.0), Vector3(0, -0.15, room_z), floor_mat)
@@ -534,6 +568,25 @@ func _build_extension() -> void:
 			_add_box("Control room wall panel seam", Vector3(0.018, 2.95, 0.018), Vector3(x, 1.95, z), trim, false)
 	_add_box("Control room west wall service plinth", Vector3(0.08, 0.22, 11.4), Vector3(-5.78, 0.20, room_z), trim, false)
 	_add_box("Control room east wall service plinth", Vector3(0.08, 0.22, 11.4), Vector3(5.78, 0.20, room_z), trim, false)
+	# Equipment cabinet against the north wall: enclosure, door, display and vents.
+	_add_box("Control room equipment rack", Vector3(1.18, 2.35, 0.72), Vector3(4.45, 1.175, room_z - 5.25), dark, false)
+	_add_box("Equipment rack front door", Vector3(1.04, 2.18, 0.045), Vector3(4.45, 1.175, room_z - 4.875), metal, false)
+	_add_box("Equipment rack upper display", Vector3(0.62, 0.20, 0.025), Vector3(4.45, 2.02, room_z - 4.845), _emission_material(Color(0.10, 0.42, 0.38)), false)
+	for y in [1.68, 1.48, 1.28, 1.08, 0.88]:
+		_add_box("Equipment rack ventilation slot", Vector3(0.72, 0.035, 0.025), Vector3(4.45, y, room_z - 4.842), dark, false)
+	_add_box("Equipment rack handle", Vector3(0.045, 0.42, 0.035), Vector3(4.88, 1.18, room_z - 4.84), trim, false)
+	_add_box("Equipment rack base plinth", Vector3(1.24, 0.12, 0.76), Vector3(4.45, 0.08, room_z - 5.25), trim, false)
+	_add_box("Rack vertical cable trunk", Vector3(0.18, 2.55, 0.18), Vector3(5.25, 2.0, room_z - 5.62), metal, false)
+	_add_box("Rack cable entry cover", Vector3(0.28, 0.16, 0.25), Vector3(5.25, 0.62, room_z - 5.62), dark, false)
+	# Narrow inspection bench opposite the main control desk.
+	_add_box("Inspection bench top", Vector3(2.1, 0.10, 0.72), Vector3(2.75, 0.92, room_z + 2.6), trim, false)
+	_add_box("Inspection bench pedestal", Vector3(0.18, 0.86, 0.18), Vector3(2.75, 0.45, room_z + 2.6), metal, false)
+	_add_box("Inspection bench lower shelf", Vector3(1.82, 0.06, 0.56), Vector3(2.75, 0.34, room_z + 2.6), dark, false)
+	# Utility enclosures flank the room entrance.
+	_add_box("Control room west utility box", Vector3(0.10, 0.72, 0.62), Vector3(-5.78, 1.72, room_z + 4.65), dark, false)
+	_add_box("Control room east utility box", Vector3(0.10, 0.72, 0.62), Vector3(5.78, 1.72, room_z + 4.65), dark, false)
+	_add_box("Control room west utility indicator", Vector3(0.035, 0.07, 0.07), Vector3(-5.715, 1.92, room_z + 4.45), _emission_material(Color(0.12, 0.62, 0.42)), false)
+	_add_box("Control room east utility indicator", Vector3(0.035, 0.07, 0.07), Vector3(5.715, 1.92, room_z + 4.45), _emission_material(Color(0.12, 0.62, 0.42)), false)
 
 func _build_alarm_system() -> void:
 	# Coverage is distributed through every built space: the main room,
