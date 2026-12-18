@@ -89,8 +89,9 @@ func _build_environment() -> void:
 	env.glow_intensity = 0.22
 	env.glow_bloom = 0.08
 	env.fog_enabled = true
+	env.fog_mode = Environment.FOG_MODE_DEPTH
 	env.fog_light_color = Color(0.24, 0.29, 0.34)
-	env.fog_density = 0.0035
+	env.fog_density = 0.16
 	env.fog_sky_affect = 0.0
 	env.fog_depth_begin = 10.0
 	env.fog_depth_end = 72.0
