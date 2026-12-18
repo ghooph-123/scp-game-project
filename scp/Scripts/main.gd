@@ -145,6 +145,12 @@ func _build_facility() -> void:
 		_add_box("Wall upper trim", Vector3(0.09, 0.12, 17.5), Vector3(x, 3.48, 0), metal, false)
 	for z in [-7.8, -4.0, 0.0, 4.0, 7.8]:
 		_add_box("Ceiling structural crossbeam", Vector3(13.7, 0.13, 0.16), Vector3(0, 3.78, z), trim, false)
+	# Subtle construction joints in the floor and wall panel system.
+	for z in [-6.0, 0.0, 6.0]:
+		_add_box("Main room floor expansion joint", Vector3(13.2, 0.012, 0.025), Vector3(0, 0.008, z), dark, false)
+	for z in [-5.0, 0.0, 5.0]:
+		for x in [-6.82, 6.82]:
+			_add_box("Main room wall panel joint", Vector3(0.018, 2.85, 0.018), Vector3(x, 1.95, z), trim, false)
 	_add_box("Corridor floor center marking", Vector3(0.045, 0.018, 20.8), Vector3(0, 0.012, -19.0), _emission_material(Color(0.35, 0.48, 0.52)), false)
 	for x in [-1.86, 1.86]:
 		_add_box("Corridor floor safety stripe", Vector3(0.08, 0.025, 20.5), Vector3(x, 0.018, -19.0), _material(Color(0.72, 0.58, 0.24), 0.72), false)
@@ -171,6 +177,9 @@ func _build_facility() -> void:
 	_add_box("East wall cable raceway", Vector3(0.13, 0.16, 16.8), Vector3(6.63, 3.05, 0), dark, false)
 	_add_box("Corridor west conduit", Vector3(0.11, 0.12, 20.2), Vector3(-1.92, 3.08, -19.0), trim, false)
 	_add_box("Corridor east conduit", Vector3(0.11, 0.12, 20.2), Vector3(1.92, 3.08, -19.0), trim, false)
+	for z in [-25.0, -21.0, -17.0, -13.0]:
+		_add_box("West conduit clamp", Vector3(0.16, 0.20, 0.10), Vector3(-1.92, 3.08, z), metal, false)
+		_add_box("East conduit clamp", Vector3(0.16, 0.20, 0.10), Vector3(1.92, 3.08, z), metal, false)
 
 	# Practical luminaires with shadows and restrained cool-white light.
 	for z in [-6.0, 0.0, 6.0]:
@@ -181,6 +190,14 @@ func _build_facility() -> void:
 		_add_box("Corridor light housing", Vector3(1.95, 0.12, 0.78), Vector3(0, 3.78, z), dark, false)
 		_add_box("Corridor light diffuser", Vector3(1.62, 0.035, 0.48), Vector3(0, 3.70, z), light_mat, false)
 		_add_light(Vector3(0, 3.42, z), 1.05, 7.0)
+	# Repeated structural ribs and floor joints give the passage a measured rhythm.
+	for z in [-10.0, -16.0, -22.0, -28.0]:
+		for x in [-2.02, 2.02]:
+			_add_box("Corridor wall structural rib", Vector3(0.075, 3.55, 0.12), Vector3(x, 1.92, z), metal, false)
+		_add_box("Corridor floor expansion joint", Vector3(4.0, 0.012, 0.025), Vector3(0, 0.008, z), dark, false)
+	# Small brackets visibly support the existing overhead cable route.
+	for z in [-11.0, -15.0, -19.0, -23.0, -27.0]:
+		_add_box("Corridor cable tray hanger", Vector3(0.08, 0.16, 0.10), Vector3(1.28, 3.42, z), trim, false)
 
 	# Door frame: side posts and top lintel only. The previous solid box covered
 	# the moving panels completely, making their animation invisible.
@@ -486,7 +503,12 @@ func _build_extension() -> void:
 	# Visible industrial details make the new space readable.
 	_add_box("Control desk base", Vector3(3.8, 1.0, 1.0), Vector3(-2.6, 0.5, room_z - 1.8), trim)
 	_add_box("Control desk top", Vector3(4.0, 0.12, 1.15), Vector3(-2.6, 1.06, room_z - 1.8), _material(Color(0.35, 0.39, 0.4), 0.45))
-	_add_box("Terminal screen", Vector3(1.2, 0.8, 0.08), Vector3(-2.6, 1.55, room_z - 2.1), _emission_material(Color(0.12, 0.55, 0.48)), false)
+	for x in [-4.0, -1.2]:
+		_add_box("Control desk support foot", Vector3(0.12, 0.22, 0.82), Vector3(x, 0.11, room_z - 1.8), metal, false)
+	_add_box("Terminal monitor housing", Vector3(1.34, 0.94, 0.12), Vector3(-2.6, 1.55, room_z - 2.14), trim, false)
+	_add_box("Terminal screen", Vector3(1.2, 0.8, 0.035), Vector3(-2.6, 1.55, room_z - 2.065), _emission_material(Color(0.12, 0.55, 0.48)), false)
+	_add_box("Desk cable outlet", Vector3(0.24, 0.035, 0.18), Vector3(-2.6, 1.135, room_z - 1.8), dark, false)
+	_add_box("Control room floor cable channel", Vector3(0.12, 0.025, 3.4), Vector3(-2.6, 0.018, room_z + 0.55), dark, false)
 	# Full wall-mounted enclosure: broad grey backplate plus a smaller control face.
 	_add_box("Auxiliary panel grey enclosure", Vector3(1.55, 1.12, 0.16), Vector3(5.78, 1.78, room_z), _material(Color(0.34, 0.37, 0.38), 0.48), false, Vector3(0, deg_to_rad(90.0), 0))
 	_add_box("Auxiliary power reset panel", Vector3(0.92, 0.70, 0.07), Vector3(5.675, 1.78, room_z), _material(Color(0.075, 0.095, 0.10), 0.38), false, Vector3(0, deg_to_rad(90.0), 0))
@@ -505,6 +527,12 @@ func _build_extension() -> void:
 	for x in [-3.5, 0.0, 3.5]:
 		_add_box("Control room light panel", Vector3(1.7, 0.045, 0.55), Vector3(x, WALL_HEIGHT - 0.18, room_z), _emission_material(Color(0.72, 0.82, 0.9)), false)
 		_add_light(Vector3(x, 3.4, room_z), 1.2, 8.0)
+	# Consistent wall seams and service plinths finish the room without clutter.
+	for z in [room_z - 3.8, room_z - 1.0, room_z + 1.8, room_z + 4.6]:
+		for x in [-5.82, 5.82]:
+			_add_box("Control room wall panel seam", Vector3(0.018, 2.95, 0.018), Vector3(x, 1.95, z), trim, false)
+	_add_box("Control room west wall service plinth", Vector3(0.08, 0.22, 11.4), Vector3(-5.78, 0.20, room_z), trim, false)
+	_add_box("Control room east wall service plinth", Vector3(0.08, 0.22, 11.4), Vector3(5.78, 0.20, room_z), trim, false)
 
 func _build_alarm_system() -> void:
 	# Coverage is distributed through every built space: the main room,
