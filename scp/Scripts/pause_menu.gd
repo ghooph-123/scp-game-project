@@ -46,7 +46,7 @@ func _build_interface() -> void:
 	panel.add_child(stack)
 
 	var eyebrow := Label.new()
-	eyebrow.text = "SITE-██  /  SECURITY SYSTEMS"
+	eyebrow.text = "SITE-■■  /  SECURITY SYSTEMS"
 	eyebrow.add_theme_font_size_override("font_size", 13)
 	eyebrow.add_theme_color_override("font_color", Color(0.42, 0.68, 0.66))
 	stack.add_child(eyebrow)
