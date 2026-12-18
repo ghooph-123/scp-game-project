@@ -47,6 +47,7 @@ func _ready() -> void:
 	_build_environment()
 	_build_facility()
 	_build_extension()
+	_build_auxiliary_room()
 	_build_alarm_system()
 	_build_keycard()
 	_build_hud()
@@ -589,6 +590,51 @@ func _build_extension() -> void:
 	_add_box("Control room east utility box", Vector3(0.10, 0.72, 0.62), Vector3(5.78, 1.72, room_z + 4.65), dark, false)
 	_add_box("Control room west utility indicator", Vector3(0.035, 0.07, 0.07), Vector3(-5.715, 1.92, room_z + 4.45), _emission_material(Color(0.12, 0.62, 0.42)), false)
 	_add_box("Control room east utility indicator", Vector3(0.035, 0.07, 0.07), Vector3(5.715, 1.92, room_z + 4.45), _emission_material(Color(0.12, 0.62, 0.42)), false)
+
+func _build_auxiliary_room() -> void:
+	# A separate electrical service room branches off the control room.
+	# Its doorway is aligned with the opening cut into the control-room east wall.
+	var wall := _procedural_material(0)
+	var floor_mat := _procedural_material(1)
+	var ceiling := _procedural_material(2)
+	var dark := _material(Color(0.025, 0.035, 0.043), 0.48)
+	var metal := _procedural_material(3)
+	var room_center := Vector3(12.5, 0.0, -58.0)
+
+	_add_box("Auxiliary room floor", Vector3(13.0, 0.3, 12.0), room_center + Vector3(0, -0.15, 0), floor_mat)
+	_add_box("Auxiliary room ceiling", Vector3(13.0, 0.3, 12.0), room_center + Vector3(0, WALL_HEIGHT, 0), ceiling)
+	_add_box("Auxiliary room east wall", Vector3(0.3, WALL_HEIGHT, 12.0), room_center + Vector3(6.5, WALL_HEIGHT / 2.0, 0), wall)
+	_add_box("Auxiliary room north wall", Vector3(13.0, WALL_HEIGHT, 0.3), room_center + Vector3(0, WALL_HEIGHT / 2.0, -6.0), wall)
+	_add_box("Auxiliary room south wall", Vector3(13.0, WALL_HEIGHT, 0.3), room_center + Vector3(0, WALL_HEIGHT / 2.0, 6.0), wall)
+	_add_box("Auxiliary room west wall north", Vector3(0.3, WALL_HEIGHT, 4.8), room_center + Vector3(-6.5, WALL_HEIGHT / 2.0, -3.6), wall)
+	_add_box("Auxiliary room west wall south", Vector3(0.3, WALL_HEIGHT, 4.8), room_center + Vector3(-6.5, WALL_HEIGHT / 2.0, 3.6), wall)
+	_add_box("Auxiliary room doorway lintel", Vector3(0.3, 1.4, 2.4), room_center + Vector3(-6.5, 3.5, 0), wall)
+
+	# Reinforced doorway frame and a restrained room identification plate.
+	_add_box("Auxiliary doorway north jamb", Vector3(0.18, 2.9, 0.18), room_center + Vector3(-6.25, 1.45, -1.2), dark)
+	_add_box("Auxiliary doorway south jamb", Vector3(0.18, 2.9, 0.18), room_center + Vector3(-6.25, 1.45, 1.2), dark)
+	_add_box("Auxiliary doorway header", Vector3(0.18, 0.18, 2.55), room_center + Vector3(-6.25, 2.82, 0), dark)
+	_add_sign("ELECTRICAL / AUXILIARY POWER", room_center + Vector3(-6.28, 3.22, -1.85), 0.12)
+
+	# Two substantial switchgear cabinets with service fronts and access handles.
+	for x in [9.4, 15.5]:
+		_add_box("Auxiliary switchgear cabinet", Vector3(2.0, 2.65, 1.05), room_center + Vector3(x - 12.5, 1.325, -4.85), dark)
+		_add_box("Switchgear cabinet front", Vector3(1.72, 2.35, 0.08), room_center + Vector3(x - 12.5, 1.35, -4.28), metal)
+		_add_box("Switchgear status display", Vector3(0.58, 0.28, 0.035), room_center + Vector3(x - 12.5, 2.15, -4.22), _emission_material(Color(0.10, 0.42, 0.36)), false)
+		_add_box("Switchgear handle", Vector3(0.055, 0.48, 0.07), room_center + Vector3(x - 11.88, 1.35, -4.20), dark, false)
+
+	# Central maintenance island: a solid work surface with a lower equipment base.
+	_add_box("Auxiliary maintenance island base", Vector3(3.2, 0.82, 1.25), room_center + Vector3(0, 0.41, 0.65), dark)
+	_add_box("Auxiliary maintenance island top", Vector3(3.35, 0.12, 1.38), room_center + Vector3(0, 0.88, 0.65), metal)
+	_add_box("Maintenance console screen housing", Vector3(0.9, 0.68, 0.12), room_center + Vector3(0, 1.28, 0.10), dark)
+	_add_box("Maintenance console screen", Vector3(0.78, 0.52, 0.035), room_center + Vector3(0, 1.28, 0.175), _emission_material(Color(0.10, 0.38, 0.34)), false)
+
+	# A single overhead cable ladder and two practical ceiling fixtures.
+	_add_box("Auxiliary cable ladder", Vector3(0.42, 0.16, 8.8), room_center + Vector3(4.7, 3.62, 0), metal)
+	for z in [-2.8, 2.8]:
+		_add_box("Auxiliary ceiling light housing", Vector3(2.0, 0.12, 0.72), room_center + Vector3(0, 3.78, z), dark, false)
+		_add_box("Auxiliary ceiling light diffuser", Vector3(1.7, 0.035, 0.5), room_center + Vector3(0, 3.70, z), _emission_material(Color(0.72, 0.82, 0.9)), false)
+		_add_light(room_center + Vector3(0, 3.42, z), 1.0, 7.5)
 
 func _build_alarm_system() -> void:
 	# Coverage is distributed through every built space: the main room,
