@@ -311,7 +311,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _physics_process(delta: float) -> void:
-	if player == null:
+	if player == null or get_tree().paused:
 		return
 	if Input.is_action_just_pressed("interact"):
 		_try_interact()
