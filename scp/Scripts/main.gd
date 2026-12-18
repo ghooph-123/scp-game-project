@@ -452,7 +452,7 @@ func _update_hud(message: String = "") -> void:
 	if not is_instance_valid(hud_status):
 		return
 	hud_status.text = "SITE-██  |  ACCESS: " + ("LEVEL 1" if has_keycard else "UNAUTHORIZED")
-	hud_objective.text = "OBJECTIVE: " + ("PROCEED TO THE CONTROL ROOM" if gate_open else ("OPEN THE SECURITY GATE" if has_keycard else "LOCATE A LEVEL 1 KEYCARD"))
+	hud_objective.text = "OBJECTIVE: " + ("CONTROL TERMINAL ACCESSED" if terminal_used else ("ACCESS THE CONTROL TERMINAL" if gate_open else ("OPEN THE SECURITY GATE" if has_keycard else "LOCATE A LEVEL 1 KEYCARD")))
 	if message != "":
 		hud_hint.text = message
 
