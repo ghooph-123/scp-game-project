@@ -505,6 +505,8 @@ func _build_extension() -> void:
 	var floor_mat := _procedural_material(1)
 	var ceiling := _procedural_material(2)
 	var trim := _material(Color(0.07, 0.09, 0.1))
+	var dark := _material(Color(0.025, 0.035, 0.043), 0.48)
+	var metal := _procedural_material(3)
 	var floor_z := -42.0
 	# A second corridor continues beyond the security checkpoint.
 	_add_box("Beyond gate floor", Vector3(CORRIDOR_WIDTH, 0.3, 22.0), Vector3(0, -0.15, floor_z), floor_mat)
