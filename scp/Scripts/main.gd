@@ -676,6 +676,28 @@ func _build_hud() -> void:
 	var layer := CanvasLayer.new()
 	layer.name = "Game HUD"
 	add_child(layer)
+
+	# Restrained glass-dark information plates keep the HUD readable without
+	# covering the scene or looking like a generic game overlay.
+	var status_back := ColorRect.new()
+	status_back.position = Vector2(16, 14)
+	status_back.size = Vector2(390, 76)
+	status_back.color = Color(0.012, 0.022, 0.028, 0.76)
+	status_back.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(status_back)
+	var status_accent := ColorRect.new()
+	status_accent.position = Vector2(16, 14)
+	status_accent.size = Vector2(3, 76)
+	status_accent.color = Color(0.19, 0.58, 0.52, 0.95)
+	status_accent.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(status_accent)
+	var status_divider := ColorRect.new()
+	status_divider.position = Vector2(28, 48)
+	status_divider.size = Vector2(360, 1)
+	status_divider.color = Color(0.34, 0.48, 0.49, 0.42)
+	status_divider.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(status_divider)
+
 	hud_status = Label.new()
 	hud_status.position = Vector2(24, 22)
 	hud_status.add_theme_font_size_override("font_size", 18)
@@ -697,6 +719,22 @@ func _build_hud() -> void:
 	hud_hint.add_theme_color_override("font_color", Color(0.95, 0.95, 0.9))
 	hud_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	layer.add_child(hud_hint)
+	var stamina_back := ColorRect.new()
+	stamina_back.anchor_top = 1.0
+	stamina_back.anchor_bottom = 1.0
+	stamina_back.position = Vector2(16, -104)
+	stamina_back.size = Vector2(250, 84)
+	stamina_back.color = Color(0.012, 0.022, 0.028, 0.76)
+	stamina_back.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(stamina_back)
+	var stamina_accent := ColorRect.new()
+	stamina_accent.anchor_top = 1.0
+	stamina_accent.anchor_bottom = 1.0
+	stamina_accent.position = Vector2(16, -104)
+	stamina_accent.size = Vector2(3, 84)
+	stamina_accent.color = Color(0.19, 0.58, 0.52, 0.95)
+	stamina_accent.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(stamina_accent)
 	stamina_label = Label.new()
 	stamina_label.anchor_top = 1.0
 	stamina_label.anchor_bottom = 1.0
@@ -720,6 +758,29 @@ func _build_hud() -> void:
 	flashlight_label.add_theme_color_override("font_color", Color(0.68, 0.78, 0.82))
 	flashlight_label.text = "FLASHLIGHT  ON"
 	layer.add_child(flashlight_label)
+
+	# Small fixed reticle: four separate strokes, deliberately low contrast.
+	var reticle := Control.new()
+	reticle.anchor_left = 0.5
+	reticle.anchor_top = 0.5
+	reticle.anchor_right = 0.5
+	reticle.anchor_bottom = 0.5
+	reticle.position = Vector2(-6, -6)
+	reticle.size = Vector2(12, 12)
+	reticle.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(reticle)
+	for stroke_data in [
+		[Vector2(5, 0), Vector2(2, 4)],
+		[Vector2(5, 8), Vector2(2, 4)],
+		[Vector2(0, 5), Vector2(4, 2)],
+		[Vector2(8, 5), Vector2(4, 2)]
+	]:
+		var stroke := ColorRect.new()
+		stroke.position = stroke_data[0]
+		stroke.size = stroke_data[1]
+		stroke.color = Color(0.82, 0.9, 0.88, 0.78)
+		stroke.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		reticle.add_child(stroke)
 	_update_hud("FIND THE SECURITY KEYCARD IN THE MAIN ROOM")
 
 func _update_hud(message: String = "") -> void:
