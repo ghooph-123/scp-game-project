@@ -18,6 +18,7 @@ var gate_anim := 0.0
 var gate_left: AnimatableBody3D
 var gate_right: AnimatableBody3D
 var gate_collisions: Array[CollisionShape3D] = []
+var gate_blocker: CollisionShape3D
 var hud_status: Label
 var hud_hint: Label
 var hud_objective: Label
@@ -41,6 +42,7 @@ func _setup_input() -> void:
 	_add_key("move_right", KEY_D)
 	_add_key("sprint", KEY_SHIFT)
 	_add_key("jump", KEY_SPACE)
+	_add_key("interact", KEY_E)
 
 func _add_key(action: String, key: Key) -> void:
 	if not InputMap.has_action(action):
@@ -269,8 +271,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		player.rotate_y(-event.relative.x * MOUSE_SENSITIVITY)
 		pitch = clamp(pitch - event.relative.y * MOUSE_SENSITIVITY, deg_to_rad(-85), deg_to_rad(85))
 		camera.rotation.x = pitch
-	if event is InputEventKey and event.pressed and event.keycode == KEY_E:
-		_try_interact()
 	if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
@@ -279,6 +279,8 @@ func _unhandled_input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	if player == null:
 		return
+	if Input.is_action_just_pressed("interact"):
+		_try_interact()
 	var input_vector := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
 	var direction := player.global_transform.basis * Vector3(input_vector.x, 0, input_vector.y)
 	direction.y = 0
@@ -298,6 +300,17 @@ func _create_security_gate(metal: Material, dark: Material) -> void:
 	# mesh and collision shape on exactly the same transform during animation.
 	gate_left = _make_gate_leaf("Sliding gate left", Vector3(-0.53, 1.475, GATE_Z), metal, dark)
 	gate_right = _make_gate_leaf("Sliding gate right", Vector3(0.53, 1.475, GATE_Z), metal, dark)
+
+	# Independent collision barrier keeps the closed doorway physically blocked.
+	var blocker_body := StaticBody3D.new()
+	blocker_body.name = "Security gate closed barrier"
+	blocker_body.position = Vector3(0, 1.475, GATE_Z)
+	add_child(blocker_body)
+	gate_blocker = CollisionShape3D.new()
+	var blocker_shape := BoxShape3D.new()
+	blocker_shape.size = Vector3(2.1, 2.95, 0.22)
+	gate_blocker.shape = blocker_shape
+	blocker_body.add_child(gate_blocker)
 
 func _make_gate_leaf(leaf_name: String, leaf_position: Vector3, metal: Material, dark: Material) -> AnimatableBody3D:
 	var body := AnimatableBody3D.new()
@@ -444,7 +457,8 @@ func _try_interact() -> void:
 		return
 	var gate_point := Vector3(0, 1.0, GATE_Z)
 	var distance := player.global_position.distance_to(gate_point)
-	if distance > 3.8:
+	if distance > 5.0:
+		_update_hud("MOVE CLOSER TO THE SECURITY GATE  |  %.1f m" % distance)
 		return
 	if gate_open:
 		_update_hud("SECURITY GATE IS OPEN")
@@ -466,6 +480,8 @@ func _process(delta: float) -> void:
 		# Fail-safe: once the panels have visibly cleared the opening, remove
 		# their collision so a stale physics transform cannot trap the player.
 		if gate_anim >= 1.0:
+			if is_instance_valid(gate_blocker):
+				gate_blocker.set_deferred("disabled", true)
 			for shape in gate_collisions:
 				if is_instance_valid(shape):
 					shape.set_deferred("disabled", true)
