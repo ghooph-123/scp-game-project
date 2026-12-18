@@ -21,7 +21,7 @@ var stamina_label: Label
 var pause_menu: CanvasLayer
 var flashlight: SpotLight3D
 var flashlight_label: Label
-var flashlight_on := true
+var flashlight_on := false
 var gate_open := false
 var gate_anim := 0.0
 var gate_left: AnimatableBody3D
@@ -140,48 +140,6 @@ func _build_facility() -> void:
 	_add_box("Gate opening right wall", Vector3(0.9, WALL_HEIGHT, 0.3), Vector3(1.65, WALL_HEIGHT / 2.0, GATE_Z), wall)
 	_add_box("Gate opening lintel", Vector3(2.4, 0.9, 0.3), Vector3(0, 3.75, GATE_Z), wall)
 
-	# Architectural metal framing, wall protection and floor markings.
-	for x in [-6.65, 6.65]:
-		_add_box("Wall lower impact rail", Vector3(0.07, 0.34, 17.4), Vector3(x, 0.48, 0), trim, false)
-		_add_box("Wall upper trim", Vector3(0.09, 0.12, 17.5), Vector3(x, 3.48, 0), metal, false)
-	for z in [-7.8, -4.0, 0.0, 4.0, 7.8]:
-		_add_box("Ceiling structural crossbeam", Vector3(13.7, 0.13, 0.16), Vector3(0, 3.78, z), trim, false)
-	# Subtle construction joints in the floor and wall panel system.
-	for z in [-6.0, 0.0, 6.0]:
-		_add_box("Main room floor expansion joint", Vector3(13.2, 0.012, 0.025), Vector3(0, 0.008, z), dark, false)
-	for z in [-5.0, 0.0, 5.0]:
-		for x in [-6.82, 6.82]:
-			_add_box("Main room wall panel joint", Vector3(0.018, 2.85, 0.018), Vector3(x, 1.95, z), trim, false)
-	_add_box("Corridor floor center marking", Vector3(0.045, 0.018, 20.8), Vector3(0, 0.012, -19.0), _emission_material(Color(0.35, 0.48, 0.52)), false)
-	for x in [-1.86, 1.86]:
-		_add_box("Corridor floor safety stripe", Vector3(0.08, 0.025, 20.5), Vector3(x, 0.018, -19.0), _material(Color(0.72, 0.58, 0.24), 0.72), false)
-
-	# Recessed service panels on both long walls.
-	for z in [-6.2, 1.0, 6.4]:
-		_add_box("West service panel surround", Vector3(0.12, 1.25, 1.5), Vector3(-6.78, 1.75, z), dark, false)
-		_add_box("West service panel face", Vector3(0.035, 1.08, 1.32), Vector3(-6.70, 1.75, z), metal, false)
-		_add_box("East service panel surround", Vector3(0.12, 1.25, 1.5), Vector3(6.78, 1.75, z), dark, false)
-		_add_box("East service panel face", Vector3(0.035, 1.08, 1.32), Vector3(6.70, 1.75, z), metal, false)
-		_add_box("Panel status indicator", Vector3(0.045, 0.09, 0.09), Vector3(-6.66, 2.05, z - 0.42), _emission_material(Color(0.12, 0.68, 0.48)), false)
-		_add_box("Panel status indicator", Vector3(0.045, 0.09, 0.09), Vector3(6.66, 2.05, z - 0.42), _emission_material(Color(0.12, 0.68, 0.48)), false)
-
-	# Ceiling ventilation trunks and repeated grilles.
-	_add_box("Main ventilation trunk", Vector3(0.72, 0.42, 15.8), Vector3(-4.9, 3.66, 0), metal, false)
-	_add_box("Corridor ventilation trunk", Vector3(0.62, 0.38, 19.0), Vector3(1.28, 3.68, -19.0), metal, false)
-	for z in [-6.0, -2.0, 2.0, 6.0]:
-		_add_box("Vent grille", Vector3(0.5, 0.035, 0.62), Vector3(-4.9, 3.43, z), dark, false)
-	for z in [-12.0, -17.0, -22.0, -27.0]:
-		_add_box("Corridor vent grille", Vector3(0.5, 0.035, 0.52), Vector3(1.28, 3.45, z), dark, false)
-
-	# Surface-mounted conduit runs and corner guards.
-	_add_box("West wall cable raceway", Vector3(0.13, 0.16, 16.8), Vector3(-6.63, 3.05, 0), dark, false)
-	_add_box("East wall cable raceway", Vector3(0.13, 0.16, 16.8), Vector3(6.63, 3.05, 0), dark, false)
-	_add_box("Corridor west conduit", Vector3(0.11, 0.12, 20.2), Vector3(-1.92, 3.08, -19.0), trim, false)
-	_add_box("Corridor east conduit", Vector3(0.11, 0.12, 20.2), Vector3(1.92, 3.08, -19.0), trim, false)
-	for z in [-25.0, -21.0, -17.0, -13.0]:
-		_add_box("West conduit clamp", Vector3(0.16, 0.20, 0.10), Vector3(-1.92, 3.08, z), metal, false)
-		_add_box("East conduit clamp", Vector3(0.16, 0.20, 0.10), Vector3(1.92, 3.08, z), metal, false)
-
 	# Practical luminaires with shadows and restrained cool-white light.
 	for z in [-6.0, 0.0, 6.0]:
 		_add_box("Room ceiling light housing", Vector3(2.7, 0.12, 0.88), Vector3(0, 3.78, z), dark, false)
@@ -191,11 +149,6 @@ func _build_facility() -> void:
 		_add_box("Corridor light housing", Vector3(1.95, 0.12, 0.78), Vector3(0, 3.78, z), dark, false)
 		_add_box("Corridor light diffuser", Vector3(1.62, 0.035, 0.48), Vector3(0, 3.70, z), light_mat, false)
 		_add_light(Vector3(0, 3.42, z), 1.05, 7.0)
-	# Repeated structural ribs and floor joints give the passage a measured rhythm.
-	for z in [-10.0, -16.0, -22.0, -28.0]:
-		for x in [-2.02, 2.02]:
-			_add_box("Corridor wall structural rib", Vector3(0.075, 3.55, 0.12), Vector3(x, 1.92, z), metal, false)
-		_add_box("Corridor floor expansion joint", Vector3(4.0, 0.012, 0.025), Vector3(0, 0.008, z), dark, false)
 	# Small brackets visibly support the existing overhead cable route.
 	for z in [-11.0, -15.0, -19.0, -23.0, -27.0]:
 		_add_box("Corridor cable tray hanger", Vector3(0.08, 0.16, 0.10), Vector3(1.28, 3.42, z), trim, false)
@@ -285,8 +238,12 @@ func _emission_material(color: Color) -> StandardMaterial3D:
 	return mat
 
 func _add_box(box_name: String, box_size: Vector3, box_position: Vector3, material: Material, collision_enabled: bool = true, box_rotation: Vector3 = Vector3.ZERO) -> void:
+	# Large physical parts block movement even if previously marked decorative.
+	# Very thin surface accents remain non-solid so they cannot snag the player.
+	var smallest_dimension := minf(box_size.x, minf(box_size.y, box_size.z))
+	var should_collide := collision_enabled or smallest_dimension >= 0.12
 	var node: Node3D
-	if collision_enabled:
+	if should_collide:
 		node = StaticBody3D.new()
 	else:
 		node = Node3D.new()
@@ -299,7 +256,7 @@ func _add_box(box_name: String, box_size: Vector3, box_position: Vector3, materi
 	mesh_instance.mesh = mesh
 	mesh_instance.material_override = material
 	node.add_child(mesh_instance)
-	if collision_enabled:
+	if should_collide:
 		var collision := CollisionShape3D.new()
 		var shape := BoxShape3D.new()
 		shape.size = box_size
@@ -514,19 +471,8 @@ func _build_extension() -> void:
 	_add_box("Beyond gate ceiling", Vector3(CORRIDOR_WIDTH, 0.3, 22.0), Vector3(0, WALL_HEIGHT, floor_z), ceiling)
 	_add_box("Beyond gate west wall", Vector3(0.3, WALL_HEIGHT, 22.0), Vector3(-CORRIDOR_WIDTH / 2.0, WALL_HEIGHT / 2.0, floor_z), wall)
 	_add_box("Beyond gate east wall", Vector3(0.3, WALL_HEIGHT, 22.0), Vector3(CORRIDOR_WIDTH / 2.0, WALL_HEIGHT / 2.0, floor_z), wall)
-	# Service infrastructure in the post-checkpoint corridor.
-	for z in [-34.0, -40.0, -46.0, -52.0]:
-		_add_box("Post gate floor expansion joint", Vector3(4.0, 0.012, 0.025), Vector3(0, 0.008, z), trim, false)
-		_add_box("Post gate west wall panel surround", Vector3(0.10, 1.15, 0.92), Vector3(-1.92, 1.82, z), dark, false)
-		_add_box("Post gate west wall panel face", Vector3(0.035, 0.98, 0.76), Vector3(-1.855, 1.82, z), metal, false)
-		_add_box("Post gate east wall panel surround", Vector3(0.10, 1.15, 0.92), Vector3(1.92, 1.82, z), dark, false)
-		_add_box("Post gate east wall panel face", Vector3(0.035, 0.98, 0.76), Vector3(1.855, 1.82, z), metal, false)
-		_add_box("Post gate panel status lamp", Vector3(0.035, 0.08, 0.08), Vector3(-1.825, 2.12, z - 0.28), _emission_material(Color(0.12, 0.62, 0.42)), false)
-		_add_box("Post gate panel status lamp", Vector3(0.035, 0.08, 0.08), Vector3(1.825, 2.12, z - 0.28), _emission_material(Color(0.12, 0.62, 0.42)), false)
 	_add_box("Post gate west ceiling service rail", Vector3(0.10, 0.12, 20.0), Vector3(-1.35, 3.70, -42.0), trim, false)
 	_add_box("Post gate east ceiling service rail", Vector3(0.10, 0.12, 20.0), Vector3(1.35, 3.70, -42.0), trim, false)
-	for z in [-35.0, -39.0, -43.0, -47.0, -51.0]:
-		_add_box("Post gate service rail hanger", Vector3(2.8, 0.08, 0.08), Vector3(0, 3.58, z), metal, false)
 	# A wider observation / processing room at the end of the new corridor.
 	var room_z := -58.0
 	_add_box("Control room floor", Vector3(12.0, 0.3, 12.0), Vector3(0, -0.15, room_z), floor_mat)
@@ -565,12 +511,6 @@ func _build_extension() -> void:
 	for x in [-3.5, 0.0, 3.5]:
 		_add_box("Control room light panel", Vector3(1.7, 0.045, 0.55), Vector3(x, WALL_HEIGHT - 0.18, room_z), _emission_material(Color(0.72, 0.82, 0.9)), false)
 		_add_light(Vector3(x, 3.4, room_z), 1.2, 8.0)
-	# Consistent wall seams and service plinths finish the room without clutter.
-	for z in [room_z - 3.8, room_z - 1.0, room_z + 1.8, room_z + 4.6]:
-		for x in [-5.82, 5.82]:
-			_add_box("Control room wall panel seam", Vector3(0.018, 2.95, 0.018), Vector3(x, 1.95, z), trim, false)
-	_add_box("Control room west wall service plinth", Vector3(0.08, 0.22, 11.4), Vector3(-5.78, 0.20, room_z), trim, false)
-	_add_box("Control room east wall service plinth", Vector3(0.08, 0.22, 11.4), Vector3(5.78, 0.20, room_z), trim, false)
 	# Equipment cabinet against the north wall: enclosure, door, display and vents.
 	_add_box("Control room equipment rack", Vector3(1.18, 2.35, 0.72), Vector3(4.45, 1.175, room_z - 5.25), dark, false)
 	_add_box("Equipment rack front door", Vector3(1.04, 2.18, 0.045), Vector3(4.45, 1.175, room_z - 4.875), metal, false)
@@ -882,7 +822,7 @@ func _build_hud() -> void:
 	flashlight_label.position = Vector2(24, 132)
 	flashlight_label.add_theme_font_size_override("font_size", 13)
 	flashlight_label.add_theme_color_override("font_color", Color(0.68, 0.78, 0.82))
-	flashlight_label.text = "FLASHLIGHT  ON"
+	flashlight_label.text = "FLASHLIGHT  OFF"
 	layer.add_child(flashlight_label)
 
 	# Minimal white aiming dot, centered on the viewport.
