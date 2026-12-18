@@ -548,9 +548,6 @@ func _build_auxiliary_room() -> void:
 	_add_box("Auxiliary room east wall", Vector3(0.3, WALL_HEIGHT, 12.0), room_center + Vector3(6.5, WALL_HEIGHT / 2.0, 0), wall)
 	_add_box("Auxiliary room north wall", Vector3(13.0, WALL_HEIGHT, 0.3), room_center + Vector3(0, WALL_HEIGHT / 2.0, -6.0), wall)
 	_add_box("Auxiliary room south wall", Vector3(13.0, WALL_HEIGHT, 0.3), room_center + Vector3(0, WALL_HEIGHT / 2.0, 6.0), wall)
-	_add_box("Auxiliary room west wall north", Vector3(0.3, WALL_HEIGHT, 4.8), room_center + Vector3(-6.5, WALL_HEIGHT / 2.0, -3.6), wall)
-	_add_box("Auxiliary room west wall south", Vector3(0.3, WALL_HEIGHT, 4.8), room_center + Vector3(-6.5, WALL_HEIGHT / 2.0, 3.6), wall)
-	_add_box("Auxiliary room doorway lintel", Vector3(0.3, 1.4, 2.4), room_center + Vector3(-6.5, 3.5, 0), wall)
 
 	# Reinforced doorway frame and a restrained room identification plate.
 	_add_box("Auxiliary doorway north jamb", Vector3(0.18, 2.9, 0.18), room_center + Vector3(-6.25, 1.45, -1.2), dark)
