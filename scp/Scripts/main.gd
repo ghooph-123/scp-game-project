@@ -261,7 +261,7 @@ func _emission_material(color: Color) -> StandardMaterial3D:
 	mat.emission_energy_multiplier = 1.5
 	return mat
 
-func _add_box(box_name: String, box_size: Vector3, box_position: Vector3, material: Material, collision_enabled: bool = true) -> void:
+func _add_box(box_name: String, box_size: Vector3, box_position: Vector3, material: Material, collision_enabled: bool = true, box_rotation: Vector3 = Vector3.ZERO) -> void:
 	var node: Node3D
 	if collision_enabled:
 		node = StaticBody3D.new()
@@ -269,6 +269,7 @@ func _add_box(box_name: String, box_size: Vector3, box_position: Vector3, materi
 		node = Node3D.new()
 	node.name = box_name
 	node.position = box_position
+	node.rotation = box_rotation
 	var mesh_instance := MeshInstance3D.new()
 	var mesh := BoxMesh.new()
 	mesh.size = box_size
