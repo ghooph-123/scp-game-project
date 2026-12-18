@@ -15,8 +15,8 @@ var pitch := 0.0
 var has_keycard := false
 var gate_open := false
 var gate_anim := 0.0
-var gate_left: Node3D
-var gate_right: Node3D
+var gate_left: AnimatableBody3D
+var gate_right: AnimatableBody3D
 var gate_collisions: Array[CollisionShape3D] = []
 var hud_status: Label
 var hud_hint: Label
@@ -294,37 +294,40 @@ func _physics_process(delta: float) -> void:
 	player.move_and_slide()
 
 func _create_security_gate(metal: Material, dark: Material) -> void:
-	gate_left = Node3D.new()
-	gate_left.name = "Sliding gate left"
-	gate_left.position = Vector3(-0.53, 0, GATE_Z)
-	add_child(gate_left)
-	gate_right = Node3D.new()
-	gate_right.name = "Sliding gate right"
-	gate_right.position = Vector3(0.53, 0, GATE_Z)
-	add_child(gate_right)
-	for panel in [gate_left, gate_right]:
-		var body := AnimatableBody3D.new()
-		body.sync_to_physics = true
-		panel.add_child(body)
-		var mesh_instance := MeshInstance3D.new()
-		var mesh := BoxMesh.new()
-		mesh.size = Vector3(1.05, 2.95, 0.16)
-		mesh_instance.mesh = mesh
-		mesh_instance.material_override = metal
-		body.add_child(mesh_instance)
-		var collision := CollisionShape3D.new()
-		var shape := BoxShape3D.new()
-		shape.size = mesh.size
-		collision.shape = shape
-		body.add_child(collision)
-		gate_collisions.append(collision)
-		var inset := MeshInstance3D.new()
-		var inset_mesh := BoxMesh.new()
-		inset_mesh.size = Vector3(0.035, 2.7, 0.025)
-		inset.mesh = inset_mesh
-		inset.material_override = dark
-		inset.position = Vector3(0, 0, -0.095)
-		body.add_child(inset)
+	# Each moving door leaf is itself the physics body. This keeps its visual
+	# mesh and collision shape on exactly the same transform during animation.
+	gate_left = _make_gate_leaf("Sliding gate left", Vector3(-0.53, 1.475, GATE_Z), metal, dark)
+	gate_right = _make_gate_leaf("Sliding gate right", Vector3(0.53, 1.475, GATE_Z), metal, dark)
+
+func _make_gate_leaf(leaf_name: String, leaf_position: Vector3, metal: Material, dark: Material) -> AnimatableBody3D:
+	var body := AnimatableBody3D.new()
+	body.name = leaf_name
+	body.position = leaf_position
+	body.sync_to_physics = true
+	add_child(body)
+
+	var mesh_instance := MeshInstance3D.new()
+	var mesh := BoxMesh.new()
+	mesh.size = Vector3(1.05, 2.95, 0.16)
+	mesh_instance.mesh = mesh
+	mesh_instance.material_override = metal
+	body.add_child(mesh_instance)
+
+	var collision := CollisionShape3D.new()
+	var shape := BoxShape3D.new()
+	shape.size = mesh.size
+	collision.shape = shape
+	body.add_child(collision)
+	gate_collisions.append(collision)
+
+	var inset := MeshInstance3D.new()
+	var inset_mesh := BoxMesh.new()
+	inset_mesh.size = Vector3(0.035, 2.7, 0.025)
+	inset.mesh = inset_mesh
+	inset.material_override = dark
+	inset.position = Vector3(0, 0, -0.095)
+	body.add_child(inset)
+	return body
 
 func _build_extension() -> void:
 	var wall := _material(Color(0.29, 0.33, 0.36))
@@ -458,8 +461,8 @@ func _process(delta: float) -> void:
 	if is_instance_valid(gate_left) and is_instance_valid(gate_right):
 		# Smooth ease-in/ease-out and enough travel to clear the full doorway.
 		var eased := gate_anim * gate_anim * (3.0 - 2.0 * gate_anim)
-		gate_left.position.x = lerpf(-0.53, -1.78, eased)
-		gate_right.position.x = lerpf(0.53, 1.78, eased)
+		gate_left.position = Vector3(lerpf(-0.53, -1.82, eased), 1.475, GATE_Z)
+		gate_right.position = Vector3(lerpf(0.53, 1.82, eased), 1.475, GATE_Z)
 		# Fail-safe: once the panels have visibly cleared the opening, remove
 		# their collision so a stale physics transform cannot trap the player.
 		if gate_anim >= 1.0:
