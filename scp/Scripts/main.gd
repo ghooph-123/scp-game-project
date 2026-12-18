@@ -57,37 +57,46 @@ func _build_environment() -> void:
 	env.ambient_light_color = Color(0.42, 0.48, 0.55)
 	env.ambient_light_energy = 0.42
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	env.ssao_enabled = true
+	env.ssao_radius = 2.0
+	env.ssao_intensity = 1.15
+	env.ssil_enabled = true
+	env.ssil_intensity = 0.65
+	env.glow_enabled = true
+	env.glow_intensity = 0.35
 	world.environment = env
+	var sun := DirectionalLight3D.new()
+	sun.rotation_degrees = Vector3(-48.0, -28.0, 0.0)
+	sun.light_color = Color(0.66, 0.76, 0.9)
+	sun.light_energy = 0.22
+	sun.shadow_enabled = true
+	add_child(sun)
 	add_child(world)
 
 func _build_facility() -> void:
-	var wall := _material(Color(0.34, 0.37, 0.39))
-	var floor_mat := _material(Color(0.17, 0.19, 0.21))
-	var ceiling_mat := _material(Color(0.23, 0.26, 0.28))
-	var dark := _material(Color(0.055, 0.07, 0.08))
-	var stripe := _material(Color(0.72, 0.72, 0.65))
-	var metal := _material(Color(0.12, 0.15, 0.17), 0.55)
-	var light_mat := StandardMaterial3D.new()
-	light_mat.albedo_color = Color(0.82, 0.88, 0.92)
-	light_mat.emission_enabled = true
-	light_mat.emission = Color(0.72, 0.82, 0.95)
-	light_mat.emission_energy_multiplier = 1.8
+	var wall := _procedural_material(0)
+	var floor_mat := _procedural_material(1)
+	var ceiling_mat := _procedural_material(2)
+	var dark := _material(Color(0.025, 0.035, 0.043), 0.48)
+	var metal := _procedural_material(3)
+	var trim := _material(Color(0.12, 0.15, 0.17), 0.42)
+	var light_mat := _emission_material(Color(0.72, 0.82, 0.95))
 
-	# Main room
+	# Main room shell
 	_add_box("Main floor", Vector3(ROOM_WIDTH, 0.3, ROOM_DEPTH), Vector3(0, -0.15, 0), floor_mat)
 	_add_box("Main ceiling", Vector3(ROOM_WIDTH, 0.3, ROOM_DEPTH), Vector3(0, WALL_HEIGHT, 0), ceiling_mat)
 	_add_box("West wall", Vector3(0.3, WALL_HEIGHT, ROOM_DEPTH), Vector3(-ROOM_WIDTH / 2.0, WALL_HEIGHT / 2.0, 0), wall)
 	_add_box("East wall", Vector3(0.3, WALL_HEIGHT, ROOM_DEPTH), Vector3(ROOM_WIDTH / 2.0, WALL_HEIGHT / 2.0, 0), wall)
 	_add_box("South wall", Vector3(ROOM_WIDTH, WALL_HEIGHT, 0.3), Vector3(0, WALL_HEIGHT / 2.0, ROOM_DEPTH / 2.0), wall)
 
-	# Wide opening leading into the corridor
+	# Wide opening to the access corridor
 	var opening := CORRIDOR_WIDTH
 	var side_width := (ROOM_WIDTH - opening) / 2.0
 	_add_box("North wall left", Vector3(side_width, WALL_HEIGHT, 0.3), Vector3(-(opening + side_width) / 2.0, WALL_HEIGHT / 2.0, -ROOM_DEPTH / 2.0), wall)
 	_add_box("North wall right", Vector3(side_width, WALL_HEIGHT, 0.3), Vector3((opening + side_width) / 2.0, WALL_HEIGHT / 2.0, -ROOM_DEPTH / 2.0), wall)
 	_add_box("North wall lintel", Vector3(opening, 1.15, 0.3), Vector3(0, WALL_HEIGHT - 0.575, -ROOM_DEPTH / 2.0), wall)
 
-	# Corridor extending from the room
+	# Corridor ends exactly at the existing security gate.
 	var corridor_center := -ROOM_DEPTH / 2.0 - CORRIDOR_LENGTH / 2.0
 	_add_box("Corridor floor", Vector3(CORRIDOR_WIDTH, 0.3, CORRIDOR_LENGTH), Vector3(0, -0.15, corridor_center), floor_mat)
 	_add_box("Corridor ceiling", Vector3(CORRIDOR_WIDTH, 0.3, CORRIDOR_LENGTH), Vector3(0, WALL_HEIGHT, corridor_center), ceiling_mat)
@@ -97,28 +106,132 @@ func _build_facility() -> void:
 	_add_box("Gate opening right wall", Vector3(0.9, WALL_HEIGHT, 0.3), Vector3(1.65, WALL_HEIGHT / 2.0, GATE_Z), wall)
 	_add_box("Gate opening lintel", Vector3(2.4, 0.9, 0.3), Vector3(0, 3.75, GATE_Z), wall)
 
-	# Industrial wall skirting and floor guidance strips
-	_add_box("Room skirting west", Vector3(0.035, 0.22, ROOM_DEPTH - 0.5), Vector3(-ROOM_WIDTH / 2.0 + 0.17, 0.12, 0), dark)
-	_add_box("Room skirting east", Vector3(0.035, 0.22, ROOM_DEPTH - 0.5), Vector3(ROOM_WIDTH / 2.0 - 0.17, 0.12, 0), dark)
-	_add_box("Corridor guide left", Vector3(0.07, 0.025, CORRIDOR_LENGTH - 0.5), Vector3(-1.45, 0.012, corridor_center), stripe)
-	_add_box("Corridor guide right", Vector3(0.07, 0.025, CORRIDOR_LENGTH - 0.5), Vector3(1.45, 0.012, corridor_center), stripe)
+	# Architectural metal framing, wall protection and floor markings.
+	for x in [-6.65, 6.65]:
+		_add_box("Wall lower impact rail", Vector3(0.07, 0.34, 17.4), Vector3(x, 0.48, 0), trim, false)
+		_add_box("Wall upper trim", Vector3(0.09, 0.12, 17.5), Vector3(x, 3.48, 0), metal, false)
+	for z in [-7.8, -4.0, 0.0, 4.0, 7.8]:
+		_add_box("Ceiling structural crossbeam", Vector3(13.7, 0.13, 0.16), Vector3(0, 3.78, z), trim, false)
+	_add_box("Corridor floor center marking", Vector3(0.045, 0.018, 20.8), Vector3(0, 0.012, -19.0), _emission_material(Color(0.35, 0.48, 0.52)), false)
+	for x in [-1.86, 1.86]:
+		_add_box("Corridor floor safety stripe", Vector3(0.08, 0.025, 20.5), Vector3(x, 0.018, -19.0), _material(Color(0.72, 0.58, 0.24), 0.72), false)
 
-	# Ceiling panels and practical lights
+	# Recessed service panels on both long walls.
+	for z in [-6.2, 1.0, 6.4]:
+		_add_box("West service panel surround", Vector3(0.12, 1.25, 1.5), Vector3(-6.78, 1.75, z), dark, false)
+		_add_box("West service panel face", Vector3(0.035, 1.08, 1.32), Vector3(-6.70, 1.75, z), metal, false)
+		_add_box("East service panel surround", Vector3(0.12, 1.25, 1.5), Vector3(6.78, 1.75, z), dark, false)
+		_add_box("East service panel face", Vector3(0.035, 1.08, 1.32), Vector3(6.70, 1.75, z), metal, false)
+		_add_box("Panel status indicator", Vector3(0.045, 0.09, 0.09), Vector3(-6.66, 2.05, z - 0.42), _emission_material(Color(0.12, 0.68, 0.48)), false)
+		_add_box("Panel status indicator", Vector3(0.045, 0.09, 0.09), Vector3(6.66, 2.05, z - 0.42), _emission_material(Color(0.12, 0.68, 0.48)), false)
+
+	# Ceiling ventilation trunks and repeated grilles.
+	_add_box("Main ventilation trunk", Vector3(0.72, 0.42, 15.8), Vector3(-4.9, 3.66, 0), metal, false)
+	_add_box("Corridor ventilation trunk", Vector3(0.62, 0.38, 19.0), Vector3(1.28, 3.68, -19.0), metal, false)
+	for z in [-6.0, -2.0, 2.0, 6.0]:
+		_add_box("Vent grille", Vector3(0.5, 0.035, 0.62), Vector3(-4.9, 3.43, z), dark, false)
+	for z in [-12.0, -17.0, -22.0, -27.0]:
+		_add_box("Corridor vent grille", Vector3(0.5, 0.035, 0.52), Vector3(1.28, 3.45, z), dark, false)
+
+	# Surface-mounted conduit runs and corner guards.
+	_add_box("West wall cable raceway", Vector3(0.13, 0.16, 16.8), Vector3(-6.63, 3.05, 0), dark, false)
+	_add_box("East wall cable raceway", Vector3(0.13, 0.16, 16.8), Vector3(6.63, 3.05, 0), dark, false)
+	_add_box("Corridor west conduit", Vector3(0.11, 0.12, 20.2), Vector3(-1.92, 3.08, -19.0), trim, false)
+	_add_box("Corridor east conduit", Vector3(0.11, 0.12, 20.2), Vector3(1.92, 3.08, -19.0), trim, false)
+
+	# Practical luminaires with shadows and restrained cool-white light.
 	for z in [-6.0, 0.0, 6.0]:
-		_add_box("Room ceiling light panel", Vector3(2.4, 0.045, 0.65), Vector3(0, WALL_HEIGHT - 0.18, z), light_mat, false)
-		_add_light(Vector3(0, 3.45, z), 1.45, 9.0)
-	for z in [-13.0, -19.0, -25.0]:
-		_add_box("Corridor ceiling light panel", Vector3(1.7, 0.045, 0.55), Vector3(0, WALL_HEIGHT - 0.18, z), light_mat, false)
-		_add_light(Vector3(0, 3.45, z), 1.15, 7.0)
+		_add_box("Room ceiling light housing", Vector3(2.7, 0.12, 0.88), Vector3(0, 3.78, z), dark, false)
+		_add_box("Room ceiling diffuser", Vector3(2.35, 0.035, 0.56), Vector3(0, 3.70, z), light_mat, false)
+		_add_light(Vector3(0, 3.42, z), 1.35, 8.5)
+	for z in [-12.0, -18.0, -24.0, -29.0]:
+		_add_box("Corridor light housing", Vector3(1.95, 0.12, 0.78), Vector3(0, 3.78, z), dark, false)
+		_add_box("Corridor light diffuser", Vector3(1.62, 0.035, 0.48), Vector3(0, 3.70, z), light_mat, false)
+		_add_light(Vector3(0, 3.42, z), 1.05, 7.0)
 
-	# End security door and warning indicator
+	# Door frame and indicator: existing interaction and sliding panels remain intact.
 	_add_box("Security door frame", Vector3(2.55, 3.35, 0.24), Vector3(0, 1.65, GATE_Z), dark, false)
 	_create_security_gate(metal, dark)
-	_add_box("Door status lamp", Vector3(0.22, 0.12, 0.08), Vector3(1.0, 3.0, GATE_Z - 0.2), _emission_material(Color(0.75, 0.12, 0.08)), false)
+	_add_box("Door status lamp housing", Vector3(0.32, 0.24, 0.12), Vector3(1.0, 3.0, GATE_Z - 0.2), dark, false)
+	_add_box("Door status lamp", Vector3(0.16, 0.09, 0.05), Vector3(1.0, 3.0, GATE_Z - 0.28), _emission_material(Color(0.82, 0.12, 0.07)), false)
 
-	# Signs
-	_add_sign("SECTOR 01  |  ACCESS CORRIDOR", Vector3(0, 3.05, -ROOM_DEPTH / 2.0 + 0.24), 0.24)
+	_add_sign("SECTOR 01  //  ACCESS CORRIDOR", Vector3(0, 3.05, -ROOM_DEPTH / 2.0 + 0.24), 0.24)
 	_add_sign("SITE-██  //  RESTRICTED AREA", Vector3(0, 3.0, GATE_Z + 0.42), 0.18)
+	_add_sign("AUTHORIZED PERSONNEL ONLY", Vector3(0, 2.88, GATE_Z + 0.4), 0.105)
+	_add_sign("MAINTENANCE  //  ELECTRICAL", Vector3(-6.48, 2.65, -6.2), 0.09)
+	_add_sign("VENTILATION  A-01", Vector3(-4.9, 3.36, -3.2), 0.08)
+
+	# Low-level red emergency strips add depth without washing the room in red.
+	_add_box("West emergency strip", Vector3(0.045, 0.045, 16.5), Vector3(-6.55, 0.24, 0), _emission_material(Color(0.42, 0.045, 0.025)), false)
+	_add_box("East emergency strip", Vector3(0.045, 0.045, 16.5), Vector3(6.55, 0.24, 0), _emission_material(Color(0.42, 0.045, 0.025)), false)
+
+func _procedural_material(style: int) -> ShaderMaterial:
+	var shader := Shader.new()
+	shader.code = """
+shader_type spatial;
+render_mode diffuse_burley, specular_schlick_ggx;
+uniform int surface_style = 0;
+varying vec3 world_pos;
+float hash31(vec3 p) {
+	p = fract(p * 0.1031);
+	p += dot(p, p.yzx + 33.33);
+	return fract((p.x + p.y) * p.z);
+}
+float noise3(vec3 p) {
+	vec3 i = floor(p);
+	vec3 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(mix(hash31(i), hash31(i + vec3(1,0,0)), f.x),
+	mix(hash31(i + vec3(0,1,0)), hash31(i + vec3(1,1,0)), f.x), f.y),
+	mix(mix(hash31(i + vec3(0,0,1)), hash31(i + vec3(1,0,1)), f.x),
+	mix(hash31(i + vec3(0,1,1)), hash31(i + vec3(1,1,1)), f.x), f.y), f.z);
+}
+void vertex() {
+	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+}
+void fragment() {
+	vec3 p = world_pos;
+	float broad = noise3(p * 1.15);
+	float fine = noise3(p * 13.0);
+	float micro = noise3(p * 47.0);
+	float grain = (broad - 0.5) * 0.18 + (fine - 0.5) * 0.10 + (micro - 0.5) * 0.045;
+	vec3 base;
+	float rough = 0.82;
+	if (surface_style == 0) {
+		float panel_line = smoothstep(0.965, 0.99, abs(fract(p.y * 1.05) - 0.5) * 2.0);
+		float seam = smoothstep(0.985, 0.999, abs(fract(p.z * 0.42) - 0.5) * 2.0);
+		base = vec3(0.31, 0.35, 0.37) + grain;
+		base *= 1.0 - panel_line * 0.10 - seam * 0.13;
+		rough = 0.9;
+	} else if (surface_style == 1) {
+		vec2 tile = abs(fract(p.xz * 0.5) - 0.5);
+		float grout = 1.0 - smoothstep(0.018, 0.035, min(tile.x, tile.y));
+		base = vec3(0.105, 0.125, 0.14) + grain * 0.7;
+		base *= 1.0 - grout * 0.30;
+		float worn = smoothstep(0.58, 0.82, noise3(p * 2.7));
+		base += vec3(0.035) * worn;
+		rough = 0.68;
+	} else if (surface_style == 2) {
+		base = vec3(0.19, 0.22, 0.24) + grain * 0.55;
+		float seams = smoothstep(0.975, 0.995, abs(fract(p.x * 0.5) - 0.5) * 2.0);
+		base *= 1.0 - seams * 0.16;
+		rough = 0.86;
+	} else {
+		float brushed = noise3(vec3(p.x * 1.5, p.y * 26.0, p.z * 1.5));
+		base = vec3(0.105, 0.135, 0.15) + (brushed - 0.5) * 0.09 + grain * 0.25;
+		float seam = smoothstep(0.988, 0.999, abs(fract(p.y * 0.8) - 0.5) * 2.0);
+		base *= 1.0 - seam * 0.25;
+		rough = 0.42;
+	}
+	ALBEDO = clamp(base, vec3(0.015), vec3(0.8));
+	ROUGHNESS = rough;
+	METALLIC = surface_style == 3 ? 0.72 : 0.08;
+}
+"""
+	var material := ShaderMaterial.new()
+	material.shader = shader
+	material.set_shader_parameter("surface_style", style)
+	return material
 
 func _material(color: Color, roughness: float = 0.88) -> StandardMaterial3D:
 	var mat := StandardMaterial3D.new()
