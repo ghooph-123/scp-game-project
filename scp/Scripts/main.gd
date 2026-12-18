@@ -223,12 +223,23 @@ func _add_light(pos: Vector3, energy: float, range_value: float) -> void:
 	add_child(light)
 
 func _add_sign(label_text: String, pos: Vector3, font_size: float) -> void:
+	# Physical sign plate: text is mounted onto a surface instead of floating in space.
+	var width := maxf(0.9, float(label_text.length()) * font_size * 0.62)
+	var height := maxf(0.28, font_size * 1.75)
+	var plate := MeshInstance3D.new()
+	var plate_mesh := BoxMesh.new()
+	plate_mesh.size = Vector3(width, height, 0.055)
+	plate.mesh = plate_mesh
+	plate.material_override = _material(Color(0.035, 0.047, 0.055), 0.62)
+	plate.position = pos + Vector3(0, 0, -0.035)
+	add_child(plate)
+
 	var sign := Label3D.new()
 	sign.text = label_text
-	sign.position = pos
+	sign.position = pos + Vector3(0, 0, 0.0)
 	sign.font_size = int(font_size * 100.0)
-	sign.modulate = Color(0.78, 0.84, 0.88)
-	sign.outline_size = 8
+	sign.modulate = Color(0.78, 0.84, 0.86)
+	sign.outline_size = 2
 	sign.pixel_size = 0.004
 	sign.billboard = BaseMaterial3D.BILLBOARD_DISABLED
 	add_child(sign)
