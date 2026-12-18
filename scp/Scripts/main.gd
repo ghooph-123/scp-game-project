@@ -531,10 +531,10 @@ func _build_alarm_system() -> void:
 
 	# Multiple physical alarm beacons are installed along the entire route.
 	var beacon_positions: Array[Vector3] = [
-		Vector3(-5.6, 3.48, -6.0), Vector3(5.6, 3.48, -6.0),
-		Vector3(-1.55, 3.48, -18.0), Vector3(1.55, 3.48, -27.0),
-		Vector3(-1.55, 3.48, -38.0), Vector3(1.55, 3.48, -48.0),
-		Vector3(-4.8, 3.48, -55.5), Vector3(4.8, 3.48, -55.5)
+		Vector3(-5.6, 3.98, -6.0), Vector3(5.6, 3.98, -6.0),
+		Vector3(-1.55, 3.98, -18.0), Vector3(1.55, 3.98, -27.0),
+		Vector3(-1.55, 3.98, -38.0), Vector3(1.55, 3.98, -48.0),
+		Vector3(-4.8, 3.98, -55.5), Vector3(4.8, 3.98, -55.5)
 	]
 	for pos in beacon_positions:
 		var beacon := Node3D.new()
