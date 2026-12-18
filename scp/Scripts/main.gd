@@ -503,8 +503,9 @@ func _build_extension() -> void:
 	# Visible industrial details make the new space readable.
 	_add_box("Control desk base", Vector3(3.8, 1.0, 1.0), Vector3(-2.6, 0.5, room_z - 1.8), trim)
 	_add_box("Control desk top", Vector3(4.0, 0.12, 1.15), Vector3(-2.6, 1.06, room_z - 1.8), _material(Color(0.35, 0.39, 0.4), 0.45))
-	for x in [-4.0, -1.2]:
-		_add_box("Control desk support foot", Vector3(0.12, 0.22, 0.82), Vector3(x, 0.11, room_z - 1.8), metal, false)
+	for x in [-3.55, -1.65]:
+		_add_box("Control desk equipment access cover", Vector3(0.82, 0.42, 0.025), Vector3(x, 0.52, room_z - 1.275), trim, false)
+		_add_box("Control desk access latch", Vector3(0.12, 0.035, 0.025), Vector3(x, 0.52, room_z - 1.255), metal, false)
 	_add_box("Terminal monitor housing", Vector3(1.34, 0.94, 0.12), Vector3(-2.6, 1.55, room_z - 2.14), trim, false)
 	_add_box("Terminal screen", Vector3(1.2, 0.8, 0.035), Vector3(-2.6, 1.55, room_z - 2.065), _emission_material(Color(0.12, 0.55, 0.48)), false)
 	_add_box("Desk cable outlet", Vector3(0.24, 0.035, 0.18), Vector3(-2.6, 1.135, room_z - 1.8), dark, false)
