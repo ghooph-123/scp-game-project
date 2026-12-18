@@ -345,7 +345,7 @@ func _create_player() -> void:
 	player.add_child(camera)
 	flashlight = SpotLight3D.new()
 	flashlight.name = "Player flashlight"
-	flashlight.position = Vector3(0.08, 0.0, -0.12)
+	flashlight.position = Vector3(0.0, 0.0, -0.12)
 	flashlight.rotation_degrees = Vector3(-2.0, 0.0, 0.0)
 	flashlight.spot_range = 19.0
 	flashlight.spot_angle = 34.0
@@ -487,7 +487,6 @@ func _build_extension() -> void:
 	_add_box("Control desk base", Vector3(3.8, 1.0, 1.0), Vector3(-2.6, 0.5, room_z - 1.8), trim)
 	_add_box("Control desk top", Vector3(4.0, 0.12, 1.15), Vector3(-2.6, 1.06, room_z - 1.8), _material(Color(0.35, 0.39, 0.4), 0.45))
 	_add_box("Terminal screen", Vector3(1.2, 0.8, 0.08), Vector3(-2.6, 1.55, room_z - 2.1), _emission_material(Color(0.12, 0.55, 0.48)), false)
-	_add_box("Wall console", Vector3(2.0, 1.4, 0.18), Vector3(5.65, 1.65, room_z - 2.0), trim, false)
 	# Full wall-mounted enclosure: broad grey backplate plus a smaller control face.
 	_add_box("Auxiliary panel grey enclosure", Vector3(1.55, 1.12, 0.16), Vector3(5.78, 1.78, room_z), _material(Color(0.34, 0.37, 0.38), 0.48), false, Vector3(0, deg_to_rad(90.0), 0))
 	_add_box("Auxiliary power reset panel", Vector3(0.92, 0.70, 0.07), Vector3(5.675, 1.78, room_z), _material(Color(0.075, 0.095, 0.10), 0.38), false, Vector3(0, deg_to_rad(90.0), 0))
@@ -756,30 +755,20 @@ func _build_hud() -> void:
 	flashlight_label.text = "FLASHLIGHT  ON"
 	layer.add_child(flashlight_label)
 
-	# Symmetric reticle centered on the viewport's exact midpoint.
-	var reticle := Control.new()
+	# Minimal white aiming dot, centered on the viewport.
+	var reticle := ColorRect.new()
+	reticle.name = "Center aiming dot"
 	reticle.anchor_left = 0.5
 	reticle.anchor_top = 0.5
 	reticle.anchor_right = 0.5
 	reticle.anchor_bottom = 0.5
-	reticle.offset_left = -9.0
-	reticle.offset_top = -9.0
-	reticle.offset_right = 9.0
-	reticle.offset_bottom = 9.0
+	reticle.offset_left = -2.0
+	reticle.offset_top = -2.0
+	reticle.offset_right = 2.0
+	reticle.offset_bottom = 2.0
+	reticle.color = Color(1.0, 1.0, 1.0, 0.95)
 	reticle.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.add_child(reticle)
-	for stroke_data in [
-		[Vector2(8, 1), Vector2(2, 5)],
-		[Vector2(8, 12), Vector2(2, 5)],
-		[Vector2(1, 8), Vector2(5, 2)],
-		[Vector2(12, 8), Vector2(5, 2)]
-	]:
-		var stroke := ColorRect.new()
-		stroke.position = stroke_data[0]
-		stroke.size = stroke_data[1]
-		stroke.color = Color(0.82, 0.9, 0.88, 0.78)
-		stroke.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		reticle.add_child(stroke)
 	_update_hud("FIND THE SECURITY KEYCARD IN THE MAIN ROOM")
 
 func _update_hud(message: String = "") -> void:
