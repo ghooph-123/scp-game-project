@@ -11,16 +11,6 @@ func _ready() -> void:
 	_build_interface()
 	visible = false
 
-func _input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
-		if visible:
-			resume_requested.emit()
-		else:
-			visible = true
-			get_tree().paused = true
-			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-		get_viewport().set_input_as_handled()
-
 func _build_interface() -> void:
 	panel_root = Control.new()
 	panel_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -73,6 +63,7 @@ func _build_interface() -> void:
 	var resume := _make_button("RESUME  [ ESC ]")
 	resume.pressed.connect(func(): resume_requested.emit())
 	stack.add_child(resume)
+	resume.grab_focus()
 
 	var quit := _make_button("EXIT GAME")
 	quit.pressed.connect(func(): quit_requested.emit())
