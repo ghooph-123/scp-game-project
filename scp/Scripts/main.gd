@@ -86,7 +86,16 @@ func _build_environment() -> void:
 	env.ssil_enabled = true
 	env.ssil_intensity = 0.35
 	env.glow_enabled = true
-	env.glow_intensity = 0.14
+	env.glow_intensity = 0.22
+	env.glow_bloom = 0.08
+	env.fog_enabled = true
+	env.fog_light_color = Color(0.24, 0.29, 0.34)
+	env.fog_density = 0.0035
+	env.fog_sky_affect = 0.0
+	env.fog_depth_begin = 10.0
+	env.fog_depth_end = 72.0
+	env.fog_depth_curve = 1.15
+	env.tonemap_exposure = 1.04
 	world.environment = env
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-48.0, -28.0, 0.0)
@@ -180,7 +189,7 @@ func _build_facility() -> void:
 	_create_security_gate(metal, dark)
 
 	_add_sign("SECTOR 01  //  ACCESS CORRIDOR", Vector3(0, 3.05, -ROOM_DEPTH / 2.0 + 0.24), 0.24)
-	_add_sign("SITE-██  //  RESTRICTED AREA", Vector3(0, 3.0, GATE_Z + 0.42), 0.18)
+	_add_sign("SITE-■■  //  RESTRICTED AREA", Vector3(0, 3.0, GATE_Z + 0.42), 0.18)
 	_add_sign("AUTHORIZED PERSONNEL ONLY", Vector3(0, 2.88, GATE_Z + 0.4), 0.105)
 	_add_sign("MAINTENANCE  //  ELECTRICAL", Vector3(-6.48, 2.65, -6.2), 0.09)
 	_add_sign("VENTILATION  A-01", Vector3(-4.9, 3.36, -3.2), 0.08)
@@ -189,18 +198,52 @@ func _build_facility() -> void:
 	_add_box("West emergency strip", Vector3(0.045, 0.045, 16.5), Vector3(-6.55, 0.24, 0), _emission_material(Color(0.42, 0.045, 0.025)), false)
 	_add_box("East emergency strip", Vector3(0.045, 0.045, 16.5), Vector3(6.55, 0.24, 0), _emission_material(Color(0.42, 0.045, 0.025)), false)
 
-func _procedural_material(style: int) -> StandardMaterial3D:
-	# Clean architectural surfaces. No procedural noise or repeating pixel-like patterns.
+func _procedural_material(style: int) -> ShaderMaterial:
+	# Subtle, high-frequency surface variation breaks up flat surfaces without
+	# introducing the harsh tiled noise that made the earlier materials look blocky.
 	var colors := [
 		Color(0.39, 0.42, 0.43), # painted wall
 		Color(0.16, 0.18, 0.19), # sealed concrete floor
 		Color(0.25, 0.28, 0.29), # ceiling
 		Color(0.22, 0.25, 0.26)  # brushed metal
 	]
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = colors[clampi(style, 0, colors.size() - 1)]
-	mat.roughness = 0.78 if style != 3 else 0.48
-	mat.metallic = 0.0 if style != 3 else 0.38
+	var shader := Shader.new()
+	shader.code = """
+shader_type spatial;
+render_mode diffuse_burley, specular_schlick_ggx;
+uniform vec4 base_tint : source_color = vec4(0.3, 0.3, 0.3, 1.0);
+uniform float roughness_value = 0.78;
+uniform float metallic_value = 0.0;
+uniform float grain_scale = 180.0;
+float hash21(vec2 p) {
+	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+}
+float noise21(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	float a = hash21(i);
+	float b = hash21(i + vec2(1.0, 0.0));
+	float c = hash21(i + vec2(0.0, 1.0));
+	float d = hash21(i + vec2(1.0, 1.0));
+	return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
+void fragment() {
+	vec2 p = UV * grain_scale;
+	float broad = noise21(p * 0.16);
+	float fine = noise21(p * 1.9);
+	float variation = (broad - 0.5) * 0.045 + (fine - 0.5) * 0.018;
+	ALBEDO = base_tint.rgb * (1.0 + variation);
+	ROUGHNESS = clamp(roughness_value + (fine - 0.5) * 0.035, 0.2, 1.0);
+	METALLIC = metallic_value;
+}
+"""
+	var mat := ShaderMaterial.new()
+	mat.shader = shader
+	mat.set_shader_parameter("base_tint", colors[clampi(style, 0, colors.size() - 1)])
+	mat.set_shader_parameter("roughness_value", 0.82 if style != 3 else 0.46)
+	mat.set_shader_parameter("metallic_value", 0.0 if style != 3 else 0.42)
+	mat.set_shader_parameter("grain_scale", 145.0 if style == 1 else (230.0 if style == 3 else 175.0))
 	return mat
 
 func _material(color: Color, roughness: float = 0.88) -> StandardMaterial3D:
@@ -409,9 +452,9 @@ func _make_gate_leaf(leaf_name: String, leaf_position: Vector3, metal: Material,
 	return body
 
 func _build_extension() -> void:
-	var wall := _material(Color(0.29, 0.33, 0.36))
-	var floor_mat := _material(Color(0.13, 0.16, 0.18))
-	var ceiling := _material(Color(0.2, 0.23, 0.25))
+	var wall := _procedural_material(0)
+	var floor_mat := _procedural_material(1)
+	var ceiling := _procedural_material(2)
 	var trim := _material(Color(0.07, 0.09, 0.1))
 	var floor_z := -42.0
 	# A second corridor continues beyond the security checkpoint.
@@ -452,24 +495,38 @@ func _build_extension() -> void:
 		_add_light(Vector3(x, 3.4, room_z), 1.2, 8.0)
 
 func _build_alarm_system() -> void:
-	# Emergency lighting is separate from the normal luminaires so the
-	# blackout can switch systems cleanly without destroying the scene.
-	for z in [-28.0, -37.0, -46.0, -56.0]:
+	# Coverage is distributed through every built space: the main room,
+	# access corridor, post-gate corridor and control room.
+	var emergency_positions: Array[Vector3] = [
+		Vector3(-4.2, 3.2, -5.0), Vector3(4.2, 3.2, -5.0),
+		Vector3(-4.2, 3.2, 5.0), Vector3(4.2, 3.2, 5.0),
+		Vector3(0.0, 3.2, -13.0), Vector3(0.0, 3.2, -20.0), Vector3(0.0, 3.2, -27.0),
+		Vector3(0.0, 3.2, -36.0), Vector3(0.0, 3.2, -43.0), Vector3(0.0, 3.2, -50.0),
+		Vector3(-3.5, 3.2, -56.5), Vector3(3.5, 3.2, -56.5), Vector3(0.0, 3.2, -60.0)
+	]
+	for pos in emergency_positions:
 		var emergency := OmniLight3D.new()
 		emergency.name = "Emergency red light"
-		emergency.position = Vector3(0, 3.25, z)
+		emergency.position = pos
 		emergency.light_color = Color(1.0, 0.035, 0.018)
 		emergency.light_energy = 0.0
-		emergency.omni_range = 8.0
+		emergency.omni_range = 8.5
 		emergency.shadow_enabled = false
 		emergency.visible = false
 		add_child(emergency)
 		emergency_lights.append(emergency)
 
-	for x in [-1.25, 1.25]:
+	# Multiple physical alarm beacons are installed along the entire route.
+	var beacon_positions: Array[Vector3] = [
+		Vector3(-5.6, 3.48, -6.0), Vector3(5.6, 3.48, -6.0),
+		Vector3(-1.55, 3.48, -18.0), Vector3(1.55, 3.48, -27.0),
+		Vector3(-1.55, 3.48, -38.0), Vector3(1.55, 3.48, -48.0),
+		Vector3(-4.8, 3.48, -55.5), Vector3(4.8, 3.48, -55.5)
+	]
+	for pos in beacon_positions:
 		var beacon := Node3D.new()
 		beacon.name = "Emergency rotating beacon"
-		beacon.position = Vector3(x, 3.48, -27.6)
+		beacon.position = pos
 		var base := MeshInstance3D.new()
 		var base_mesh := CylinderMesh.new()
 		base_mesh.top_radius = 0.19
@@ -487,6 +544,13 @@ func _build_alarm_system() -> void:
 		lens.position.y = 0.17
 		lens.material_override = _emission_material(Color(0.65, 0.018, 0.008))
 		beacon.add_child(lens)
+		var rotor := MeshInstance3D.new()
+		var rotor_mesh := BoxMesh.new()
+		rotor_mesh.size = Vector3(0.38, 0.035, 0.055)
+		rotor.mesh = rotor_mesh
+		rotor.position.y = 0.31
+		rotor.material_override = _emission_material(Color(0.95, 0.025, 0.012))
+		beacon.add_child(rotor)
 		var beacon_light := OmniLight3D.new()
 		beacon_light.light_color = Color(1.0, 0.025, 0.01)
 		beacon_light.light_energy = 0.0
@@ -495,6 +559,7 @@ func _build_alarm_system() -> void:
 		beacon_light.visible = false
 		beacon.add_child(beacon_light)
 		beacon.set_meta("light", beacon_light)
+		beacon.set_meta("rotor", rotor)
 		beacon.visible = false
 		add_child(beacon)
 		alarm_beacons.append(beacon)
@@ -695,7 +760,9 @@ func _process(delta: float) -> void:
 				light.light_energy = pulse
 		for beacon in alarm_beacons:
 			if is_instance_valid(beacon):
-				beacon.rotation.y += delta * 2.8
+				var rotor = beacon.get_meta("rotor")
+				if is_instance_valid(rotor):
+					rotor.rotation.y += delta * 5.5
 				var beacon_light = beacon.get_meta("light")
 				if is_instance_valid(beacon_light):
 					beacon_light.light_energy = 0.45 + absf(sin(alarm_elapsed * 4.0)) * 1.3
