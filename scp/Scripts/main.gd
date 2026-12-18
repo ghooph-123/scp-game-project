@@ -32,6 +32,13 @@ var hud_status: Label
 var hud_hint: Label
 var hud_objective: Label
 var keycard_area: Area3D
+var normal_lights: Array[OmniLight3D] = []
+var emergency_lights: Array[OmniLight3D] = []
+var alarm_beacons: Array[Node3D] = []
+var power_failure_active := false
+var auxiliary_power_restored := false
+var alarm_elapsed := 0.0
+var aux_status_lamp: MeshInstance3D
 const GATE_Z := -30.8
 
 func _ready() -> void:
@@ -40,6 +47,7 @@ func _ready() -> void:
 	_build_environment()
 	_build_facility()
 	_build_extension()
+	_build_alarm_system()
 	_build_keycard()
 	_build_hud()
 	_create_player()
@@ -231,14 +239,17 @@ func _add_box(box_name: String, box_size: Vector3, box_position: Vector3, materi
 		node.add_child(collision)
 	add_child(node)
 
-func _add_light(pos: Vector3, energy: float, range_value: float) -> void:
+func _add_light(pos: Vector3, energy: float, range_value: float) -> OmniLight3D:
 	var light := OmniLight3D.new()
 	light.position = pos
 	light.light_color = Color(0.78, 0.86, 1.0)
 	light.light_energy = energy
 	light.omni_range = range_value
 	light.shadow_enabled = false
+	light.set_meta("normal_energy", energy)
+	normal_lights.append(light)
 	add_child(light)
+	return light
 
 func _add_sign(label_text: String, pos: Vector3, font_size: float) -> void:
 	# Physical sign plate: text is mounted onto a surface instead of floating in space.
@@ -423,6 +434,14 @@ func _build_extension() -> void:
 	_add_box("Control desk top", Vector3(4.0, 0.12, 1.15), Vector3(-2.6, 1.06, room_z - 1.8), _material(Color(0.35, 0.39, 0.4), 0.45))
 	_add_box("Terminal screen", Vector3(1.2, 0.8, 0.08), Vector3(-2.6, 1.55, room_z - 2.1), _emission_material(Color(0.12, 0.55, 0.48)), false)
 	_add_box("Wall console", Vector3(2.0, 1.4, 0.18), Vector3(5.65, 1.65, room_z - 2.0), trim, false)
+	_add_box("Auxiliary power reset panel", Vector3(0.9, 0.72, 0.12), Vector3(5.55, 1.75, room_z - 2.0), _material(Color(0.12, 0.16, 0.17), 0.42), false)
+	aux_status_lamp = MeshInstance3D.new()
+	var aux_lamp_mesh := BoxMesh.new()
+	aux_lamp_mesh.size = Vector3(0.12, 0.12, 0.045)
+	aux_status_lamp.mesh = aux_lamp_mesh
+	aux_status_lamp.material_override = _emission_material(Color(0.12, 0.72, 0.42))
+	aux_status_lamp.position = Vector3(5.55, 2.12, room_z - 1.91)
+	add_child(aux_status_lamp)
 	_add_sign("CONTROL / OBSERVATION", Vector3(0, 3.05, room_z - 5.7), 0.22)
 	_add_sign("AUTHORIZED PERSONNEL ONLY", Vector3(0, 2.9, GATE_Z - 0.5), 0.13)
 	for z in [-36.0, -42.0, -48.0]:
@@ -431,6 +450,91 @@ func _build_extension() -> void:
 	for x in [-3.5, 0.0, 3.5]:
 		_add_box("Control room light panel", Vector3(1.7, 0.045, 0.55), Vector3(x, WALL_HEIGHT - 0.18, room_z), _emission_material(Color(0.72, 0.82, 0.9)), false)
 		_add_light(Vector3(x, 3.4, room_z), 1.2, 8.0)
+
+func _build_alarm_system() -> void:
+	# Emergency lighting is separate from the normal luminaires so the
+	# blackout can switch systems cleanly without destroying the scene.
+	for z in [-28.0, -37.0, -46.0, -56.0]:
+		var emergency := OmniLight3D.new()
+		emergency.name = "Emergency red light"
+		emergency.position = Vector3(0, 3.25, z)
+		emergency.light_color = Color(1.0, 0.035, 0.018)
+		emergency.light_energy = 0.0
+		emergency.omni_range = 8.0
+		emergency.shadow_enabled = false
+		emergency.visible = false
+		add_child(emergency)
+		emergency_lights.append(emergency)
+
+	for x in [-1.25, 1.25]:
+		var beacon := Node3D.new()
+		beacon.name = "Emergency rotating beacon"
+		beacon.position = Vector3(x, 3.48, -27.6)
+		var base := MeshInstance3D.new()
+		var base_mesh := CylinderMesh.new()
+		base_mesh.top_radius = 0.19
+		base_mesh.bottom_radius = 0.22
+		base_mesh.height = 0.12
+		base.mesh = base_mesh
+		base.material_override = _material(Color(0.055, 0.065, 0.07), 0.35)
+		beacon.add_child(base)
+		var lens := MeshInstance3D.new()
+		var lens_mesh := CylinderMesh.new()
+		lens_mesh.top_radius = 0.13
+		lens_mesh.bottom_radius = 0.16
+		lens_mesh.height = 0.24
+		lens.mesh = lens_mesh
+		lens.position.y = 0.17
+		lens.material_override = _emission_material(Color(0.65, 0.018, 0.008))
+		beacon.add_child(lens)
+		var beacon_light := OmniLight3D.new()
+		beacon_light.light_color = Color(1.0, 0.025, 0.01)
+		beacon_light.light_energy = 0.0
+		beacon_light.omni_range = 5.5
+		beacon_light.position.y = 0.18
+		beacon_light.visible = false
+		beacon.add_child(beacon_light)
+		beacon.set_meta("light", beacon_light)
+		add_child(beacon)
+		alarm_beacons.append(beacon)
+
+func _trigger_power_failure() -> void:
+	if power_failure_active or auxiliary_power_restored:
+		return
+	power_failure_active = true
+	alarm_elapsed = 0.0
+	for light in normal_lights:
+		if is_instance_valid(light):
+			light.light_energy = float(light.get_meta("normal_energy", 1.0)) * 0.055
+	for light in emergency_lights:
+		if is_instance_valid(light):
+			light.visible = true
+			light.light_energy = 1.0
+	for beacon in alarm_beacons:
+		var beacon_light = beacon.get_meta("light")
+		if is_instance_valid(beacon_light):
+			beacon_light.visible = true
+			beacon_light.light_energy = 1.2
+	if is_instance_valid(aux_status_lamp):
+		aux_status_lamp.material_override = _emission_material(Color(0.9, 0.035, 0.012))
+	_update_hud("CRITICAL POWER FAILURE — RESTORE AUXILIARY POWER AT THE CONTROL PANEL")
+
+func _restore_auxiliary_power() -> void:
+	auxiliary_power_restored = true
+	power_failure_active = false
+	for light in normal_lights:
+		if is_instance_valid(light):
+			light.light_energy = float(light.get_meta("normal_energy", 1.0))
+	for light in emergency_lights:
+		if is_instance_valid(light):
+			light.visible = false
+	for beacon in alarm_beacons:
+		var beacon_light = beacon.get_meta("light")
+		if is_instance_valid(beacon_light):
+			beacon_light.visible = false
+	if is_instance_valid(aux_status_lamp):
+		aux_status_lamp.material_override = _emission_material(Color(0.12, 0.72, 0.42))
+	_update_hud("AUXILIARY POWER RESTORED — CONTROL SYSTEMS ONLINE")
 
 func _build_keycard() -> void:
 	var pedestal := Node3D.new()
@@ -545,18 +649,25 @@ func _update_hud(message: String = "") -> void:
 	if not is_instance_valid(hud_status):
 		return
 	hud_status.text = "SITE-██  |  ACCESS: " + ("LEVEL 1" if has_keycard else "UNAUTHORIZED")
-	hud_objective.text = "OBJECTIVE: " + ("CONTROL TERMINAL ACCESSED" if terminal_used else ("ACCESS THE CONTROL TERMINAL" if gate_open else ("OPEN THE SECURITY GATE" if has_keycard else "LOCATE A LEVEL 1 KEYCARD")))
+	hud_objective.text = "OBJECTIVE: " + ("AUXILIARY POWER RESTORED" if auxiliary_power_restored else ("RESTORE AUXILIARY POWER" if power_failure_active else ("ACCESS THE CONTROL TERMINAL" if gate_open else ("OPEN THE SECURITY GATE" if has_keycard else "LOCATE A LEVEL 1 KEYCARD"))))
 	if message != "":
 		hud_hint.text = message
 
 func _try_interact() -> void:
 	if player == null:
 		return
-	# The control-room terminal becomes available after passing the security gate.
+	# The control-room terminal triggers a facility-wide power incident.
 	var terminal_point := Vector3(-2.6, 1.55, -60.1)
 	if gate_open and player.global_position.distance_to(terminal_point) <= 2.5:
-		terminal_used = true
-		_update_hud("CONTROL TERMINAL ACCESSED — LOCAL SYSTEMS ONLINE")
+		if not terminal_used:
+			terminal_used = true
+			_trigger_power_failure()
+		else:
+			_update_hud("TERMINAL LINK ACTIVE — AUXILIARY POWER REQUIRED")
+		return
+	var auxiliary_panel_point := Vector3(4.7, 1.6, -60.0)
+	if power_failure_active and player.global_position.distance_to(auxiliary_panel_point) <= 2.5:
+		_restore_auxiliary_power()
 		return
 	var gate_point := Vector3(0, 1.0, GATE_Z)
 	var distance := player.global_position.distance_to(gate_point)
@@ -573,7 +684,19 @@ func _try_interact() -> void:
 	_update_hud("ACCESS GRANTED — GATE OPENING")
 
 func _process(delta: float) -> void:
-	if gate_open:
+	if power_failure_active and not get_tree().paused:
+		alarm_elapsed += delta
+		var pulse := 0.58 + absf(sin(alarm_elapsed * 5.2)) * 0.72
+		for light in emergency_lights:
+			if is_instance_valid(light):
+				light.light_energy = pulse
+		for beacon in alarm_beacons:
+			if is_instance_valid(beacon):
+				beacon.rotation.y += delta * 2.8
+				var beacon_light = beacon.get_meta("light")
+				if is_instance_valid(beacon_light):
+					beacon_light.light_energy = 0.45 + absf(sin(alarm_elapsed * 4.0)) * 1.3
+	if gate_open and not get_tree().paused:
 		gate_anim = minf(gate_anim + delta * 1.25, 1.0)
 	if is_instance_valid(gate_left) and is_instance_valid(gate_right):
 		# Smooth ease-in/ease-out and enough travel to clear the full doorway.
@@ -591,6 +714,8 @@ func _process(delta: float) -> void:
 	if player != null and is_instance_valid(hud_hint):
 		if gate_open and not terminal_used and player.global_position.distance_to(Vector3(-2.6, 1.55, -60.1)) < 3.0:
 			hud_hint.text = "E  —  ACCESS CONTROL TERMINAL"
+		elif power_failure_active and player.global_position.distance_to(Vector3(4.7, 1.6, -60.0)) < 3.0:
+			hud_hint.text = "E  —  RESET AUXILIARY POWER"
 		elif not gate_open and player.global_position.distance_to(Vector3(0, 1.0, GATE_Z)) < 3.8:
 			hud_hint.text = "E  —  OPEN SECURITY GATE" if has_keycard else "ACCESS DENIED  —  LEVEL 1 KEYCARD REQUIRED"
 		elif not has_keycard and player.global_position.distance_to(Vector3(4.0, 1.0, -1.0)) < 2.5:
