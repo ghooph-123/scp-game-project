@@ -10,6 +10,7 @@ config_version=5
 
 [application]
 
+run/main_scene="res://Scenes/main.tscn"
 config/name="SCP"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
