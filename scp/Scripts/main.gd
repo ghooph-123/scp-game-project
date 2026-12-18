@@ -15,6 +15,7 @@ var pitch := 0.0
 var has_keycard := false
 var terminal_used := false
 var stamina := 100.0
+var sprint_locked := false
 var stamina_bar: ProgressBar
 var stamina_label: Label
 var pause_menu: CanvasLayer
@@ -34,6 +35,7 @@ var keycard_area: Area3D
 const GATE_Z := -30.8
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	_setup_input()
 	_build_environment()
 	_build_facility()
@@ -289,7 +291,17 @@ func _create_player() -> void:
 	camera.add_child(flashlight)
 
 func _unhandled_input(event: InputEvent) -> void:
-	if player == null:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_ESCAPE:
+		if get_tree().paused:
+			_resume_game()
+		else:
+			get_tree().paused = true
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+			if is_instance_valid(pause_menu):
+				pause_menu.visible = true
+		get_viewport().set_input_as_handled()
+		return
+	if get_tree().paused or player == null:
 		return
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		player.rotate_y(-event.relative.x * MOUSE_SENSITIVITY)
@@ -313,11 +325,17 @@ func _physics_process(delta: float) -> void:
 	direction.y = 0
 	direction = direction.normalized()
 	var moving := input_vector.length() > 0.1
-	var sprinting := Input.is_action_pressed("sprint") and moving and stamina > 1.0 and not get_tree().paused
+	if stamina <= 0.0:
+		sprint_locked = true
+	elif sprint_locked and stamina >= 35.0:
+		sprint_locked = false
+	var sprinting := Input.is_action_pressed("sprint") and moving and stamina > 0.0 and not sprint_locked
 	if sprinting:
-		stamina = maxf(0.0, stamina - 26.0 * delta)
+		stamina = maxf(0.0, stamina - 28.0 * delta)
+		if stamina <= 0.0:
+			sprint_locked = true
 	else:
-		stamina = minf(100.0, stamina + 18.0 * delta)
+		stamina = minf(100.0, stamina + 22.0 * delta)
 	if is_instance_valid(stamina_bar):
 		stamina_bar.value = stamina
 	if is_instance_valid(stamina_label):
@@ -335,8 +353,8 @@ func _physics_process(delta: float) -> void:
 func _create_security_gate(metal: Material, dark: Material) -> void:
 	# Each moving door leaf is itself the physics body. This keeps its visual
 	# mesh and collision shape on exactly the same transform during animation.
-	gate_left = _make_gate_leaf("Sliding gate left", Vector3(-0.53, 1.475, GATE_Z), metal, dark)
-	gate_right = _make_gate_leaf("Sliding gate right", Vector3(0.53, 1.475, GATE_Z), metal, dark)
+	gate_left = _make_gate_leaf("Sliding gate left", Vector3(-0.52, 1.475, GATE_Z), metal, dark)
+	gate_right = _make_gate_leaf("Sliding gate right", Vector3(0.52, 1.475, GATE_Z), metal, dark)
 
 	# Independent collision barrier keeps the closed doorway physically blocked.
 	var blocker_body := StaticBody3D.new()
@@ -345,7 +363,7 @@ func _create_security_gate(metal: Material, dark: Material) -> void:
 	add_child(blocker_body)
 	gate_blocker = CollisionShape3D.new()
 	var blocker_shape := BoxShape3D.new()
-	blocker_shape.size = Vector3(2.1, 2.95, 0.22)
+	blocker_shape.size = Vector3(2.24, 2.95, 0.22)
 	gate_blocker.shape = blocker_shape
 	blocker_body.add_child(gate_blocker)
 
@@ -358,7 +376,7 @@ func _make_gate_leaf(leaf_name: String, leaf_position: Vector3, metal: Material,
 
 	var mesh_instance := MeshInstance3D.new()
 	var mesh := BoxMesh.new()
-	mesh.size = Vector3(1.05, 2.95, 0.16)
+	mesh.size = Vector3(1.12, 2.95, 0.16)
 	mesh_instance.mesh = mesh
 	mesh_instance.material_override = metal
 	body.add_child(mesh_instance)
@@ -463,6 +481,8 @@ func _setup_pause_menu() -> void:
 	pause_menu.quit_requested.connect(_quit_game)
 
 func _resume_game() -> void:
+	if is_instance_valid(pause_menu):
+		pause_menu.visible = false
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
@@ -497,12 +517,16 @@ func _build_hud() -> void:
 	hud_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	layer.add_child(hud_hint)
 	stamina_label = Label.new()
-	stamina_label.position = Vector2(24, 88)
+	stamina_label.anchor_top = 1.0
+	stamina_label.anchor_bottom = 1.0
+	stamina_label.position = Vector2(24, -76)
 	stamina_label.add_theme_font_size_override("font_size", 13)
 	stamina_label.add_theme_color_override("font_color", Color(0.68, 0.78, 0.82))
 	layer.add_child(stamina_label)
 	stamina_bar = ProgressBar.new()
-	stamina_bar.position = Vector2(24, 110)
+	stamina_bar.anchor_top = 1.0
+	stamina_bar.anchor_bottom = 1.0
+	stamina_bar.position = Vector2(24, -48)
 	stamina_bar.size = Vector2(220, 12)
 	stamina_bar.min_value = 0
 	stamina_bar.max_value = 100
@@ -554,8 +578,8 @@ func _process(delta: float) -> void:
 	if is_instance_valid(gate_left) and is_instance_valid(gate_right):
 		# Smooth ease-in/ease-out and enough travel to clear the full doorway.
 		var eased := gate_anim * gate_anim * (3.0 - 2.0 * gate_anim)
-		gate_left.position = Vector3(lerpf(-0.53, -1.82, eased), 1.475, GATE_Z)
-		gate_right.position = Vector3(lerpf(0.53, 1.82, eased), 1.475, GATE_Z)
+		gate_left.position = Vector3(lerpf(-0.52, -2.05, eased), 1.475, GATE_Z)
+		gate_right.position = Vector3(lerpf(0.52, 2.05, eased), 1.475, GATE_Z)
 		# Fail-safe: once the panels have visibly cleared the opening, remove
 		# their collision so a stale physics transform cannot trap the player.
 		if gate_anim >= 1.0:
