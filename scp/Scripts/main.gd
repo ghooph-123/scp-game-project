@@ -13,6 +13,7 @@ var player: CharacterBody3D
 var camera: Camera3D
 var pitch := 0.0
 var has_keycard := false
+var terminal_used := false
 var gate_open := false
 var gate_anim := 0.0
 var gate_left: AnimatableBody3D
@@ -458,6 +459,12 @@ func _update_hud(message: String = "") -> void:
 func _try_interact() -> void:
 	if player == null:
 		return
+	# The control-room terminal becomes available after passing the security gate.
+	var terminal_point := Vector3(-2.6, 1.55, -60.1)
+	if gate_open and player.global_position.distance_to(terminal_point) <= 2.5:
+		terminal_used = true
+		_update_hud("CONTROL TERMINAL ACCESSED — LOCAL SYSTEMS ONLINE")
+		return
 	var gate_point := Vector3(0, 1.0, GATE_Z)
 	var distance := player.global_position.distance_to(gate_point)
 	if distance > 5.0:
@@ -489,7 +496,9 @@ func _process(delta: float) -> void:
 				if is_instance_valid(shape):
 					shape.set_deferred("disabled", true)
 	if player != null and is_instance_valid(hud_hint):
-		if not gate_open and player.global_position.distance_to(Vector3(0, 1.0, GATE_Z)) < 3.8:
+		if gate_open and not terminal_used and player.global_position.distance_to(Vector3(-2.6, 1.55, -60.1)) < 3.0:
+			hud_hint.text = "E  —  ACCESS CONTROL TERMINAL"
+		elif not gate_open and player.global_position.distance_to(Vector3(0, 1.0, GATE_Z)) < 3.8:
 			hud_hint.text = "E  —  OPEN SECURITY GATE" if has_keycard else "ACCESS DENIED  —  LEVEL 1 KEYCARD REQUIRED"
 		elif not has_keycard and player.global_position.distance_to(Vector3(4.0, 1.0, -1.0)) < 2.5:
 			hud_hint.text = "WALK CLOSER TO COLLECT KEYCARD"
