@@ -396,7 +396,7 @@ func _physics_process(delta: float) -> void:
 		sprint_locked = false
 	var sprinting := Input.is_action_pressed("sprint") and moving and stamina > 0.0 and not sprint_locked
 	if sprinting:
-		stamina = maxf(0.0, stamina - 22.0 * delta)
+		stamina = maxf(0.0, stamina - 17.5 * delta)
 		if stamina <= 0.0:
 			sprint_locked = true
 	else:
@@ -488,13 +488,15 @@ func _build_extension() -> void:
 	_add_box("Control desk top", Vector3(4.0, 0.12, 1.15), Vector3(-2.6, 1.06, room_z - 1.8), _material(Color(0.35, 0.39, 0.4), 0.45))
 	_add_box("Terminal screen", Vector3(1.2, 0.8, 0.08), Vector3(-2.6, 1.55, room_z - 2.1), _emission_material(Color(0.12, 0.55, 0.48)), false)
 	_add_box("Wall console", Vector3(2.0, 1.4, 0.18), Vector3(5.65, 1.65, room_z - 2.0), trim, false)
-	_add_box("Auxiliary power reset panel", Vector3(0.9, 0.72, 0.12), Vector3(5.76, 1.75, room_z), _material(Color(0.12, 0.16, 0.17), 0.42), false, Vector3(0, deg_to_rad(90.0), 0))
+	# Full wall-mounted enclosure: broad grey backplate plus a smaller control face.
+	_add_box("Auxiliary panel grey enclosure", Vector3(1.55, 1.12, 0.16), Vector3(5.78, 1.78, room_z), _material(Color(0.34, 0.37, 0.38), 0.48), false, Vector3(0, deg_to_rad(90.0), 0))
+	_add_box("Auxiliary power reset panel", Vector3(0.92, 0.70, 0.07), Vector3(5.675, 1.78, room_z), _material(Color(0.075, 0.095, 0.10), 0.38), false, Vector3(0, deg_to_rad(90.0), 0))
 	aux_status_lamp = MeshInstance3D.new()
 	var aux_lamp_mesh := BoxMesh.new()
 	aux_lamp_mesh.size = Vector3(0.12, 0.12, 0.045)
 	aux_status_lamp.mesh = aux_lamp_mesh
 	aux_status_lamp.material_override = _emission_material(Color(0.12, 0.72, 0.42))
-	aux_status_lamp.position = Vector3(5.68, 2.12, room_z)
+	aux_status_lamp.position = Vector3(5.625, 2.08, room_z)
 	add_child(aux_status_lamp)
 	_add_sign("CONTROL / OBSERVATION", Vector3(0, 3.05, room_z - 5.7), 0.22)
 	_add_sign("AUTHORIZED PERSONNEL ONLY", Vector3(0, 2.9, GATE_Z - 0.5), 0.13)
@@ -536,8 +538,9 @@ func _build_alarm_system() -> void:
 	]
 	for pos in beacon_positions:
 		var beacon := Node3D.new()
-		beacon.name = "Emergency rotating beacon"
+		beacon.name = "Emergency ceiling beacon"
 		beacon.position = pos
+		beacon.rotation.x = PI
 		var base := MeshInstance3D.new()
 		var base_mesh := CylinderMesh.new()
 		base_mesh.top_radius = 0.19
@@ -555,13 +558,6 @@ func _build_alarm_system() -> void:
 		lens.position.y = 0.17
 		lens.material_override = _emission_material(Color(0.65, 0.018, 0.008))
 		beacon.add_child(lens)
-		var rotor := MeshInstance3D.new()
-		var rotor_mesh := BoxMesh.new()
-		rotor_mesh.size = Vector3(0.38, 0.035, 0.055)
-		rotor.mesh = rotor_mesh
-		rotor.position.y = 0.31
-		rotor.material_override = _emission_material(Color(0.95, 0.025, 0.012))
-		beacon.add_child(rotor)
 		var beacon_light := OmniLight3D.new()
 		beacon_light.light_color = Color(1.0, 0.025, 0.01)
 		beacon_light.light_energy = 0.0
@@ -570,7 +566,6 @@ func _build_alarm_system() -> void:
 		beacon_light.visible = false
 		beacon.add_child(beacon_light)
 		beacon.set_meta("light", beacon_light)
-		beacon.set_meta("rotor", rotor)
 		beacon.visible = false
 		add_child(beacon)
 		alarm_beacons.append(beacon)
@@ -761,21 +756,23 @@ func _build_hud() -> void:
 	flashlight_label.text = "FLASHLIGHT  ON"
 	layer.add_child(flashlight_label)
 
-	# Small fixed reticle: four separate strokes, deliberately low contrast.
+	# Symmetric reticle centered on the viewport's exact midpoint.
 	var reticle := Control.new()
 	reticle.anchor_left = 0.5
 	reticle.anchor_top = 0.5
 	reticle.anchor_right = 0.5
 	reticle.anchor_bottom = 0.5
-	reticle.position = Vector2(-8, -8)
-	reticle.size = Vector2(16, 16)
+	reticle.offset_left = -9.0
+	reticle.offset_top = -9.0
+	reticle.offset_right = 9.0
+	reticle.offset_bottom = 9.0
 	reticle.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.add_child(reticle)
 	for stroke_data in [
-		[Vector2(7, 1), Vector2(2, 5)],
-		[Vector2(7, 10), Vector2(2, 5)],
-		[Vector2(1, 7), Vector2(5, 2)],
-		[Vector2(10, 7), Vector2(5, 2)]
+		[Vector2(8, 1), Vector2(2, 5)],
+		[Vector2(8, 12), Vector2(2, 5)],
+		[Vector2(1, 8), Vector2(5, 2)],
+		[Vector2(12, 8), Vector2(5, 2)]
 	]:
 		var stroke := ColorRect.new()
 		stroke.position = stroke_data[0]
@@ -832,10 +829,7 @@ func _process(delta: float) -> void:
 				light.light_energy = pulse
 		for beacon in alarm_beacons:
 			if is_instance_valid(beacon):
-				var rotor = beacon.get_meta("rotor")
-				if is_instance_valid(rotor):
-					rotor.rotation.y += delta * 5.5
-				var beacon_light = beacon.get_meta("light")
+					var beacon_light = beacon.get_meta("light")
 				if is_instance_valid(beacon_light):
 					beacon_light.light_energy = 0.45 + absf(sin(alarm_elapsed * 4.0)) * 1.3
 	if gate_open and not get_tree().paused:
