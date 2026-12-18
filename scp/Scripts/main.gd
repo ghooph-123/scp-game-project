@@ -55,20 +55,20 @@ func _build_environment() -> void:
 	env.background_color = Color(0.025, 0.032, 0.04)
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color(0.42, 0.48, 0.55)
-	env.ambient_light_energy = 0.42
+	env.ambient_light_energy = 0.24
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	env.ssao_enabled = true
 	env.ssao_radius = 2.0
-	env.ssao_intensity = 1.15
+	env.ssao_intensity = 0.9
 	env.ssil_enabled = true
-	env.ssil_intensity = 0.65
+	env.ssil_intensity = 0.35
 	env.glow_enabled = true
-	env.glow_intensity = 0.35
+	env.glow_intensity = 0.14
 	world.environment = env
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-48.0, -28.0, 0.0)
 	sun.light_color = Color(0.66, 0.76, 0.9)
-	sun.light_energy = 0.22
+	sun.light_energy = 0.07
 	sun.shadow_enabled = true
 	add_child(sun)
 	add_child(world)
@@ -152,8 +152,6 @@ func _build_facility() -> void:
 	# Door frame and indicator: existing interaction and sliding panels remain intact.
 	_add_box("Security door frame", Vector3(2.55, 3.35, 0.24), Vector3(0, 1.65, GATE_Z), dark, false)
 	_create_security_gate(metal, dark)
-	_add_box("Door status lamp housing", Vector3(0.32, 0.24, 0.12), Vector3(1.0, 3.0, GATE_Z - 0.2), dark, false)
-	_add_box("Door status lamp", Vector3(0.16, 0.09, 0.05), Vector3(1.0, 3.0, GATE_Z - 0.28), _emission_material(Color(0.82, 0.12, 0.07)), false)
 
 	_add_sign("SECTOR 01  //  ACCESS CORRIDOR", Vector3(0, 3.05, -ROOM_DEPTH / 2.0 + 0.24), 0.24)
 	_add_sign("SITE-██  //  RESTRICTED AREA", Vector3(0, 3.0, GATE_Z + 0.42), 0.18)
@@ -165,73 +163,19 @@ func _build_facility() -> void:
 	_add_box("West emergency strip", Vector3(0.045, 0.045, 16.5), Vector3(-6.55, 0.24, 0), _emission_material(Color(0.42, 0.045, 0.025)), false)
 	_add_box("East emergency strip", Vector3(0.045, 0.045, 16.5), Vector3(6.55, 0.24, 0), _emission_material(Color(0.42, 0.045, 0.025)), false)
 
-func _procedural_material(style: int) -> ShaderMaterial:
-	var shader := Shader.new()
-	shader.code = """
-shader_type spatial;
-render_mode diffuse_burley, specular_schlick_ggx;
-uniform int surface_style = 0;
-varying vec3 world_pos;
-float hash31(vec3 p) {
-	p = fract(p * 0.1031);
-	p += dot(p, p.yzx + 33.33);
-	return fract((p.x + p.y) * p.z);
-}
-float noise3(vec3 p) {
-	vec3 i = floor(p);
-	vec3 f = fract(p);
-	f = f * f * (3.0 - 2.0 * f);
-	return mix(mix(mix(hash31(i), hash31(i + vec3(1,0,0)), f.x),
-	mix(hash31(i + vec3(0,1,0)), hash31(i + vec3(1,1,0)), f.x), f.y),
-	mix(mix(hash31(i + vec3(0,0,1)), hash31(i + vec3(1,0,1)), f.x),
-	mix(hash31(i + vec3(0,1,1)), hash31(i + vec3(1,1,1)), f.x), f.y), f.z);
-}
-void vertex() {
-	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-}
-void fragment() {
-	vec3 p = world_pos;
-	float broad = noise3(p * 1.15);
-	float fine = noise3(p * 13.0);
-	float micro = noise3(p * 47.0);
-	float grain = (broad - 0.5) * 0.18 + (fine - 0.5) * 0.10 + (micro - 0.5) * 0.045;
-	vec3 base;
-	float rough = 0.82;
-	if (surface_style == 0) {
-		float panel_line = smoothstep(0.965, 0.99, abs(fract(p.y * 1.05) - 0.5) * 2.0);
-		float seam = smoothstep(0.985, 0.999, abs(fract(p.z * 0.42) - 0.5) * 2.0);
-		base = vec3(0.31, 0.35, 0.37) + grain;
-		base *= 1.0 - panel_line * 0.10 - seam * 0.13;
-		rough = 0.9;
-	} else if (surface_style == 1) {
-		vec2 tile = abs(fract(p.xz * 0.5) - 0.5);
-		float grout = 1.0 - smoothstep(0.018, 0.035, min(tile.x, tile.y));
-		base = vec3(0.105, 0.125, 0.14) + grain * 0.7;
-		base *= 1.0 - grout * 0.30;
-		float worn = smoothstep(0.58, 0.82, noise3(p * 2.7));
-		base += vec3(0.035) * worn;
-		rough = 0.68;
-	} else if (surface_style == 2) {
-		base = vec3(0.19, 0.22, 0.24) + grain * 0.55;
-		float seams = smoothstep(0.975, 0.995, abs(fract(p.x * 0.5) - 0.5) * 2.0);
-		base *= 1.0 - seams * 0.16;
-		rough = 0.86;
-	} else {
-		float brushed = noise3(vec3(p.x * 1.5, p.y * 26.0, p.z * 1.5));
-		base = vec3(0.105, 0.135, 0.15) + (brushed - 0.5) * 0.09 + grain * 0.25;
-		float seam = smoothstep(0.988, 0.999, abs(fract(p.y * 0.8) - 0.5) * 2.0);
-		base *= 1.0 - seam * 0.25;
-		rough = 0.42;
-	}
-	ALBEDO = clamp(base, vec3(0.015), vec3(0.8));
-	ROUGHNESS = rough;
-	METALLIC = surface_style == 3 ? 0.72 : 0.08;
-}
-"""
-	var material := ShaderMaterial.new()
-	material.shader = shader
-	material.set_shader_parameter("surface_style", style)
-	return material
+func _procedural_material(style: int) -> StandardMaterial3D:
+	# Clean architectural surfaces. No procedural noise or repeating pixel-like patterns.
+	var colors := [
+		Color(0.39, 0.42, 0.43), # painted wall
+		Color(0.16, 0.18, 0.19), # sealed concrete floor
+		Color(0.25, 0.28, 0.29), # ceiling
+		Color(0.22, 0.25, 0.26)  # brushed metal
+	]
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = colors[clampi(style, 0, colors.size() - 1)]
+	mat.roughness = 0.78 if style != 3 else 0.48
+	mat.metallic = 0.0 if style != 3 else 0.38
+	return mat
 
 func _material(color: Color, roughness: float = 0.88) -> StandardMaterial3D:
 	var mat := StandardMaterial3D.new()
@@ -347,7 +291,8 @@ func _create_security_gate(metal: Material, dark: Material) -> void:
 	gate_right.position = Vector3(0.53, 0, GATE_Z)
 	add_child(gate_right)
 	for panel in [gate_left, gate_right]:
-		var body := StaticBody3D.new()
+		var body := AnimatableBody3D.new()
+		body.sync_to_physics = true
 		panel.add_child(body)
 		var mesh_instance := MeshInstance3D.new()
 		var mesh := BoxMesh.new()
@@ -496,11 +441,12 @@ func _try_interact() -> void:
 
 func _process(delta: float) -> void:
 	if gate_open:
-		gate_anim = minf(gate_anim + delta * 1.15, 1.0)
+		gate_anim = minf(gate_anim + delta * 1.25, 1.0)
 	if is_instance_valid(gate_left) and is_instance_valid(gate_right):
-		var slide := 1.25 * gate_anim
-		gate_left.position.x = lerpf(-0.53, -1.25, gate_anim)
-		gate_right.position.x = lerpf(0.53, 1.25, gate_anim)
+		# Smooth ease-in/ease-out and enough travel to clear the full doorway.
+		var eased := gate_anim * gate_anim * (3.0 - 2.0 * gate_anim)
+		gate_left.position.x = lerpf(-0.53, -1.78, eased)
+		gate_right.position.x = lerpf(0.53, 1.78, eased)
 	if player != null and is_instance_valid(hud_hint):
 		if not gate_open and player.global_position.distance_to(Vector3(0, 1.0, GATE_Z)) < 3.8:
 			hud_hint.text = "E  —  USE SECURITY GATE"
