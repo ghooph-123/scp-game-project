@@ -395,7 +395,7 @@ func _physics_process(delta: float) -> void:
 		sprint_locked = false
 	var sprinting := Input.is_action_pressed("sprint") and moving and stamina > 0.0 and not sprint_locked
 	if sprinting:
-		stamina = maxf(0.0, stamina - 28.0 * delta)
+		stamina = maxf(0.0, stamina - 22.0 * delta)
 		if stamina <= 0.0:
 			sprint_locked = true
 	else:
@@ -487,13 +487,13 @@ func _build_extension() -> void:
 	_add_box("Control desk top", Vector3(4.0, 0.12, 1.15), Vector3(-2.6, 1.06, room_z - 1.8), _material(Color(0.35, 0.39, 0.4), 0.45))
 	_add_box("Terminal screen", Vector3(1.2, 0.8, 0.08), Vector3(-2.6, 1.55, room_z - 2.1), _emission_material(Color(0.12, 0.55, 0.48)), false)
 	_add_box("Wall console", Vector3(2.0, 1.4, 0.18), Vector3(5.65, 1.65, room_z - 2.0), trim, false)
-	_add_box("Auxiliary power reset panel", Vector3(0.9, 0.72, 0.12), Vector3(5.55, 1.75, room_z - 1.82), _material(Color(0.12, 0.16, 0.17), 0.42), false)
+	_add_box("Auxiliary power reset panel", Vector3(0.9, 0.72, 0.12), Vector3(5.76, 1.75, room_z), _material(Color(0.12, 0.16, 0.17), 0.42), false, Vector3(0, deg_to_rad(90.0), 0))
 	aux_status_lamp = MeshInstance3D.new()
 	var aux_lamp_mesh := BoxMesh.new()
 	aux_lamp_mesh.size = Vector3(0.12, 0.12, 0.045)
 	aux_status_lamp.mesh = aux_lamp_mesh
 	aux_status_lamp.material_override = _emission_material(Color(0.12, 0.72, 0.42))
-	aux_status_lamp.position = Vector3(5.55, 2.12, room_z - 1.72)
+	aux_status_lamp.position = Vector3(5.68, 2.12, room_z)
 	add_child(aux_status_lamp)
 	_add_sign("CONTROL / OBSERVATION", Vector3(0, 3.05, room_z - 5.7), 0.22)
 	_add_sign("AUTHORIZED PERSONNEL ONLY", Vector3(0, 2.9, GATE_Z - 0.5), 0.13)
@@ -766,15 +766,15 @@ func _build_hud() -> void:
 	reticle.anchor_top = 0.5
 	reticle.anchor_right = 0.5
 	reticle.anchor_bottom = 0.5
-	reticle.position = Vector2(-6, -6)
-	reticle.size = Vector2(12, 12)
+	reticle.position = Vector2(-8, -8)
+	reticle.size = Vector2(16, 16)
 	reticle.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.add_child(reticle)
 	for stroke_data in [
-		[Vector2(5, 0), Vector2(2, 4)],
-		[Vector2(5, 8), Vector2(2, 4)],
-		[Vector2(0, 5), Vector2(4, 2)],
-		[Vector2(8, 5), Vector2(4, 2)]
+		[Vector2(7, 1), Vector2(2, 5)],
+		[Vector2(7, 10), Vector2(2, 5)],
+		[Vector2(1, 7), Vector2(5, 2)],
+		[Vector2(10, 7), Vector2(5, 2)]
 	]:
 		var stroke := ColorRect.new()
 		stroke.position = stroke_data[0]
@@ -804,7 +804,7 @@ func _try_interact() -> void:
 		else:
 			_update_hud("TERMINAL LINK ACTIVE — AUXILIARY POWER REQUIRED")
 		return
-	var auxiliary_panel_point := Vector3(4.7, 1.6, -59.8)
+	var auxiliary_panel_point := Vector3(5.35, 1.6, -58.0)
 	if power_failure_active and player.global_position.distance_to(auxiliary_panel_point) <= 2.5:
 		_restore_auxiliary_power()
 		return
@@ -855,7 +855,7 @@ func _process(delta: float) -> void:
 	if player != null and is_instance_valid(hud_hint):
 		if gate_open and not terminal_used and player.global_position.distance_to(Vector3(-2.6, 1.55, -60.1)) < 3.0:
 			hud_hint.text = "E  —  ACCESS CONTROL TERMINAL"
-		elif power_failure_active and player.global_position.distance_to(Vector3(4.7, 1.6, -60.0)) < 3.0:
+		elif power_failure_active and player.global_position.distance_to(Vector3(5.35, 1.6, -58.0)) < 3.0:
 			hud_hint.text = "E  —  RESET AUXILIARY POWER"
 		elif not gate_open and player.global_position.distance_to(Vector3(0, 1.0, GATE_Z)) < 3.8:
 			hud_hint.text = "E  —  OPEN SECURITY GATE" if has_keycard else "ACCESS DENIED  —  LEVEL 1 KEYCARD REQUIRED"
