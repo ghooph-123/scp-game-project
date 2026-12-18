@@ -434,13 +434,13 @@ func _build_extension() -> void:
 	_add_box("Control desk top", Vector3(4.0, 0.12, 1.15), Vector3(-2.6, 1.06, room_z - 1.8), _material(Color(0.35, 0.39, 0.4), 0.45))
 	_add_box("Terminal screen", Vector3(1.2, 0.8, 0.08), Vector3(-2.6, 1.55, room_z - 2.1), _emission_material(Color(0.12, 0.55, 0.48)), false)
 	_add_box("Wall console", Vector3(2.0, 1.4, 0.18), Vector3(5.65, 1.65, room_z - 2.0), trim, false)
-	_add_box("Auxiliary power reset panel", Vector3(0.9, 0.72, 0.12), Vector3(5.55, 1.75, room_z - 2.0), _material(Color(0.12, 0.16, 0.17), 0.42), false)
+	_add_box("Auxiliary power reset panel", Vector3(0.9, 0.72, 0.12), Vector3(5.55, 1.75, room_z - 1.82), _material(Color(0.12, 0.16, 0.17), 0.42), false)
 	aux_status_lamp = MeshInstance3D.new()
 	var aux_lamp_mesh := BoxMesh.new()
 	aux_lamp_mesh.size = Vector3(0.12, 0.12, 0.045)
 	aux_status_lamp.mesh = aux_lamp_mesh
 	aux_status_lamp.material_override = _emission_material(Color(0.12, 0.72, 0.42))
-	aux_status_lamp.position = Vector3(5.55, 2.12, room_z - 1.91)
+	aux_status_lamp.position = Vector3(5.55, 2.12, room_z - 1.72)
 	add_child(aux_status_lamp)
 	_add_sign("CONTROL / OBSERVATION", Vector3(0, 3.05, room_z - 5.7), 0.22)
 	_add_sign("AUTHORIZED PERSONNEL ONLY", Vector3(0, 2.9, GATE_Z - 0.5), 0.13)
@@ -495,6 +495,7 @@ func _build_alarm_system() -> void:
 		beacon_light.visible = false
 		beacon.add_child(beacon_light)
 		beacon.set_meta("light", beacon_light)
+		beacon.visible = false
 		add_child(beacon)
 		alarm_beacons.append(beacon)
 
@@ -511,6 +512,7 @@ func _trigger_power_failure() -> void:
 			light.visible = true
 			light.light_energy = 1.0
 	for beacon in alarm_beacons:
+		beacon.visible = true
 		var beacon_light = beacon.get_meta("light")
 		if is_instance_valid(beacon_light):
 			beacon_light.visible = true
@@ -529,6 +531,7 @@ func _restore_auxiliary_power() -> void:
 		if is_instance_valid(light):
 			light.visible = false
 	for beacon in alarm_beacons:
+		beacon.visible = false
 		var beacon_light = beacon.get_meta("light")
 		if is_instance_valid(beacon_light):
 			beacon_light.visible = false
@@ -665,7 +668,7 @@ func _try_interact() -> void:
 		else:
 			_update_hud("TERMINAL LINK ACTIVE — AUXILIARY POWER REQUIRED")
 		return
-	var auxiliary_panel_point := Vector3(4.7, 1.6, -60.0)
+	var auxiliary_panel_point := Vector3(4.7, 1.6, -59.8)
 	if power_failure_active and player.global_position.distance_to(auxiliary_panel_point) <= 2.5:
 		_restore_auxiliary_power()
 		return
