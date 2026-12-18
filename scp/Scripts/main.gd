@@ -18,6 +18,9 @@ var stamina := 100.0
 var stamina_bar: ProgressBar
 var stamina_label: Label
 var pause_menu: CanvasLayer
+var flashlight: SpotLight3D
+var flashlight_label: Label
+var flashlight_on := true
 var gate_open := false
 var gate_anim := 0.0
 var gate_left: AnimatableBody3D
@@ -49,6 +52,7 @@ func _setup_input() -> void:
 	_add_key("sprint", KEY_SHIFT)
 	_add_key("jump", KEY_SPACE)
 	_add_key("interact", KEY_E)
+	_add_key("flashlight", KEY_F)
 
 func _add_key(action: String, key: Key) -> void:
 	if not InputMap.has_action(action):
@@ -272,6 +276,17 @@ func _create_player() -> void:
 	camera.fov = 85.0
 	camera.current = true
 	player.add_child(camera)
+	flashlight = SpotLight3D.new()
+	flashlight.name = "Player flashlight"
+	flashlight.position = Vector3(0.08, 0.0, -0.12)
+	flashlight.rotation_degrees = Vector3(-2.0, 0.0, 0.0)
+	flashlight.spot_range = 19.0
+	flashlight.spot_angle = 34.0
+	flashlight.light_energy = 2.1
+	flashlight.light_color = Color(0.82, 0.9, 1.0)
+	flashlight.shadow_enabled = true
+	flashlight.visible = flashlight_on
+	camera.add_child(flashlight)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if player == null:
@@ -288,6 +303,11 @@ func _physics_process(delta: float) -> void:
 		return
 	if Input.is_action_just_pressed("interact"):
 		_try_interact()
+	if Input.is_action_just_pressed("flashlight") and is_instance_valid(flashlight):
+		flashlight_on = not flashlight_on
+		flashlight.visible = flashlight_on
+		if is_instance_valid(flashlight_label):
+			flashlight_label.text = "FLASHLIGHT  " + ("ON" if flashlight_on else "OFF")
 	var input_vector := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
 	var direction := player.global_transform.basis * Vector3(input_vector.x, 0, input_vector.y)
 	direction.y = 0
@@ -489,6 +509,12 @@ func _build_hud() -> void:
 	stamina_bar.value = 100
 	stamina_bar.show_percentage = false
 	layer.add_child(stamina_bar)
+	flashlight_label = Label.new()
+	flashlight_label.position = Vector2(24, 132)
+	flashlight_label.add_theme_font_size_override("font_size", 13)
+	flashlight_label.add_theme_color_override("font_color", Color(0.68, 0.78, 0.82))
+	flashlight_label.text = "FLASHLIGHT  ON"
+	layer.add_child(flashlight_label)
 	_update_hud("FIND THE SECURITY KEYCARD IN THE MAIN ROOM")
 
 func _update_hud(message: String = "") -> void:
