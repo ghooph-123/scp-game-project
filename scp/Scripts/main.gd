@@ -522,9 +522,9 @@ func _build_extension() -> void:
 	_add_box("Rack vertical cable trunk", Vector3(0.18, 2.55, 0.18), Vector3(5.25, 2.0, room_z - 5.62), metal, false)
 	_add_box("Rack cable entry cover", Vector3(0.28, 0.16, 0.25), Vector3(5.25, 0.62, room_z - 5.62), dark, false)
 	# Narrow inspection bench opposite the main control desk.
-	_add_box("Inspection bench top", Vector3(2.1, 0.10, 0.72), Vector3(2.75, 0.92, room_z + 2.6), trim, false)
-	_add_box("Inspection bench pedestal", Vector3(0.18, 0.86, 0.18), Vector3(2.75, 0.45, room_z + 2.6), metal, false)
-	_add_box("Inspection bench lower shelf", Vector3(1.82, 0.06, 0.56), Vector3(2.75, 0.34, room_z + 2.6), dark, false)
+	_add_box("Inspection bench top", Vector3(2.1, 0.10, 0.72), Vector3(2.75, 0.92, room_z + 2.6), trim)
+	_add_box("Inspection bench pedestal", Vector3(0.18, 0.86, 0.18), Vector3(2.75, 0.45, room_z + 2.6), metal)
+	_add_box("Inspection bench lower shelf", Vector3(1.82, 0.06, 0.56), Vector3(2.75, 0.34, room_z + 2.6), dark)
 	# Utility enclosures flank the room entrance.
 	_add_box("Control room west utility box", Vector3(0.10, 0.72, 0.62), Vector3(-5.78, 1.72, room_z + 4.65), dark, false)
 	_add_box("Control room east utility box", Vector3(0.10, 0.72, 0.62), Vector3(5.78, 1.72, room_z + 4.65), dark, false)
@@ -680,7 +680,7 @@ func _restore_auxiliary_power() -> void:
 	_update_hud("AUXILIARY POWER RESTORED — CONTROL SYSTEMS ONLINE")
 
 func _build_keycard() -> void:
-	var pedestal := Node3D.new()
+	var pedestal := StaticBody3D.new()
 	pedestal.name = "Keycard pedestal"
 	pedestal.position = Vector3(4.0, 0.0, -1.0)
 	add_child(pedestal)
@@ -693,6 +693,13 @@ func _build_keycard() -> void:
 	base.material_override = _material(Color(0.12, 0.15, 0.17), 0.45)
 	base.position.y = 0.425
 	pedestal.add_child(base)
+	var pedestal_collision := CollisionShape3D.new()
+	var pedestal_shape := CylinderShape3D.new()
+	pedestal_shape.radius = 0.34
+	pedestal_shape.height = 0.85
+	pedestal_collision.shape = pedestal_shape
+	pedestal_collision.position.y = 0.425
+	pedestal.add_child(pedestal_collision)
 	var card := MeshInstance3D.new()
 	var card_mesh := BoxMesh.new()
 	card_mesh.size = Vector3(0.34, 0.035, 0.22)
