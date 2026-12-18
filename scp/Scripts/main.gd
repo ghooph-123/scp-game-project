@@ -829,7 +829,7 @@ func _process(delta: float) -> void:
 				light.light_energy = pulse
 		for beacon in alarm_beacons:
 			if is_instance_valid(beacon):
-					var beacon_light = beacon.get_meta("light")
+				var beacon_light = beacon.get_meta("light")
 				if is_instance_valid(beacon_light):
 					beacon_light.light_energy = 0.45 + absf(sin(alarm_elapsed * 4.0)) * 1.3
 	if gate_open and not get_tree().paused:
