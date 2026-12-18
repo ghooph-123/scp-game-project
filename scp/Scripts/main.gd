@@ -14,6 +14,10 @@ var camera: Camera3D
 var pitch := 0.0
 var has_keycard := false
 var terminal_used := false
+var stamina := 100.0
+var stamina_bar: ProgressBar
+var stamina_label: Label
+var pause_menu: CanvasLayer
 var gate_open := false
 var gate_anim := 0.0
 var gate_left: AnimatableBody3D
@@ -34,6 +38,7 @@ func _ready() -> void:
 	_build_keycard()
 	_build_hud()
 	_create_player()
+	_setup_pause_menu()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _setup_input() -> void:
@@ -275,8 +280,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		player.rotate_y(-event.relative.x * MOUSE_SENSITIVITY)
 		pitch = clamp(pitch - event.relative.y * MOUSE_SENSITIVITY, deg_to_rad(-85), deg_to_rad(85))
 		camera.rotation.x = pitch
-	if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
@@ -289,7 +292,17 @@ func _physics_process(delta: float) -> void:
 	var direction := player.global_transform.basis * Vector3(input_vector.x, 0, input_vector.y)
 	direction.y = 0
 	direction = direction.normalized()
-	var speed := SPRINT_SPEED if Input.is_action_pressed("sprint") else WALK_SPEED
+	var moving := input_vector.length() > 0.1
+	var sprinting := Input.is_action_pressed("sprint") and moving and stamina > 1.0 and not get_tree().paused
+	if sprinting:
+		stamina = maxf(0.0, stamina - 26.0 * delta)
+	else:
+		stamina = minf(100.0, stamina + 18.0 * delta)
+	if is_instance_valid(stamina_bar):
+		stamina_bar.value = stamina
+	if is_instance_valid(stamina_label):
+		stamina_label.text = "STAMINA  %d%%" % int(stamina)
+	var speed := SPRINT_SPEED if sprinting else WALK_SPEED
 	player.velocity.x = direction.x * speed
 	player.velocity.z = direction.z * speed
 	if player.is_on_floor():
@@ -421,6 +434,23 @@ func _on_keycard_body_entered(body: Node3D) -> void:
 			keycard_area.get_parent().queue_free()
 		_update_hud("KEYCARD ACQUIRED — RETURN TO THE SECURITY GATE")
 
+func _setup_pause_menu() -> void:
+	var menu_script = load("res://Scripts/pause_menu.gd")
+	pause_menu = menu_script.new()
+	pause_menu.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(pause_menu)
+	pause_menu.resume_requested.connect(_resume_game)
+	pause_menu.quit_requested.connect(_quit_game)
+
+func _resume_game() -> void:
+	get_tree().paused = false
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+func _quit_game() -> void:
+	get_tree().paused = false
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	get_tree().quit()
+
 func _build_hud() -> void:
 	var layer := CanvasLayer.new()
 	layer.name = "Game HUD"
@@ -446,6 +476,19 @@ func _build_hud() -> void:
 	hud_hint.add_theme_color_override("font_color", Color(0.95, 0.95, 0.9))
 	hud_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	layer.add_child(hud_hint)
+	stamina_label = Label.new()
+	stamina_label.position = Vector2(24, 88)
+	stamina_label.add_theme_font_size_override("font_size", 13)
+	stamina_label.add_theme_color_override("font_color", Color(0.68, 0.78, 0.82))
+	layer.add_child(stamina_label)
+	stamina_bar = ProgressBar.new()
+	stamina_bar.position = Vector2(24, 110)
+	stamina_bar.size = Vector2(220, 12)
+	stamina_bar.min_value = 0
+	stamina_bar.max_value = 100
+	stamina_bar.value = 100
+	stamina_bar.show_percentage = false
+	layer.add_child(stamina_bar)
 	_update_hud("FIND THE SECURITY KEYCARD IN THE MAIN ROOM")
 
 func _update_hud(message: String = "") -> void:
