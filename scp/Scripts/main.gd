@@ -17,6 +17,7 @@ var gate_open := false
 var gate_anim := 0.0
 var gate_left: Node3D
 var gate_right: Node3D
+var gate_collisions: Array[CollisionShape3D] = []
 var hud_status: Label
 var hud_hint: Label
 var hud_objective: Label
@@ -316,6 +317,7 @@ func _create_security_gate(metal: Material, dark: Material) -> void:
 		shape.size = mesh.size
 		collision.shape = shape
 		body.add_child(collision)
+		gate_collisions.append(collision)
 		var inset := MeshInstance3D.new()
 		var inset_mesh := BoxMesh.new()
 		inset_mesh.size = Vector3(0.035, 2.7, 0.025)
@@ -458,9 +460,15 @@ func _process(delta: float) -> void:
 		var eased := gate_anim * gate_anim * (3.0 - 2.0 * gate_anim)
 		gate_left.position.x = lerpf(-0.53, -1.78, eased)
 		gate_right.position.x = lerpf(0.53, 1.78, eased)
+		# Fail-safe: once the panels have visibly cleared the opening, remove
+		# their collision so a stale physics transform cannot trap the player.
+		if gate_anim >= 1.0:
+			for shape in gate_collisions:
+				if is_instance_valid(shape):
+					shape.set_deferred("disabled", true)
 	if player != null and is_instance_valid(hud_hint):
 		if not gate_open and player.global_position.distance_to(Vector3(0, 1.0, GATE_Z)) < 3.8:
-			hud_hint.text = "E  —  USE SECURITY GATE"
+			hud_hint.text = "E  —  OPEN SECURITY GATE" if has_keycard else "ACCESS DENIED  —  LEVEL 1 KEYCARD REQUIRED"
 		elif not has_keycard and player.global_position.distance_to(Vector3(4.0, 1.0, -1.0)) < 2.5:
 			hud_hint.text = "WALK CLOSER TO COLLECT KEYCARD"
 		else:
