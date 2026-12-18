@@ -152,8 +152,11 @@ func _build_facility() -> void:
 		_add_box("Corridor light diffuser", Vector3(1.62, 0.035, 0.48), Vector3(0, 3.70, z), light_mat, false)
 		_add_light(Vector3(0, 3.42, z), 1.05, 7.0)
 
-	# Door frame and indicator: existing interaction and sliding panels remain intact.
-	_add_box("Security door frame", Vector3(2.55, 3.35, 0.24), Vector3(0, 1.65, GATE_Z), dark, false)
+	# Door frame: side posts and top lintel only. The previous solid box covered
+	# the moving panels completely, making their animation invisible.
+	_add_box("Security gate left frame", Vector3(0.18, 3.35, 0.24), Vector3(-1.18, 1.65, GATE_Z), dark, false)
+	_add_box("Security gate right frame", Vector3(0.18, 3.35, 0.24), Vector3(1.18, 1.65, GATE_Z), dark, false)
+	_add_box("Security gate top frame", Vector3(2.55, 0.22, 0.24), Vector3(0, 3.22, GATE_Z), dark, false)
 	_create_security_gate(metal, dark)
 
 	_add_sign("SECTOR 01  //  ACCESS CORRIDOR", Vector3(0, 3.05, -ROOM_DEPTH / 2.0 + 0.24), 0.24)
