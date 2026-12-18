@@ -27,12 +27,12 @@ func _build_interface() -> void:
 	panel_root.add_child(center)
 
 	var panel := PanelContainer.new()
-	panel.custom_minimum_size = Vector2(420, 360)
+	panel.custom_minimum_size = Vector2(460, 390)
 	center.add_child(panel)
 
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.035, 0.052, 0.064, 0.98)
-	style.border_color = Color(0.22, 0.34, 0.38, 1.0)
+	style.bg_color = Color(0.018, 0.031, 0.04, 0.985)
+	style.border_color = Color(0.19, 0.34, 0.36, 1.0)
 	style.set_border_width_all(1)
 	style.set_corner_radius_all(3)
 	style.content_margin_left = 34
@@ -42,11 +42,11 @@ func _build_interface() -> void:
 	panel.add_theme_stylebox_override("panel", style)
 
 	var stack := VBoxContainer.new()
-	stack.add_theme_constant_override("separation", 18)
+	stack.add_theme_constant_override("separation", 20)
 	panel.add_child(stack)
 
 	var eyebrow := Label.new()
-	eyebrow.text = "SITE-■■  /  SECURITY SYSTEMS"
+	eyebrow.text = "SITE-■■  /  FACILITY SECURITY"
 	eyebrow.add_theme_font_size_override("font_size", 13)
 	eyebrow.add_theme_color_override("font_color", Color(0.42, 0.68, 0.66))
 	stack.add_child(eyebrow)
@@ -70,7 +70,7 @@ func _build_interface() -> void:
 	stack.add_child(quit)
 
 	var footer := Label.new()
-	footer.text = "Progress is not saved in this prototype."
+	footer.text = "SESSION STATUS  //  LOCAL  //  UNSAVED"
 	footer.add_theme_font_size_override("font_size", 12)
 	footer.add_theme_color_override("font_color", Color(0.48, 0.55, 0.58))
 	stack.add_child(footer)
