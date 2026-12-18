@@ -288,7 +288,16 @@ func _add_light(pos: Vector3, energy: float, range_value: float) -> OmniLight3D:
 	light.light_color = Color(0.78, 0.86, 1.0)
 	light.light_energy = energy
 	light.omni_range = range_value
-	light.shadow_enabled = false
+	# A small number of key fixtures cast real shadows; this adds depth while
+	# keeping the lighting cost reasonable on mid-range graphics cards.
+	light.shadow_enabled = is_zero_approx(pos.x) and (
+		is_equal_approx(pos.z, 0.0)
+		or is_equal_approx(pos.z, -18.0)
+		or is_equal_approx(pos.z, -42.0)
+		or is_equal_approx(pos.z, -58.0)
+	)
+	light.shadow_bias = 0.035
+	light.shadow_normal_bias = 1.0
 	light.set_meta("normal_energy", energy)
 	normal_lights.append(light)
 	add_child(light)
