@@ -1,0 +1,75 @@
+name: Godot scene validation
+
+on:
+  push:
+    paths:
+      - "scp/**"
+      - ".github/workflows/godot-scene-check.yml"
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Install Godot 4.8
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.8.0
+          use-dotnet: false
+
+      - name: Import project resources
+        run: godot --headless --path scp --editor --quit
+
+      - name: Load and validate blockout scene
+        shell: bash
+        run: |
+          cat > /tmp/validate_blockout.gd <<'GDSCRIPT'
+          extends SceneTree
+
+          func _initialize() -> void:
+              call_deferred("_validate")
+
+          func _validate() -> void:
+              var packed := load("res://Scenes/blockout.tscn") as PackedScene
+              if packed == null:
+                  push_error("Could not load res://Scenes/blockout.tscn")
+                  quit(1)
+                  return
+
+              var scene := packed.instantiate()
+              root.add_child(scene)
+
+              var body_count := 0
+              var problems: Array[String] = []
+
+              for node in scene.get_children():
+                  if node is StaticBody3D:
+                      body_count += 1
+                      var mesh_node := node.get_node_or_null("Mesh") as MeshInstance3D
+                      var collision_node := node.get_node_or_null("Collision") as CollisionShape3D
+
+                      if mesh_node == null or collision_node == null:
+                          problems.append("%s: missing Mesh or Collision child" % node.name)
+                          continue
+
+                      var box_mesh := mesh_node.mesh as BoxMesh
+                      var box_shape := collision_node.shape as BoxShape3D
+                      if box_mesh == null or box_shape == null:
+                          problems.append("%s: expected BoxMesh and BoxShape3D" % node.name)
+                      elif (box_mesh.size - box_shape.size).length() > 0.001:
+                          problems.append("%s: mesh/collision dimensions differ" % node.name)
+
+              print("Loaded blockout scene. StaticBody3D nodes: %d" % body_count)
+
+              if problems.size() > 0:
+                  for problem in problems:
+                      push_error(problem)
+                  quit(1)
+              else:
+                  print("PASS: scene loads; every StaticBody3D has matching mesh and collision.")
+                  quit(0)
+          GDSCRIPT
+          godot --headless --path scp --script /tmp/validate_blockout.gd
