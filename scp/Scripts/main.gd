@@ -235,8 +235,8 @@ func _build_central_corridor() -> void:
 	_box("Central corridor ceiling", Vector3(length, 0.3, HALL_W), Vector3(0, WALL_H, MAIN_Z), ceiling_mat)
 	_wall_z("Central corridor north wall", MAIN_X_MIN, MAIN_Z - HALL_W * 0.5, MAIN_Z + HALL_W * 0.5)
 	_wall_z("Central corridor south wall", MAIN_X_MAX, MAIN_Z - HALL_W * 0.5, MAIN_Z + HALL_W * 0.5)
-	_wall_x_gaps("Central corridor north wall", MAIN_X_MIN, MAIN_X_MAX, MAIN_Z - HALL_W * 0.5, [Vector2(-42.0, 3.6), Vector2(15.0, 3.6)])
-	_wall_x_gaps("Central corridor south wall", MAIN_X_MIN, MAIN_X_MAX, MAIN_Z + HALL_W * 0.5, [Vector2(-28.0, 3.6), Vector2(-10.0, 3.6), Vector2(0.0, 3.6), Vector2(8.0, 3.2), Vector2(15.0, 3.2), Vector2(22.0, 3.2)])
+	_wall_x_gaps("Central corridor north wall", MAIN_X_MIN, MAIN_X_MAX, MAIN_Z - HALL_W * 0.5, [Vector2(-42.0, 4.4), Vector2(15.0, 4.4)])
+	_wall_x_gaps("Central corridor south wall", MAIN_X_MIN, MAIN_X_MAX, MAIN_Z + HALL_W * 0.5, [Vector2(-28.0, 4.4), Vector2(-10.0, 4.4), Vector2(0.0, 3.2), Vector2(8.0, 3.2), Vector2(15.0, 3.2), Vector2(22.0, 3.2)])
 	# Office-to-corridor connector, aligned with the office's north door.
 	_box("Office connector floor", Vector3(3.2, 0.3, 3.0), Vector3(0, -0.15, -10.5), floor_mat)
 	_box("Office connector ceiling", Vector3(3.2, 0.3, 3.0), Vector3(0, WALL_H, -10.5), ceiling_mat)
@@ -271,10 +271,10 @@ func _build_north_corridors() -> void:
 	_build_vertical_corridor("West north corridor", -42.0, MAIN_Z - 2.1, -44.0, 4.2)
 	# Shared northern connector. This is the provisional physical connection
 	# that makes both north corridors lead to the same destination.
-	_box("Northern connector floor", Vector3(57.0, 0.3, 4.2), Vector3(-13.5, -0.15, -46.1), floor_mat)
-	_box("Northern connector ceiling", Vector3(57.0, 0.3, 4.2), Vector3(-13.5, WALL_H, -46.1), ceiling_mat)
-	_wall_x_gaps("Northern connector north wall", -42.0, 15.0, -48.2, [Vector2(-42.0, 3.6), Vector2(15.0, 3.6)])
-	_wall_x_gaps("Northern connector south wall", -42.0, 15.0, -44.0, [Vector2(-42.0, 3.6), Vector2(15.0, 3.6)])
+	_box("Northern connector floor", Vector3(61.2, 0.3, 4.2), Vector3(-13.5, -0.15, -46.1), floor_mat)
+	_box("Northern connector ceiling", Vector3(61.2, 0.3, 4.2), Vector3(-13.5, WALL_H, -46.1), ceiling_mat)
+	_wall_x_gaps("Northern connector north wall", -44.1, 17.1, -48.2, [Vector2(-42.0, 4.4), Vector2(15.0, 4.4)])
+	_wall_x_gaps("Northern connector south wall", -44.1, 17.1, -44.0, [Vector2(-42.0, 4.4), Vector2(15.0, 4.4)])
 	for x in [-35.0, -20.0, -5.0, 10.0]:
 		_light(Vector3(x, 3.35, -46.1), 0.95, 7.0)
 	_add_sign("NORTH LINK  /  STAFF ACCESS", Vector3(-13.5, 3.05, -48.0), 0.11)
