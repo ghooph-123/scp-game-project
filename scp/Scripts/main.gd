@@ -100,7 +100,7 @@ func _build_environment() -> void:
 	env.background_color = Color(0.018, 0.025, 0.03)
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color(0.72, 0.75, 0.70)
-	env.ambient_light_energy = 0.55
+	env.ambient_light_energy = 0.8
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	env.ssao_enabled = true
 	env.ssao_radius = 1.5
@@ -438,8 +438,11 @@ func _create_player() -> void:
 	camera = Camera3D.new()
 	camera.position = Vector3(0, 0.55, 0)
 	camera.fov = 85.0
-	camera.current = true
+	camera.near = 0.05
+	camera.far = 500.0
 	player.add_child(camera)
+	# Make the camera current only after it has entered the scene tree.
+	camera.make_current()
 	flashlight = SpotLight3D.new()
 	flashlight.position = Vector3(0, 0, -0.12)
 	flashlight.spot_range = 19.0
