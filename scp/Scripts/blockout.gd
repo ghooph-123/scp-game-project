@@ -88,11 +88,11 @@ func _wall_z_gaps(label: String, x: float, z1: float, z2: float, openings: Array
 	_wall_z(label, x, cursor, z2)
 
 func _build_player_office() -> void:
-	_floor("Player office floor", 4.4, 4.8, Vector3(0, 0, 0))
-	_wall_z("Office west wall", -2.2, -2.4, 2.4)
-	_wall_z("Office east wall", 2.2, -2.4, 2.4)
-	_wall_x("Office south wall", -2.2, 2.2, 2.4)
-	_wall_x_gaps("Office north wall", -2.2, 2.2, -2.4, [Vector2(0, 1.6)])
+	_floor("Player office floor", 3.2, 3.2, Vector3(0, 0, 0))
+	_wall_z("Office west wall", -1.6, -1.6, 1.6)
+	_wall_z("Office east wall", 1.6, -1.6, 1.6)
+	_wall_x("Office south wall", -1.6, 1.6, 1.6)
+	_wall_x_gaps("Office north wall", -1.6, 1.6, -1.6, [Vector2(0, 1.6)])
 
 func _build_central_corridor() -> void:
 	_floor("Central corridor floor", MAIN_X_MAX - MAIN_X_MIN, HALL_W, Vector3(0, 0, MAIN_Z))
