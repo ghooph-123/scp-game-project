@@ -441,8 +441,10 @@ func _create_player() -> void:
 	camera.near = 0.05
 	camera.far = 500.0
 	player.add_child(camera)
-	# Make the camera current only after it has entered the scene tree.
+	camera.set_cull_mask(0xFFFFFFFF)
+	# Re-assert the active camera after the scene has completed its first frame.
 	camera.make_current()
+	call_deferred("_activate_game_camera")
 	flashlight = SpotLight3D.new()
 	flashlight.position = Vector3(0, 0, -0.12)
 	flashlight.spot_range = 19.0
@@ -452,6 +454,16 @@ func _create_player() -> void:
 	flashlight.shadow_enabled = true
 	flashlight.visible = false
 	camera.add_child(flashlight)
+
+func _activate_game_camera() -> void:
+	if not is_instance_valid(camera) or not camera.is_inside_tree():
+		return
+	camera.make_current()
+	var active_camera := get_viewport().get_camera_3d()
+	if active_camera != camera:
+		push_error("SCP: The player camera did not become the active viewport camera.")
+	else:
+		print("SCP: Player camera is active. 3D viewport size: ", get_viewport().get_visible_rect().size)
 
 func _build_hud() -> void:
 	var layer := CanvasLayer.new()
