@@ -291,7 +291,10 @@ func _build_vertical_corridor(label: String, x: float, z_start: float, z_end: fl
 	var length := absf(z_end - z_start)
 	_box(label + " floor", Vector3(width, 0.3, length), Vector3(x, -0.15, center_z), floor_mat)
 	_box(label + " ceiling", Vector3(width, 0.3, length), Vector3(x, WALL_H, center_z), ceiling_mat)
-	_wall_z(label + " west wall", x - width * 0.5, minf(z_start, z_end), maxf(z_start, z_end))
+	if label == "West north corridor":
+		_wall_z_gaps(label + " west wall", x - width * 0.5, minf(z_start, z_end), maxf(z_start, z_end), [Vector2(-19.0, 3.2)])
+	else:
+		_wall_z(label + " west wall", x - width * 0.5, minf(z_start, z_end), maxf(z_start, z_end))
 	_wall_z(label + " east wall", x + width * 0.5, minf(z_start, z_end), maxf(z_start, z_end))
 	for z in range(int(minf(z_start, z_end) + 5.0), int(maxf(z_start, z_end)), 9):
 		_light(Vector3(x, 3.35, float(z)), 0.95, 7.0)
@@ -314,8 +317,8 @@ func _build_cafeteria() -> void:
 	# Short, broad connector from the cafeteria entrance to the west-north corridor.
 	_box("Cafeteria connector floor", Vector3(4.0, 0.3, 3.2), Vector3(-46.0, -0.15, z - 5.0), floor_mat)
 	_box("Cafeteria connector ceiling", Vector3(4.0, 0.3, 3.2), Vector3(-46.0, WALL_H, z - 5.0), ceiling_mat)
-	_wall_z("Cafeteria connector north wall", -46.0, z - 6.6, z - 3.4)
-	_wall_z("Cafeteria connector south wall", -46.0, z - 6.6, z - 3.4)
+	_wall_x("Cafeteria connector north wall", -48.0, -44.1, z - 6.6)
+	_wall_x("Cafeteria connector south wall", -48.0, -44.1, z - 3.4)
 	for px in [-62.0, -57.0, -52.0]:
 		_box("Cafeteria dining table", Vector3(3.0, 0.12, 1.35), Vector3(px, 0.78, z + 2.5), wood_mat)
 		_box("Cafeteria table pedestal", Vector3(0.22, 0.68, 0.22), Vector3(px, 0.38, z + 2.5), dark_mat)
@@ -352,7 +355,7 @@ func _build_archive() -> void:
 	_box("Archive entrance floor link", Vector3(2.0, 0.3, 3.6), Vector3(49.0, -0.15, z), floor_mat)
 	_door_frame(Vector3(50.0, 0, z), 3.6, 3.2, 0.38, true, false, true)
 	# Long, quiet rows of tall archive shelving with clear walking aisles.
-	for sx in [54.0, 59.0, 64.0, 69.0]:
+	for sx in [54.0, 59.0, 64.0, 68.0]:
 		for sz in [-22.0, -14.0, -6.0]:
 			_box("Archive shelving frame", Vector3(3.5, 3.2, 0.16), Vector3(sx, 1.6, sz), dark_mat)
 			for level in [0.55, 1.25, 1.95, 2.65]:
