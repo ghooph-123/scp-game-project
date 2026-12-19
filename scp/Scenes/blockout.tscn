@@ -1,8 +1,18 @@
-[gd_scene load_steps=161 format=3]
+[gd_scene format=4 uid="uid://0737irqnaewt"]
 
-[sub_resource type="StandardMaterial3D" id="WallMat"]
-albedo_color = Color(0.48, 0.5, 0.49, 1)
-roughness = 0.9
+[sub_resource type="GDScript" id="GDScript_ro1xy"]
+script/source = "extends Node3D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
 
 [sub_resource type="StandardMaterial3D" id="FloorMat"]
 albedo_color = Color(0.24, 0.26, 0.27, 1)
@@ -13,6 +23,10 @@ size = Vector3(5.2, 0.3, 9)
 
 [sub_resource type="BoxShape3D" id="Shape0"]
 size = Vector3(5.2, 0.3, 9)
+
+[sub_resource type="StandardMaterial3D" id="WallMat"]
+albedo_color = Color(0.48, 0.5, 0.49, 1)
+roughness = 0.9
 
 [sub_resource type="BoxMesh" id="Mesh1"]
 size = Vector3(0.3, 4.2, 9)
@@ -45,16 +59,31 @@ size = Vector3(1, 4.2, 0.3)
 size = Vector3(1, 4.2, 0.3)
 
 [sub_resource type="BoxMesh" id="Mesh6"]
-size = Vector3(96, 0.3, 4.2)
+size = Vector3(78.95181, 0.3, 4.2)
 
 [sub_resource type="BoxShape3D" id="Shape6"]
-size = Vector3(96, 0.3, 4.2)
-
-[sub_resource type="BoxMesh" id="Mesh7"]
-size = Vector3(0.3, 4.2, 4.200000000000001)
+size = Vector3(78.98273, 0.3, 4.2)
 
 [sub_resource type="BoxShape3D" id="Shape7"]
-size = Vector3(0.3, 4.2, 4.200000000000001)
+size = Vector3(0.3, 4.2, 4.2)
+
+[sub_resource type="BoxMesh" id="Mesh9"]
+size = Vector3(49.0243, 4.2, 0.3)
+
+[sub_resource type="BoxShape3D" id="Shape9"]
+size = Vector3(48.80266, 4.2, 0.3)
+
+[sub_resource type="BoxMesh" id="Mesh10"]
+size = Vector3(21.224022, 4.2, 0.3)
+
+[sub_resource type="BoxShape3D" id="Shape10"]
+size = Vector3(21.236689, 4.2, 0.3)
+
+[sub_resource type="BoxMesh" id="Mesh11"]
+size = Vector3(28.57301, 4.2, 0.3)
+
+[sub_resource type="BoxShape3D" id="Shape11"]
+size = Vector3(28.470282, 4.2, 0.3)
 
 [sub_resource type="BoxMesh" id="Mesh8"]
 size = Vector3(4.4, 4.2, 0.3)
@@ -62,77 +91,41 @@ size = Vector3(4.4, 4.2, 0.3)
 [sub_resource type="BoxShape3D" id="Shape8"]
 size = Vector3(4.4, 4.2, 0.3)
 
-[sub_resource type="BoxMesh" id="Mesh9"]
-size = Vector3(52.599999999999994, 4.2, 0.3)
-
-[sub_resource type="BoxShape3D" id="Shape9"]
-size = Vector3(52.599999999999994, 4.2, 0.3)
-
-[sub_resource type="BoxMesh" id="Mesh10"]
-size = Vector3(30.8, 4.2, 0.3)
-
-[sub_resource type="BoxShape3D" id="Shape10"]
-size = Vector3(30.8, 4.2, 0.3)
-
-[sub_resource type="BoxMesh" id="Mesh11"]
-size = Vector3(17.8, 4.2, 0.3)
-
-[sub_resource type="BoxShape3D" id="Shape11"]
-size = Vector3(17.8, 4.2, 0.3)
-
 [sub_resource type="BoxMesh" id="Mesh12"]
-size = Vector3(13.600000000000001, 4.2, 0.3)
+size = Vector3(13.6, 4.2, 0.3)
 
 [sub_resource type="BoxShape3D" id="Shape12"]
-size = Vector3(13.600000000000001, 4.2, 0.3)
+size = Vector3(13.844434, 4.2, 0.3)
 
 [sub_resource type="BoxMesh" id="Mesh13"]
-size = Vector3(6.199999999999999, 4.2, 0.3)
+size = Vector3(6.2, 4.2, 0.3)
 
 [sub_resource type="BoxShape3D" id="Shape13"]
-size = Vector3(6.199999999999999, 4.2, 0.3)
+size = Vector3(6.2, 4.2, 0.3)
 
 [sub_resource type="BoxMesh" id="Mesh14"]
-size = Vector3(4.800000000000001, 4.2, 0.3)
+size = Vector3(4.8, 4.2, 0.3)
 
 [sub_resource type="BoxShape3D" id="Shape14"]
-size = Vector3(4.800000000000001, 4.2, 0.3)
+size = Vector3(4.8, 4.2, 0.3)
 
 [sub_resource type="BoxMesh" id="Mesh15"]
-size = Vector3(3.8000000000000007, 4.2, 0.3)
+size = Vector3(3.8, 4.2, 0.3)
 
 [sub_resource type="BoxShape3D" id="Shape15"]
-size = Vector3(3.8000000000000007, 4.2, 0.3)
+size = Vector3(3.8, 4.2, 0.3)
 
 [sub_resource type="BoxMesh" id="Mesh16"]
-size = Vector3(3.799999999999997, 4.2, 0.3)
+size = Vector3(3.8, 4.2, 0.3)
 
 [sub_resource type="BoxShape3D" id="Shape16"]
-size = Vector3(3.799999999999997, 4.2, 0.3)
+size = Vector3(3.8, 4.2, 0.3)
 
 [sub_resource type="BoxMesh" id="Mesh17"]
-size = Vector3(24.4, 4.2, 0.3)
+size = Vector3(14.607587, 4.2, 0.3)
 
 [sub_resource type="BoxShape3D" id="Shape17"]
-size = Vector3(24.4, 4.2, 0.3)
-
-[sub_resource type="BoxMesh" id="Mesh18"]
-size = Vector3(3.2, 0.3, 9.6)
-
-[sub_resource type="BoxShape3D" id="Shape18"]
-size = Vector3(3.2, 0.3, 9.6)
-
-[sub_resource type="BoxMesh" id="Mesh19"]
-size = Vector3(0.3, 4.2, 9.6)
-
-[sub_resource type="BoxShape3D" id="Shape19"]
-size = Vector3(0.3, 4.2, 9.6)
-
-[sub_resource type="BoxMesh" id="Mesh20"]
-size = Vector3(0.3, 4.2, 9.6)
-
-[sub_resource type="BoxShape3D" id="Shape20"]
-size = Vector3(0.3, 4.2, 9.6)
+size = Vector3(14.634668, 4.2, 0.3)
 
 [sub_resource type="BoxMesh" id="Mesh21"]
 size = Vector3(5.2, 0.3, 9)
@@ -153,10 +146,10 @@ size = Vector3(0.3, 4.2, 9)
 size = Vector3(0.3, 4.2, 9)
 
 [sub_resource type="BoxMesh" id="Mesh24"]
-size = Vector3(5.199999999999999, 4.2, 0.3)
+size = Vector3(5.2, 4.2, 0.3)
 
 [sub_resource type="BoxShape3D" id="Shape24"]
-size = Vector3(5.199999999999999, 4.2, 0.3)
+size = Vector3(5.2, 4.2, 0.3)
 
 [sub_resource type="BoxMesh" id="Mesh25"]
 size = Vector3(1, 4.2, 0.3)
@@ -189,10 +182,10 @@ size = Vector3(0.3, 4.2, 9)
 size = Vector3(0.3, 4.2, 9)
 
 [sub_resource type="BoxMesh" id="Mesh30"]
-size = Vector3(5.200000000000001, 4.2, 0.3)
+size = Vector3(5.2, 4.2, 0.3)
 
 [sub_resource type="BoxShape3D" id="Shape30"]
-size = Vector3(5.200000000000001, 4.2, 0.3)
+size = Vector3(5.2, 4.2, 0.3)
 
 [sub_resource type="BoxMesh" id="Mesh31"]
 size = Vector3(1, 4.2, 0.3)
@@ -225,10 +218,10 @@ size = Vector3(0.3, 4.2, 9)
 size = Vector3(0.3, 4.2, 9)
 
 [sub_resource type="BoxMesh" id="Mesh36"]
-size = Vector3(5.200000000000003, 4.2, 0.3)
+size = Vector3(5.2, 4.2, 0.3)
 
 [sub_resource type="BoxShape3D" id="Shape36"]
-size = Vector3(5.200000000000003, 4.2, 0.3)
+size = Vector3(5.2, 4.2, 0.3)
 
 [sub_resource type="BoxMesh" id="Mesh37"]
 size = Vector3(1, 4.2, 0.3)
@@ -252,31 +245,25 @@ size = Vector3(4.2, 0.3, 27.9)
 size = Vector3(0.3, 4.2, 27.9)
 
 [sub_resource type="BoxShape3D" id="Shape40"]
-size = Vector3(0.3, 4.2, 27.9)
+size = Vector3(0.3, 4.2, 28.022266)
 
 [sub_resource type="BoxMesh" id="Mesh41"]
-size = Vector3(0.3, 4.2, 27.9)
+size = Vector3(0.3, 4.2, 32.244923)
 
 [sub_resource type="BoxShape3D" id="Shape41"]
-size = Vector3(0.3, 4.2, 27.9)
+size = Vector3(0.3, 4.2, 32.3084)
 
 [sub_resource type="BoxMesh" id="Mesh42"]
-size = Vector3(4.2, 0.3, 20)
+size = Vector3(4.2, 0.3, 29.839844)
 
 [sub_resource type="BoxShape3D" id="Shape42"]
-size = Vector3(4.2, 0.3, 20)
+size = Vector3(4.2, 0.3, 32.502075)
 
 [sub_resource type="BoxMesh" id="Mesh43"]
-size = Vector3(0.3, 4.2, 20)
+size = Vector3(0.3, 4.2, 36.635376)
 
 [sub_resource type="BoxShape3D" id="Shape43"]
-size = Vector3(0.3, 4.2, 20)
-
-[sub_resource type="BoxMesh" id="Mesh44"]
-size = Vector3(0.3, 4.2, 1.2999999999999972)
-
-[sub_resource type="BoxShape3D" id="Shape44"]
-size = Vector3(0.3, 4.2, 1.2999999999999972)
+size = Vector3(0.3, 4.2, 38.5188)
 
 [sub_resource type="BoxMesh" id="Mesh45"]
 size = Vector3(0.3, 4.2, 18.4)
@@ -285,10 +272,10 @@ size = Vector3(0.3, 4.2, 18.4)
 size = Vector3(0.3, 4.2, 18.4)
 
 [sub_resource type="BoxMesh" id="Mesh46"]
-size = Vector3(87.3, 0.3, 4.2)
+size = Vector3(57.34971, 0.3, 4.2)
 
 [sub_resource type="BoxShape3D" id="Shape46"]
-size = Vector3(87.3, 0.3, 4.2)
+size = Vector3(57.01377, 0.3, 4.2)
 
 [sub_resource type="BoxMesh" id="Mesh47"]
 size = Vector3(87.3, 4.2, 0.3)
@@ -297,10 +284,10 @@ size = Vector3(87.3, 4.2, 0.3)
 size = Vector3(87.3, 4.2, 0.3)
 
 [sub_resource type="BoxMesh" id="Mesh48"]
-size = Vector3(78.9, 4.2, 0.3)
+size = Vector3(48.90864, 4.2, 0.3)
 
 [sub_resource type="BoxShape3D" id="Shape48"]
-size = Vector3(78.9, 4.2, 0.3)
+size = Vector3(48.889942, 4.2, 0.3)
 
 [sub_resource type="BoxMesh" id="Mesh49"]
 size = Vector3(18, 0.3, 16)
@@ -314,17 +301,17 @@ size = Vector3(0.3, 4.2, 6.4)
 [sub_resource type="BoxShape3D" id="Shape50"]
 size = Vector3(0.3, 4.2, 6.4)
 
-[sub_resource type="BoxMesh" id="Mesh51"]
-size = Vector3(18, 4.2, 0.3)
-
-[sub_resource type="BoxShape3D" id="Shape51"]
-size = Vector3(18, 4.2, 0.3)
-
 [sub_resource type="BoxMesh" id="Mesh52"]
 size = Vector3(0.3, 4.2, 6.4)
 
 [sub_resource type="BoxShape3D" id="Shape52"]
 size = Vector3(0.3, 4.2, 6.4)
+
+[sub_resource type="BoxMesh" id="Mesh51"]
+size = Vector3(18, 4.2, 0.3)
+
+[sub_resource type="BoxShape3D" id="Shape51"]
+size = Vector3(18, 4.2, 0.3)
 
 [sub_resource type="BoxMesh" id="Mesh53"]
 size = Vector3(0.3, 4.2, 16)
@@ -338,24 +325,6 @@ size = Vector3(18, 4.2, 0.3)
 [sub_resource type="BoxShape3D" id="Shape54"]
 size = Vector3(18, 4.2, 0.3)
 
-[sub_resource type="BoxMesh" id="Mesh55"]
-size = Vector3(4, 0.3, 3.2)
-
-[sub_resource type="BoxShape3D" id="Shape55"]
-size = Vector3(4, 0.3, 3.2)
-
-[sub_resource type="BoxMesh" id="Mesh56"]
-size = Vector3(3.8999999999999986, 4.2, 0.3)
-
-[sub_resource type="BoxShape3D" id="Shape56"]
-size = Vector3(3.8999999999999986, 4.2, 0.3)
-
-[sub_resource type="BoxMesh" id="Mesh57"]
-size = Vector3(3.8999999999999986, 4.2, 0.3)
-
-[sub_resource type="BoxShape3D" id="Shape57"]
-size = Vector3(3.8999999999999986, 4.2, 0.3)
-
 [sub_resource type="BoxMesh" id="Mesh58"]
 size = Vector3(20, 0.3, 22)
 
@@ -363,13 +332,13 @@ size = Vector3(20, 0.3, 22)
 size = Vector3(20, 0.3, 22)
 
 [sub_resource type="BoxMesh" id="Mesh59"]
-size = Vector3(0.3, 4.2, 9.2)
+size = Vector3(0.3, 4.2, 9.008326)
 
 [sub_resource type="BoxShape3D" id="Shape59"]
-size = Vector3(0.3, 4.2, 9.2)
+size = Vector3(0.3, 4.2, 9.052637)
 
 [sub_resource type="BoxMesh" id="Mesh60"]
-size = Vector3(0.3, 4.2, 9.2)
+size = Vector3(0.3, 4.2, 9.181055)
 
 [sub_resource type="BoxShape3D" id="Shape60"]
 size = Vector3(0.3, 4.2, 9.2)
@@ -392,23 +361,20 @@ size = Vector3(20, 4.2, 0.3)
 [sub_resource type="BoxShape3D" id="Shape63"]
 size = Vector3(20, 4.2, 0.3)
 
-[sub_resource type="BoxMesh" id="Mesh64"]
-size = Vector3(2, 0.3, 3.6)
-
 [sub_resource type="BoxShape3D" id="Shape64"]
 size = Vector3(2, 0.3, 3.6)
 
 [sub_resource type="BoxMesh" id="Mesh65"]
-size = Vector3(4.2, 0.3, 36.9)
+size = Vector3(4.2, 0.3, 28.873829)
 
 [sub_resource type="BoxShape3D" id="Shape65"]
-size = Vector3(4.2, 0.3, 36.9)
+size = Vector3(4.2, 0.3, 29.103321)
 
 [sub_resource type="BoxMesh" id="Mesh66"]
-size = Vector3(0.3, 4.2, 36.9)
+size = Vector3(0.3, 4.2, 28.911951)
 
 [sub_resource type="BoxShape3D" id="Shape66"]
-size = Vector3(0.3, 4.2, 36.9)
+size = Vector3(0.3, 4.2, 29.024342)
 
 [sub_resource type="BoxMesh" id="Mesh67"]
 size = Vector3(0.3, 4.2, 19.4)
@@ -422,12 +388,6 @@ size = Vector3(0.3, 4.2, 4.5)
 [sub_resource type="BoxShape3D" id="Shape68"]
 size = Vector3(0.3, 4.2, 4.5)
 
-[sub_resource type="BoxMesh" id="Mesh69"]
-size = Vector3(0.3, 4.2, 8)
-
-[sub_resource type="BoxShape3D" id="Shape69"]
-size = Vector3(0.3, 4.2, 8)
-
 [sub_resource type="BoxMesh" id="Mesh70"]
 size = Vector3(8, 0.3, 13)
 
@@ -437,6 +397,19 @@ size = Vector3(8, 0.3, 13)
 [sub_resource type="BoxMesh" id="Mesh71"]
 size = Vector3(0.3, 4.2, 13)
 
+[sub_resource type="ArrayMesh" id="ArrayMesh_ro1xy"]
+_surfaces = [{
+"aabb": AABB(-0.17886752, -2.1288674, -6.5288677, 0.35773504, 4.257735, 13.057735),
+"attribute_data": PackedByteArray("AAAAAAAAAACrqio/AAAAAKuqqj4AAAAAAACAPwAAAAAAAAAAAAAAP6uqKj8AAAA/q6qqPgAAAD8AAIA/AAAAP6uqqj4AAAAAAAAAAAAAAD+rqio/AAAAAKuqqj4AAAA/q6qqPgAAAD8AAAAAAACAP6uqKj8AAAA/q6qqPgAAgD+rqqo+AAAAP6uqKj8AAAA/q6oqPwAAAD8AAIA/AAAAP6uqqj4AAIA/q6oqPwAAgD+rqio/AACAPwAAgD8AAIA/"),
+"format": 34359742487,
+"index_count": 36,
+"index_data": PackedByteArray("AAAEAAIAAgAEAAYAAQAFAAMAAwAFAAcACAAMAAoACgAMAA4ACQANAAsACwANAA8AEAAUABIAEgAUABYAEQAVABMAEwAVABcA"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("DCk3vl0/CEB87NBADCk3Pl0/CEB87NDADCk3Pl0/CEB87NBADCk3vl0/CEB87NDADCk3vl0/CMB87NBADCk3Pl0/CMB87NDADCk3Pl0/CMB87NBADCk3vl0/CMB87NDADCk3Pl0/CEB87NBADCk3vl0/CEB87NDADCk3Pl0/CEB87NDADCk3vl0/CEB87NBADCk3Pl0/CMB87NBADCk3vl0/CMB87NDADCk3Pl0/CMB87NDADCk3vl0/CMB87NBADCk3Pl0/CEB87NBADCk3vl0/CMB87NBADCk3vl0/CEB87NBADCk3Pl0/CMB87NBADCk3Pl0/CEB87NDADCk3vl0/CMB87NDADCk3vl0/CEB87NDADCk3Pl0/CMB87NDA/3//f////7//////AAD/v/9//3////+//////wAA/7//f/9/////v/////8AAP+//3//f////7//////AAD/v///AID/////AAAAgP9//7///wCA/////wAAAID/f/+///8AgP////8AAACA/3//v///AID/////AAAAgP9//78AgP//AAD/vwCAAAD///+/AID//wAA/78AgAAA////vwCA//8AAP+/AIAAAP///78AgP//AAD/vwCAAAD///+/")
+}]
+
 [sub_resource type="BoxShape3D" id="Shape71"]
 size = Vector3(0.3, 4.2, 13)
 
@@ -445,6 +418,11 @@ size = Vector3(0.3, 4.2, 4)
 
 [sub_resource type="BoxShape3D" id="Shape72"]
 size = Vector3(0.3, 4.2, 4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ro1xy"]
+albedo_color = Color(0.48, 0.5, 0.49, 1)
+roughness = 0.9
+stencil_flags = 2
 
 [sub_resource type="BoxMesh" id="Mesh73"]
 size = Vector3(0.3, 4.2, 4)
@@ -465,761 +443,795 @@ size = Vector3(8, 4.2, 0.3)
 size = Vector3(8, 4.2, 0.3)
 
 [sub_resource type="BoxMesh" id="Mesh76"]
-size = Vector3(0.9000000000000004, 4.2, 0.3)
+size = Vector3(0.9, 4.2, 0.3)
 
 [sub_resource type="BoxShape3D" id="Shape76"]
-size = Vector3(0.9000000000000004, 4.2, 0.3)
+size = Vector3(0.9, 4.2, 0.3)
 
 [sub_resource type="BoxMesh" id="Mesh77"]
-size = Vector3(0.9000000000000004, 4.2, 0.3)
+size = Vector3(0.9, 4.2, 0.3)
 
 [sub_resource type="BoxShape3D" id="Shape77"]
-size = Vector3(0.9000000000000004, 4.2, 0.3)
+size = Vector3(0.9, 4.2, 0.3)
 
-[sub_resource type="BoxMesh" id="Mesh78"]
-size = Vector3(4.2, 0.3, 4)
+[node name="LocationBlockout" type="Node3D" unique_id=139060522]
+script = SubResource("GDScript_ro1xy")
 
-[sub_resource type="BoxShape3D" id="Shape78"]
-size = Vector3(4.2, 0.3, 4)
+[node name="Player office floor" type="StaticBody3D" parent="." unique_id=634775761]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, -7.4)
 
-[node name="LocationBlockout" type="Node3D"]
-
-[node name="Player office floor" type="StaticBody3D" parent="."]
-position = Vector3(0, -0.15, -7.4)
-
-[node name="Mesh" type="MeshInstance3D" parent="Player office floor"]
-mesh = SubResource("Mesh0")
+[node name="Mesh" type="MeshInstance3D" parent="Player office floor" unique_id=558050867]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2999999, 0)
 material_override = SubResource("FloorMat")
+mesh = SubResource("Mesh0")
 
-[node name="Collision" type="CollisionShape3D" parent="Player office floor"]
+[node name="Collision" type="CollisionShape3D" parent="Player office floor" unique_id=708656166]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2999999, 0)
 shape = SubResource("Shape0")
 
-[node name="Office west wall" type="StaticBody3D" parent="."]
-position = Vector3(-2.6, 2.1, -7.4)
+[node name="Office west wall" type="StaticBody3D" parent="." unique_id=1443336935]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 2.1, -7.4)
 
-[node name="Mesh" type="MeshInstance3D" parent="Office west wall"]
-mesh = SubResource("Mesh1")
+[node name="Mesh" type="MeshInstance3D" parent="Office west wall" unique_id=518567868]
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh1")
 
-[node name="Collision" type="CollisionShape3D" parent="Office west wall"]
+[node name="Collision" type="CollisionShape3D" parent="Office west wall" unique_id=176488104]
 shape = SubResource("Shape1")
 
-[node name="Office east wall" type="StaticBody3D" parent="."]
-position = Vector3(2.6, 2.1, -7.4)
+[node name="Office east wall" type="StaticBody3D" parent="." unique_id=1538952718]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 2.1, -7.4)
 
-[node name="Mesh" type="MeshInstance3D" parent="Office east wall"]
-mesh = SubResource("Mesh2")
+[node name="Mesh" type="MeshInstance3D" parent="Office east wall" unique_id=1154297391]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.016446114, -0.1542902, 0)
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh2")
 
-[node name="Collision" type="CollisionShape3D" parent="Office east wall"]
+[node name="Collision" type="CollisionShape3D" parent="Office east wall" unique_id=1892644174]
 shape = SubResource("Shape2")
 
-[node name="Office south wall" type="StaticBody3D" parent="."]
-position = Vector3(0, 2.1, -2.9)
+[node name="Office south wall" type="StaticBody3D" parent="." unique_id=286135223]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, -2.9)
 
-[node name="Mesh" type="MeshInstance3D" parent="Office south wall"]
-mesh = SubResource("Mesh3")
+[node name="Mesh" type="MeshInstance3D" parent="Office south wall" unique_id=546765331]
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh3")
 
-[node name="Collision" type="CollisionShape3D" parent="Office south wall"]
+[node name="Collision" type="CollisionShape3D" parent="Office south wall" unique_id=1090981622]
 shape = SubResource("Shape3")
 
-[node name="Office north wall" type="StaticBody3D" parent="."]
-position = Vector3(-2.1, 2.1, -11.9)
+[node name="Office north wall" type="StaticBody3D" parent="." unique_id=730657411]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1, 2.1, -11.9)
 
-[node name="Mesh" type="MeshInstance3D" parent="Office north wall"]
-mesh = SubResource("Mesh4")
+[node name="Mesh" type="MeshInstance3D" parent="Office north wall" unique_id=79354038]
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh4")
 
-[node name="Collision" type="CollisionShape3D" parent="Office north wall"]
+[node name="Collision" type="CollisionShape3D" parent="Office north wall" unique_id=1591965814]
 shape = SubResource("Shape4")
 
-[node name="Office north wall 2" type="StaticBody3D" parent="."]
-position = Vector3(2.1, 2.1, -11.9)
+[node name="Office north wall 2" type="StaticBody3D" parent="." unique_id=1329128020]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1, 2.1, -11.9)
 
-[node name="Mesh" type="MeshInstance3D" parent="Office north wall 2"]
-mesh = SubResource("Mesh5")
+[node name="Mesh" type="MeshInstance3D" parent="Office north wall 2" unique_id=1620066095]
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh5")
 
-[node name="Collision" type="CollisionShape3D" parent="Office north wall 2"]
+[node name="Collision" type="CollisionShape3D" parent="Office north wall 2" unique_id=753520255]
 shape = SubResource("Shape5")
 
-[node name="Central corridor floor" type="StaticBody3D" parent="."]
-position = Vector3(0, -0.15, -14)
+[node name="Central corridor floor" type="StaticBody3D" parent="." unique_id=131067582]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, -14)
 
-[node name="Mesh" type="MeshInstance3D" parent="Central corridor floor"]
-mesh = SubResource("Mesh6")
+[node name="Mesh" type="MeshInstance3D" parent="Central corridor floor" unique_id=2075027242]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3054047, 0.2999999, 0)
 material_override = SubResource("FloorMat")
+mesh = SubResource("Mesh6")
 
-[node name="Collision" type="CollisionShape3D" parent="Central corridor floor"]
+[node name="Collision" type="CollisionShape3D" parent="Central corridor floor" unique_id=701976905]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.426239, 0.2999999, 0)
 shape = SubResource("Shape6")
 
-[node name="Central corridor west end" type="StaticBody3D" parent="."]
-position = Vector3(-48, 2.1, -14)
+[node name="Central corridor west end" type="StaticBody3D" parent="." unique_id=2098222796]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48, 2.1, -14)
 
-[node name="Mesh" type="MeshInstance3D" parent="Central corridor west end"]
-mesh = SubResource("Mesh7")
-material_override = SubResource("WallMat")
-
-[node name="Collision" type="CollisionShape3D" parent="Central corridor west end"]
+[node name="Collision" type="CollisionShape3D" parent="Central corridor west end" unique_id=1690349867]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8686867, -0.41249275, 7.187663)
 shape = SubResource("Shape7")
 
-[node name="Central corridor north wall" type="StaticBody3D" parent="."]
-position = Vector3(-46.1, 2.1, -16.1)
+[node name="Central corridor north wall 2" type="StaticBody3D" parent="." unique_id=317678131]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 2.1, -16.1)
 
-[node name="Mesh" type="MeshInstance3D" parent="Central corridor north wall"]
-mesh = SubResource("Mesh8")
+[node name="Mesh" type="MeshInstance3D" parent="Central corridor north wall 2" unique_id=1851126907]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0145493, 0, 0)
 material_override = SubResource("WallMat")
-
-[node name="Collision" type="CollisionShape3D" parent="Central corridor north wall"]
-shape = SubResource("Shape8")
-
-[node name="Central corridor north wall gap fill" type="StaticBody3D" parent="."]
-position = Vector3(-42, 2.1, -16.1)
-
-[node name="Mesh" type="MeshInstance3D" parent="Central corridor north wall gap fill"]
-mesh = SubResource("Mesh8")
-material_override = SubResource("WallMat")
-
-[node name="Collision" type="CollisionShape3D" parent="Central corridor north wall gap fill"]
-shape = SubResource("Shape8")
-
-[node name="Central corridor north wall 2" type="StaticBody3D" parent="."]
-position = Vector3(-13.499999999999998, 2.1, -16.1)
-
-[node name="Mesh" type="MeshInstance3D" parent="Central corridor north wall 2"]
 mesh = SubResource("Mesh9")
-material_override = SubResource("WallMat")
 
-[node name="Collision" type="CollisionShape3D" parent="Central corridor north wall 2"]
+[node name="Collision" type="CollisionShape3D" parent="Central corridor north wall 2" unique_id=2012132124]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8986683, 0, 0)
 shape = SubResource("Shape9")
 
-[node name="Central corridor north wall 3" type="StaticBody3D" parent="."]
-position = Vector3(32.6, 2.1, -16.1)
+[node name="Central corridor north wall 3" type="StaticBody3D" parent="." unique_id=1900351774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.6, 2.1, -16.1)
 
-[node name="Mesh" type="MeshInstance3D" parent="Central corridor north wall 3"]
-mesh = SubResource("Mesh10")
+[node name="Mesh" type="MeshInstance3D" parent="Central corridor north wall 3" unique_id=1120453467]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0352745, 0, 0)
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh10")
 
-[node name="Collision" type="CollisionShape3D" parent="Central corridor north wall 3"]
+[node name="Collision" type="CollisionShape3D" parent="Central corridor north wall 3" unique_id=1354030233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0221443, 0, 0)
 shape = SubResource("Shape10")
 
-[node name="Central corridor south wall" type="StaticBody3D" parent="."]
-position = Vector3(-39.1, 2.1, -11.9)
+[node name="Central corridor south wall" type="StaticBody3D" parent="." unique_id=1832028678]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.1, 2.1, -11.9)
 
-[node name="Mesh" type="MeshInstance3D" parent="Central corridor south wall"]
-mesh = SubResource("Mesh11")
+[node name="Mesh" type="MeshInstance3D" parent="Central corridor south wall" unique_id=739547277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.859974, 0, 0)
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh11")
 
-[node name="Collision" type="CollisionShape3D" parent="Central corridor south wall"]
+[node name="Collision" type="CollisionShape3D" parent="Central corridor south wall" unique_id=1131873538]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.910576, 0, 0)
 shape = SubResource("Shape11")
 
-[node name="Central corridor south wall gap fill" type="StaticBody3D" parent="."]
-position = Vector3(-28, 2.1, -11.9)
+[node name="Central corridor south wall gap fill" type="StaticBody3D" parent="." unique_id=951466874]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 2.1, -11.9)
 
-[node name="Mesh" type="MeshInstance3D" parent="Central corridor south wall gap fill"]
-mesh = SubResource("Mesh8")
+[node name="Mesh" type="MeshInstance3D" parent="Central corridor south wall gap fill" unique_id=781075220]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.138851, 0, 0)
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh8")
 
-[node name="Collision" type="CollisionShape3D" parent="Central corridor south wall gap fill"]
+[node name="Collision" type="CollisionShape3D" parent="Central corridor south wall gap fill" unique_id=1591538762]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.138851, 0, 0)
 shape = SubResource("Shape8")
 
-[node name="Central corridor south wall 2" type="StaticBody3D" parent="."]
-position = Vector3(-19, 2.1, -11.9)
+[node name="Central corridor south wall 2" type="StaticBody3D" parent="." unique_id=1410654236]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 2.1, -11.9)
 
-[node name="Mesh" type="MeshInstance3D" parent="Central corridor south wall 2"]
-mesh = SubResource("Mesh12")
+[node name="Mesh" type="MeshInstance3D" parent="Central corridor south wall 2" unique_id=1901630207]
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh12")
 
-[node name="Collision" type="CollisionShape3D" parent="Central corridor south wall 2"]
+[node name="Collision" type="CollisionShape3D" parent="Central corridor south wall 2" unique_id=1257738998]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12221718, 0, 0)
 shape = SubResource("Shape12")
 
-[node name="Central corridor south wall 3" type="StaticBody3D" parent="."]
-position = Vector3(-4.7, 2.1, -11.9)
+[node name="Central corridor south wall 3" type="StaticBody3D" parent="." unique_id=417729403]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.7, 2.1, -11.9)
 
-[node name="Mesh" type="MeshInstance3D" parent="Central corridor south wall 3"]
-mesh = SubResource("Mesh13")
+[node name="Mesh" type="MeshInstance3D" parent="Central corridor south wall 3" unique_id=137912046]
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh13")
 
-[node name="Collision" type="CollisionShape3D" parent="Central corridor south wall 3"]
+[node name="Collision" type="CollisionShape3D" parent="Central corridor south wall 3" unique_id=1239507343]
 shape = SubResource("Shape13")
 
-[node name="Central corridor south wall 4" type="StaticBody3D" parent="."]
-position = Vector3(4, 2.1, -11.9)
+[node name="Central corridor south wall 4" type="StaticBody3D" parent="." unique_id=911457627]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2.1, -11.9)
 
-[node name="Mesh" type="MeshInstance3D" parent="Central corridor south wall 4"]
-mesh = SubResource("Mesh14")
+[node name="Mesh" type="MeshInstance3D" parent="Central corridor south wall 4" unique_id=1569110105]
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh14")
 
-[node name="Collision" type="CollisionShape3D" parent="Central corridor south wall 4"]
+[node name="Collision" type="CollisionShape3D" parent="Central corridor south wall 4" unique_id=1172052898]
 shape = SubResource("Shape14")
 
-[node name="Central corridor south wall 5" type="StaticBody3D" parent="."]
-position = Vector3(11.5, 2.1, -11.9)
+[node name="Central corridor south wall 5" type="StaticBody3D" parent="." unique_id=1159903808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 2.1, -11.9)
 
-[node name="Mesh" type="MeshInstance3D" parent="Central corridor south wall 5"]
-mesh = SubResource("Mesh15")
+[node name="Mesh" type="MeshInstance3D" parent="Central corridor south wall 5" unique_id=220820883]
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh15")
 
-[node name="Collision" type="CollisionShape3D" parent="Central corridor south wall 5"]
+[node name="Collision" type="CollisionShape3D" parent="Central corridor south wall 5" unique_id=1513194581]
 shape = SubResource("Shape15")
 
-[node name="Central corridor south wall 6" type="StaticBody3D" parent="."]
-position = Vector3(18.5, 2.1, -11.9)
+[node name="Central corridor south wall 6" type="StaticBody3D" parent="." unique_id=593151459]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.5, 2.1, -11.9)
 
-[node name="Mesh" type="MeshInstance3D" parent="Central corridor south wall 6"]
-mesh = SubResource("Mesh16")
+[node name="Mesh" type="MeshInstance3D" parent="Central corridor south wall 6" unique_id=695490360]
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh16")
 
-[node name="Collision" type="CollisionShape3D" parent="Central corridor south wall 6"]
+[node name="Collision" type="CollisionShape3D" parent="Central corridor south wall 6" unique_id=1917276336]
 shape = SubResource("Shape16")
 
-[node name="Central corridor south wall 7" type="StaticBody3D" parent="."]
-position = Vector3(35.8, 2.1, -11.9)
+[node name="Central corridor south wall 7" type="StaticBody3D" parent="." unique_id=931532550]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.8, 2.1, -11.9)
 
-[node name="Mesh" type="MeshInstance3D" parent="Central corridor south wall 7"]
-mesh = SubResource("Mesh17")
+[node name="Mesh" type="MeshInstance3D" parent="Central corridor south wall 7" unique_id=269586901]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8911495, 0, -0.13571548)
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh17")
 
-[node name="Collision" type="CollisionShape3D" parent="Central corridor south wall 7"]
+[node name="Collision" type="CollisionShape3D" parent="Central corridor south wall 7" unique_id=641799368]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8826637, 0, -0.1295805)
 shape = SubResource("Shape17")
 
-[node name="Private office floor" type="StaticBody3D" parent="."]
-position = Vector3(8, -0.15, -7.4)
+[node name="Private office floor" type="StaticBody3D" parent="." unique_id=974392516]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, -0.15, -7.4)
 
-[node name="Mesh" type="MeshInstance3D" parent="Private office floor"]
-mesh = SubResource("Mesh21")
+[node name="Mesh" type="MeshInstance3D" parent="Private office floor" unique_id=333818484]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2999999, 0)
 material_override = SubResource("FloorMat")
+mesh = SubResource("Mesh21")
 
-[node name="Collision" type="CollisionShape3D" parent="Private office floor"]
+[node name="Collision" type="CollisionShape3D" parent="Private office floor" unique_id=248036423]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2999999, 0)
 shape = SubResource("Shape21")
 
-[node name="Private office west wall" type="StaticBody3D" parent="."]
-position = Vector3(5.4, 2.1, -7.4)
+[node name="Private office west wall" type="StaticBody3D" parent="." unique_id=1419642059]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 2.1, -7.4)
 
-[node name="Mesh" type="MeshInstance3D" parent="Private office west wall"]
-mesh = SubResource("Mesh22")
+[node name="Mesh" type="MeshInstance3D" parent="Private office west wall" unique_id=1348010606]
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh22")
 
-[node name="Collision" type="CollisionShape3D" parent="Private office west wall"]
+[node name="Collision" type="CollisionShape3D" parent="Private office west wall" unique_id=1631697923]
 shape = SubResource("Shape22")
 
-[node name="Private office east wall" type="StaticBody3D" parent="."]
-position = Vector3(10.6, 2.1, -7.4)
+[node name="Private office east wall" type="StaticBody3D" parent="." unique_id=685085757]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 2.1, -7.4)
 
-[node name="Mesh" type="MeshInstance3D" parent="Private office east wall"]
-mesh = SubResource("Mesh23")
+[node name="Mesh" type="MeshInstance3D" parent="Private office east wall" unique_id=1488903344]
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh23")
 
-[node name="Collision" type="CollisionShape3D" parent="Private office east wall"]
+[node name="Collision" type="CollisionShape3D" parent="Private office east wall" unique_id=1109777155]
 shape = SubResource("Shape23")
 
-[node name="Private office south wall" type="StaticBody3D" parent="."]
-position = Vector3(8, 2.1, -2.9000000000000004)
+[node name="Private office south wall" type="StaticBody3D" parent="." unique_id=1293590941]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 2.1, -2.9)
 
-[node name="Mesh" type="MeshInstance3D" parent="Private office south wall"]
-mesh = SubResource("Mesh24")
+[node name="Mesh" type="MeshInstance3D" parent="Private office south wall" unique_id=284423584]
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh24")
 
-[node name="Collision" type="CollisionShape3D" parent="Private office south wall"]
+[node name="Collision" type="CollisionShape3D" parent="Private office south wall" unique_id=2034122342]
 shape = SubResource("Shape24")
 
-[node name="Private office north wall" type="StaticBody3D" parent="."]
-position = Vector3(5.9, 2.1, -11.9)
+[node name="Private office north wall" type="StaticBody3D" parent="." unique_id=982017928]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9, 2.1, -11.9)
 
-[node name="Mesh" type="MeshInstance3D" parent="Private office north wall"]
-mesh = SubResource("Mesh25")
+[node name="Mesh" type="MeshInstance3D" parent="Private office north wall" unique_id=1603036768]
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh25")
 
-[node name="Collision" type="CollisionShape3D" parent="Private office north wall"]
+[node name="Collision" type="CollisionShape3D" parent="Private office north wall" unique_id=487841221]
 shape = SubResource("Shape25")
 
-[node name="Private office north wall 2" type="StaticBody3D" parent="."]
-position = Vector3(10.1, 2.1, -11.9)
+[node name="Private office north wall 2" type="StaticBody3D" parent="." unique_id=1803047011]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.1, 2.1, -11.9)
 
-[node name="Mesh" type="MeshInstance3D" parent="Private office north wall 2"]
-mesh = SubResource("Mesh26")
+[node name="Mesh" type="MeshInstance3D" parent="Private office north wall 2" unique_id=306165595]
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh26")
 
-[node name="Collision" type="CollisionShape3D" parent="Private office north wall 2"]
+[node name="Collision" type="CollisionShape3D" parent="Private office north wall 2" unique_id=1893579633]
 shape = SubResource("Shape26")
 
-[node name="Private office floor 2" type="StaticBody3D" parent="."]
-position = Vector3(15, -0.15, -7.4)
+[node name="Private office floor 2" type="StaticBody3D" parent="." unique_id=1085972465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, -0.15, -7.4)
 
-[node name="Mesh" type="MeshInstance3D" parent="Private office floor 2"]
-mesh = SubResource("Mesh27")
+[node name="Mesh" type="MeshInstance3D" parent="Private office floor 2" unique_id=1456172105]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2999999, 0)
 material_override = SubResource("FloorMat")
+mesh = SubResource("Mesh27")
 
-[node name="Collision" type="CollisionShape3D" parent="Private office floor 2"]
+[node name="Collision" type="CollisionShape3D" parent="Private office floor 2" unique_id=1170636590]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2999999, 0)
 shape = SubResource("Shape27")
 
-[node name="Private office west wall 2" type="StaticBody3D" parent="."]
-position = Vector3(12.4, 2.1, -7.4)
+[node name="Private office west wall 2" type="StaticBody3D" parent="." unique_id=220714615]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.4, 2.1, -7.4)
 
-[node name="Mesh" type="MeshInstance3D" parent="Private office west wall 2"]
-mesh = SubResource("Mesh28")
+[node name="Mesh" type="MeshInstance3D" parent="Private office west wall 2" unique_id=932445526]
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh28")
 
-[node name="Collision" type="CollisionShape3D" parent="Private office west wall 2"]
+[node name="Collision" type="CollisionShape3D" parent="Private office west wall 2" unique_id=1356874270]
 shape = SubResource("Shape28")
 
-[node name="Private office east wall 2" type="StaticBody3D" parent="."]
-position = Vector3(17.6, 2.1, -7.4)
+[node name="Private office east wall 2" type="StaticBody3D" parent="." unique_id=1466938668]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.6, 2.1, -7.4)
 
-[node name="Mesh" type="MeshInstance3D" parent="Private office east wall 2"]
-mesh = SubResource("Mesh29")
+[node name="Mesh" type="MeshInstance3D" parent="Private office east wall 2" unique_id=1158787360]
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh29")
 
-[node name="Collision" type="CollisionShape3D" parent="Private office east wall 2"]
+[node name="Collision" type="CollisionShape3D" parent="Private office east wall 2" unique_id=1890767844]
 shape = SubResource("Shape29")
 
-[node name="Private office south wall 2" type="StaticBody3D" parent="."]
-position = Vector3(15, 2.1, -2.9000000000000004)
+[node name="Private office south wall 2" type="StaticBody3D" parent="." unique_id=147896793]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 2.1, -2.9)
 
-[node name="Mesh" type="MeshInstance3D" parent="Private office south wall 2"]
-mesh = SubResource("Mesh30")
+[node name="Mesh" type="MeshInstance3D" parent="Private office south wall 2" unique_id=1418077202]
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh30")
 
-[node name="Collision" type="CollisionShape3D" parent="Private office south wall 2"]
+[node name="Collision" type="CollisionShape3D" parent="Private office south wall 2" unique_id=775052932]
 shape = SubResource("Shape30")
 
-[node name="Private office north wall 3" type="StaticBody3D" parent="."]
-position = Vector3(12.9, 2.1, -11.9)
+[node name="Private office north wall 3" type="StaticBody3D" parent="." unique_id=684570721]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.9, 2.1, -11.9)
 
-[node name="Mesh" type="MeshInstance3D" parent="Private office north wall 3"]
-mesh = SubResource("Mesh31")
+[node name="Mesh" type="MeshInstance3D" parent="Private office north wall 3" unique_id=921721879]
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh31")
 
-[node name="Collision" type="CollisionShape3D" parent="Private office north wall 3"]
+[node name="Collision" type="CollisionShape3D" parent="Private office north wall 3" unique_id=1015166828]
 shape = SubResource("Shape31")
 
-[node name="Private office north wall 4" type="StaticBody3D" parent="."]
-position = Vector3(17.1, 2.1, -11.9)
+[node name="Private office north wall 4" type="StaticBody3D" parent="." unique_id=982154513]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.1, 2.1, -11.9)
 
-[node name="Mesh" type="MeshInstance3D" parent="Private office north wall 4"]
-mesh = SubResource("Mesh32")
+[node name="Mesh" type="MeshInstance3D" parent="Private office north wall 4" unique_id=113064209]
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh32")
 
-[node name="Collision" type="CollisionShape3D" parent="Private office north wall 4"]
+[node name="Collision" type="CollisionShape3D" parent="Private office north wall 4" unique_id=137205008]
 shape = SubResource("Shape32")
 
-[node name="Private office floor 3" type="StaticBody3D" parent="."]
-position = Vector3(22, -0.15, -7.4)
+[node name="Private office floor 3" type="StaticBody3D" parent="." unique_id=343410995]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, -0.15, -7.4)
 
-[node name="Mesh" type="MeshInstance3D" parent="Private office floor 3"]
-mesh = SubResource("Mesh33")
+[node name="Mesh" type="MeshInstance3D" parent="Private office floor 3" unique_id=1797962956]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2999999, 0)
 material_override = SubResource("FloorMat")
+mesh = SubResource("Mesh33")
 
-[node name="Collision" type="CollisionShape3D" parent="Private office floor 3"]
+[node name="Collision" type="CollisionShape3D" parent="Private office floor 3" unique_id=624649752]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2999999, 0)
 shape = SubResource("Shape33")
 
-[node name="Private office west wall 3" type="StaticBody3D" parent="."]
-position = Vector3(19.4, 2.1, -7.4)
+[node name="Private office west wall 3" type="StaticBody3D" parent="." unique_id=535302287]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.4, 2.1, -7.4)
 
-[node name="Mesh" type="MeshInstance3D" parent="Private office west wall 3"]
-mesh = SubResource("Mesh34")
+[node name="Mesh" type="MeshInstance3D" parent="Private office west wall 3" unique_id=337836328]
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh34")
 
-[node name="Collision" type="CollisionShape3D" parent="Private office west wall 3"]
+[node name="Collision" type="CollisionShape3D" parent="Private office west wall 3" unique_id=1416180844]
 shape = SubResource("Shape34")
 
-[node name="Private office east wall 3" type="StaticBody3D" parent="."]
-position = Vector3(24.6, 2.1, -7.4)
+[node name="Private office east wall 3" type="StaticBody3D" parent="." unique_id=1122251075]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.6, 2.1, -7.4)
 
-[node name="Mesh" type="MeshInstance3D" parent="Private office east wall 3"]
-mesh = SubResource("Mesh35")
+[node name="Mesh" type="MeshInstance3D" parent="Private office east wall 3" unique_id=591950492]
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh35")
 
-[node name="Collision" type="CollisionShape3D" parent="Private office east wall 3"]
+[node name="Collision" type="CollisionShape3D" parent="Private office east wall 3" unique_id=673506912]
 shape = SubResource("Shape35")
 
-[node name="Private office south wall 3" type="StaticBody3D" parent="."]
-position = Vector3(22, 2.1, -2.9000000000000004)
+[node name="Private office south wall 3" type="StaticBody3D" parent="." unique_id=1461920565]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22, 2.1, -2.9)
 
-[node name="Mesh" type="MeshInstance3D" parent="Private office south wall 3"]
-mesh = SubResource("Mesh36")
+[node name="Mesh" type="MeshInstance3D" parent="Private office south wall 3" unique_id=1201638155]
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh36")
 
-[node name="Collision" type="CollisionShape3D" parent="Private office south wall 3"]
+[node name="Collision" type="CollisionShape3D" parent="Private office south wall 3" unique_id=1389110538]
 shape = SubResource("Shape36")
 
-[node name="Private office north wall 5" type="StaticBody3D" parent="."]
-position = Vector3(19.9, 2.1, -11.9)
+[node name="Private office north wall 5" type="StaticBody3D" parent="." unique_id=531954609]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.9, 2.1, -11.9)
 
-[node name="Mesh" type="MeshInstance3D" parent="Private office north wall 5"]
-mesh = SubResource("Mesh37")
+[node name="Mesh" type="MeshInstance3D" parent="Private office north wall 5" unique_id=967551485]
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh37")
 
-[node name="Collision" type="CollisionShape3D" parent="Private office north wall 5"]
+[node name="Collision" type="CollisionShape3D" parent="Private office north wall 5" unique_id=1022350996]
 shape = SubResource("Shape37")
 
-[node name="Private office north wall 6" type="StaticBody3D" parent="."]
-position = Vector3(24.1, 2.1, -11.9)
+[node name="Private office north wall 6" type="StaticBody3D" parent="." unique_id=154645578]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.1, 2.1, -11.9)
 
-[node name="Mesh" type="MeshInstance3D" parent="Private office north wall 6"]
-mesh = SubResource("Mesh38")
+[node name="Mesh" type="MeshInstance3D" parent="Private office north wall 6" unique_id=179524715]
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh38")
 
-[node name="Collision" type="CollisionShape3D" parent="Private office north wall 6"]
+[node name="Collision" type="CollisionShape3D" parent="Private office north wall 6" unique_id=1950818201]
 shape = SubResource("Shape38")
 
-[node name="East north corridor floor" type="StaticBody3D" parent="."]
-position = Vector3(15, -0.15, -30.05)
+[node name="East north corridor floor" type="StaticBody3D" parent="." unique_id=1249296041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, -0.15, -30.05)
 
-[node name="Mesh" type="MeshInstance3D" parent="East north corridor floor"]
-mesh = SubResource("Mesh39")
+[node name="Mesh" type="MeshInstance3D" parent="East north corridor floor" unique_id=1869431397]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2999999, 0)
 material_override = SubResource("FloorMat")
+mesh = SubResource("Mesh39")
 
-[node name="Collision" type="CollisionShape3D" parent="East north corridor floor"]
+[node name="Collision" type="CollisionShape3D" parent="East north corridor floor" unique_id=1320196642]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2999999, 0)
 shape = SubResource("Shape39")
 
-[node name="East north corridor west wall" type="StaticBody3D" parent="."]
-position = Vector3(12.9, 2.1, -30.05)
+[node name="East north corridor west wall" type="StaticBody3D" parent="." unique_id=97185778]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.9, 2.1, -30.05)
 
-[node name="Mesh" type="MeshInstance3D" parent="East north corridor west wall"]
-mesh = SubResource("Mesh40")
+[node name="Mesh" type="MeshInstance3D" parent="East north corridor west wall" unique_id=1754456485]
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh40")
 
-[node name="Collision" type="CollisionShape3D" parent="East north corridor west wall"]
+[node name="Collision" type="CollisionShape3D" parent="East north corridor west wall" unique_id=1188357954]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.06113434)
 shape = SubResource("Shape40")
 
-[node name="East north corridor east wall" type="StaticBody3D" parent="."]
-position = Vector3(17.1, 2.1, -30.05)
+[node name="East north corridor east wall" type="StaticBody3D" parent="." unique_id=851277174]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.1, 2.1, -30.05)
 
-[node name="Mesh" type="MeshInstance3D" parent="East north corridor east wall"]
-mesh = SubResource("Mesh41")
+[node name="Mesh" type="MeshInstance3D" parent="East north corridor east wall" unique_id=285345445]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.1724625)
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh41")
 
-[node name="Collision" type="CollisionShape3D" parent="East north corridor east wall"]
+[node name="Collision" type="CollisionShape3D" parent="East north corridor east wall" unique_id=438841720]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.2042007)
 shape = SubResource("Shape41")
 
-[node name="West north corridor floor" type="StaticBody3D" parent="."]
-position = Vector3(-68.1, -0.15, -34)
+[node name="West north corridor floor" type="StaticBody3D" parent="." unique_id=344364365]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -68.1, -0.15, -34)
 
-[node name="Mesh" type="MeshInstance3D" parent="West north corridor floor"]
-mesh = SubResource("Mesh42")
+[node name="Mesh" type="MeshInstance3D" parent="West north corridor floor" unique_id=1561767956]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.138851, 0.2999999, 4.919922)
 material_override = SubResource("FloorMat")
+mesh = SubResource("Mesh42")
 
-[node name="Collision" type="CollisionShape3D" parent="West north corridor floor"]
+[node name="Collision" type="CollisionShape3D" parent="West north corridor floor" unique_id=1373445131]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.138851, 0.2999999, 6.2510376)
 shape = SubResource("Shape42")
 
-[node name="West north corridor west wall" type="StaticBody3D" parent="."]
-position = Vector3(-70.2, 2.1, -34)
+[node name="West north corridor west wall" type="StaticBody3D" parent="." unique_id=1606911057]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -70.2, 2.1, -34)
 
-[node name="Mesh" type="MeshInstance3D" parent="West north corridor west wall"]
-mesh = SubResource("Mesh43")
+[node name="Mesh" type="MeshInstance3D" parent="West north corridor west wall" unique_id=1338116386]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.138851, 0, 3.954895)
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh43")
 
-[node name="Collision" type="CollisionShape3D" parent="West north corridor west wall"]
+[node name="Collision" type="CollisionShape3D" parent="West north corridor west wall" unique_id=1049311327]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.138851, 0, 4.878784)
 shape = SubResource("Shape43")
 
-[node name="West north corridor east wall" type="StaticBody3D" parent="."]
-position = Vector3(-66, 2.1, -34.8)
+[node name="West north corridor east wall" type="StaticBody3D" parent="." unique_id=1292060238]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -66, 2.1, -34.8)
 
-[node name="Mesh" type="MeshInstance3D" parent="West north corridor east wall"]
-mesh = SubResource("Mesh45")
+[node name="Mesh" type="MeshInstance3D" parent="West north corridor east wall" unique_id=1459875113]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.138851, 0, 0)
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh45")
 
-[node name="Collision" type="CollisionShape3D" parent="West north corridor east wall"]
+[node name="Collision" type="CollisionShape3D" parent="West north corridor east wall" unique_id=1756771465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.138851, 0, 0)
 shape = SubResource("Shape45")
 
-[node name="Northern connector floor" type="StaticBody3D" parent="."]
-position = Vector3(-26.55, -0.15, -46.1)
+[node name="Northern connector floor" type="StaticBody3D" parent="." unique_id=2132623516]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.55, -0.15, -46.1)
 
-[node name="Mesh" type="MeshInstance3D" parent="Northern connector floor"]
-mesh = SubResource("Mesh46")
+[node name="Mesh" type="MeshInstance3D" parent="Northern connector floor" unique_id=429436378]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.975147, 0.2999999, 0)
 material_override = SubResource("FloorMat")
+mesh = SubResource("Mesh46")
 
-[node name="Collision" type="CollisionShape3D" parent="Northern connector floor"]
+[node name="Collision" type="CollisionShape3D" parent="Northern connector floor" unique_id=493163610]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.143116, 0.2999999, 0)
 shape = SubResource("Shape46")
 
-[node name="Northern connector north wall" type="StaticBody3D" parent="."]
-position = Vector3(-26.55, 2.1, -48.2)
+[node name="Northern connector north wall" type="StaticBody3D" parent="." unique_id=1351773766]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.55, 2.1, -48.2)
 
-[node name="Mesh" type="MeshInstance3D" parent="Northern connector north wall"]
-mesh = SubResource("Mesh47")
+[node name="Mesh" type="MeshInstance3D" parent="Northern connector north wall" unique_id=1564840386]
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh47")
 
-[node name="Collision" type="CollisionShape3D" parent="Northern connector north wall"]
+[node name="Collision" type="CollisionShape3D" parent="Northern connector north wall" unique_id=108843431]
 shape = SubResource("Shape47")
 
-[node name="Northern connector south wall" type="StaticBody3D" parent="."]
-position = Vector3(-26.55, 2.1, -44)
+[node name="Northern connector south wall" type="StaticBody3D" parent="." unique_id=1266415150]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.55, 2.1, -44)
 
-[node name="Mesh" type="MeshInstance3D" parent="Northern connector south wall"]
-mesh = SubResource("Mesh48")
+[node name="Mesh" type="MeshInstance3D" parent="Northern connector south wall" unique_id=634116761]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.99568, 0, 0)
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh48")
 
-[node name="Collision" type="CollisionShape3D" parent="Northern connector south wall"]
+[node name="Collision" type="CollisionShape3D" parent="Northern connector south wall" unique_id=919866631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.00503, 0, 0)
 shape = SubResource("Shape48")
 
-[node name="Cafeteria floor" type="StaticBody3D" parent="."]
-position = Vector3(-57, -0.15, -24)
+[node name="Cafeteria floor" type="StaticBody3D" parent="." unique_id=461812256]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -57, -0.15, -24)
 
-[node name="Mesh" type="MeshInstance3D" parent="Cafeteria floor"]
-mesh = SubResource("Mesh49")
+[node name="Mesh" type="MeshInstance3D" parent="Cafeteria floor" unique_id=243807548]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.138851, 0.2999999, 0)
 material_override = SubResource("FloorMat")
+mesh = SubResource("Mesh49")
 
-[node name="Collision" type="CollisionShape3D" parent="Cafeteria floor"]
+[node name="Collision" type="CollisionShape3D" parent="Cafeteria floor" unique_id=1242429551]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.138851, 0.2999999, 0)
 shape = SubResource("Shape49")
 
-[node name="Cafeteria west wall north" type="StaticBody3D" parent="."]
-position = Vector3(-66, 2.1, -28.8)
+[node name="Cafeteria west wall north" type="StaticBody3D" parent="." unique_id=384625000]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -66, 2.1, -28.8)
 
-[node name="Mesh" type="MeshInstance3D" parent="Cafeteria west wall north"]
-mesh = SubResource("Mesh50")
+[node name="Mesh" type="MeshInstance3D" parent="Cafeteria west wall north" unique_id=910847271]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.138851, 0, 0)
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh50")
 
-[node name="Collision" type="CollisionShape3D" parent="Cafeteria west wall north"]
+[node name="Collision" type="CollisionShape3D" parent="Cafeteria west wall north" unique_id=909310677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.138851, 0, 0)
 shape = SubResource("Shape50")
 
-[node name="Cafeteria west wall south" type="StaticBody3D" parent="."]
-position = Vector3(-66, 2.1, -19.2)
+[node name="Cafeteria west wall south" type="StaticBody3D" parent="." unique_id=1234477710]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -66, 2.1, -19.2)
 
-[node name="Mesh" type="MeshInstance3D" parent="Cafeteria west wall south"]
-mesh = SubResource("Mesh52")
+[node name="Mesh" type="MeshInstance3D" parent="Cafeteria west wall south" unique_id=1466386749]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.138851, 0, 0)
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh52")
 
-[node name="Collision" type="CollisionShape3D" parent="Cafeteria west wall south"]
+[node name="Collision" type="CollisionShape3D" parent="Cafeteria west wall south" unique_id=1764879522]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.138851, 0, 0)
 shape = SubResource("Shape52")
 
-[node name="Cafeteria north wall" type="StaticBody3D" parent="."]
-position = Vector3(-57, 2.1, -32)
+[node name="Cafeteria north wall" type="StaticBody3D" parent="." unique_id=2029042374]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -57, 2.1, -32)
 
-[node name="Mesh" type="MeshInstance3D" parent="Cafeteria north wall"]
-mesh = SubResource("Mesh51")
+[node name="Mesh" type="MeshInstance3D" parent="Cafeteria north wall" unique_id=1310166808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.138851, 0, 0)
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh51")
 
-[node name="Collision" type="CollisionShape3D" parent="Cafeteria north wall"]
+[node name="Collision" type="CollisionShape3D" parent="Cafeteria north wall" unique_id=1015359006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.138851, 0, 0)
 shape = SubResource("Shape51")
 
-[node name="Cafeteria east wall" type="StaticBody3D" parent="."]
-position = Vector3(-48, 2.1, -24)
+[node name="Cafeteria east wall" type="StaticBody3D" parent="." unique_id=1453237803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48, 2.1, -24)
 
-[node name="Mesh" type="MeshInstance3D" parent="Cafeteria east wall"]
-mesh = SubResource("Mesh53")
+[node name="Mesh" type="MeshInstance3D" parent="Cafeteria east wall" unique_id=265581497]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.138851, 0, 0)
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh53")
 
-[node name="Collision" type="CollisionShape3D" parent="Cafeteria east wall"]
+[node name="Collision" type="CollisionShape3D" parent="Cafeteria east wall" unique_id=873202111]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.138851, 0, 0)
 shape = SubResource("Shape53")
 
-[node name="Cafeteria south wall" type="StaticBody3D" parent="."]
-position = Vector3(-57, 2.1, -16)
+[node name="Cafeteria south wall" type="StaticBody3D" parent="." unique_id=1278945350]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -57, 2.1, -16)
 
-[node name="Mesh" type="MeshInstance3D" parent="Cafeteria south wall"]
-mesh = SubResource("Mesh54")
+[node name="Mesh" type="MeshInstance3D" parent="Cafeteria south wall" unique_id=312970930]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.138851, 0, -0.08854866)
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh54")
 
-[node name="Collision" type="CollisionShape3D" parent="Cafeteria south wall"]
+[node name="Collision" type="CollisionShape3D" parent="Cafeteria south wall" unique_id=1014925160]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.138851, 0, -0.080329895)
 shape = SubResource("Shape54")
 
-[node name="Archive floor" type="StaticBody3D" parent="."]
-position = Vector3(60, -0.15, -14)
+[node name="Archive floor" type="StaticBody3D" parent="." unique_id=1922697540]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, -0.15, -14)
 
-[node name="Mesh" type="MeshInstance3D" parent="Archive floor"]
-mesh = SubResource("Mesh58")
+[node name="Mesh" type="MeshInstance3D" parent="Archive floor" unique_id=1279917915]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.930916, 0.2999999, 0)
 material_override = SubResource("FloorMat")
+mesh = SubResource("Mesh58")
 
-[node name="Collision" type="CollisionShape3D" parent="Archive floor"]
+[node name="Collision" type="CollisionShape3D" parent="Archive floor" unique_id=1418896611]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.930916, 0.2999999, 0)
 shape = SubResource("Shape58")
 
-[node name="Archive west wall" type="StaticBody3D" parent="."]
-position = Vector3(50, 2.1, -20.4)
+[node name="Archive west wall" type="StaticBody3D" parent="." unique_id=1153185317]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 2.1, -20.4)
 
-[node name="Mesh" type="MeshInstance3D" parent="Archive west wall"]
-mesh = SubResource("Mesh59")
+[node name="Mesh" type="MeshInstance3D" parent="Archive west wall" unique_id=1692225152]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.930916, 0, -0.09583664)
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh59")
 
-[node name="Collision" type="CollisionShape3D" parent="Archive west wall"]
+[node name="Collision" type="CollisionShape3D" parent="Archive west wall" unique_id=1549786623]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.930916, 0, -0.07368088)
 shape = SubResource("Shape59")
 
-[node name="Archive west wall 2" type="StaticBody3D" parent="."]
-position = Vector3(50, 2.1, -7.6)
+[node name="Archive west wall 2" type="StaticBody3D" parent="." unique_id=1106709762]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 2.1, -7.6)
 
-[node name="Mesh" type="MeshInstance3D" parent="Archive west wall 2"]
-mesh = SubResource("Mesh60")
+[node name="Mesh" type="MeshInstance3D" parent="Archive west wall 2" unique_id=546021587]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.930916, 0, 0.00947237)
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh60")
 
-[node name="Collision" type="CollisionShape3D" parent="Archive west wall 2"]
+[node name="Collision" type="CollisionShape3D" parent="Archive west wall 2" unique_id=882569952]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.930916, 0, 0)
 shape = SubResource("Shape60")
 
-[node name="Archive east wall" type="StaticBody3D" parent="."]
-position = Vector3(70, 2.1, -14)
+[node name="Archive east wall" type="StaticBody3D" parent="." unique_id=1434607778]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 2.1, -14)
 
-[node name="Mesh" type="MeshInstance3D" parent="Archive east wall"]
-mesh = SubResource("Mesh61")
+[node name="Mesh" type="MeshInstance3D" parent="Archive east wall" unique_id=263902117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.930916, 0, 0)
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh61")
 
-[node name="Collision" type="CollisionShape3D" parent="Archive east wall"]
+[node name="Collision" type="CollisionShape3D" parent="Archive east wall" unique_id=980714834]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.930916, 0, 0)
 shape = SubResource("Shape61")
 
-[node name="Archive north wall" type="StaticBody3D" parent="."]
-position = Vector3(60, 2.1, -25)
+[node name="Archive north wall" type="StaticBody3D" parent="." unique_id=1190392385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 2.1, -25)
 
-[node name="Mesh" type="MeshInstance3D" parent="Archive north wall"]
-mesh = SubResource("Mesh62")
+[node name="Mesh" type="MeshInstance3D" parent="Archive north wall" unique_id=2024258635]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.930916, 0, 0)
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh62")
 
-[node name="Collision" type="CollisionShape3D" parent="Archive north wall"]
+[node name="Collision" type="CollisionShape3D" parent="Archive north wall" unique_id=1086864518]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.930916, 0, 0)
 shape = SubResource("Shape62")
 
-[node name="Archive south wall" type="StaticBody3D" parent="."]
-position = Vector3(60, 2.1, -3)
+[node name="Archive south wall" type="StaticBody3D" parent="." unique_id=1823483587]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 2.1, -3)
 
-[node name="Mesh" type="MeshInstance3D" parent="Archive south wall"]
-mesh = SubResource("Mesh63")
+[node name="Mesh" type="MeshInstance3D" parent="Archive south wall" unique_id=276881567]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.930916, 0, 0)
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh63")
 
-[node name="Collision" type="CollisionShape3D" parent="Archive south wall"]
+[node name="Collision" type="CollisionShape3D" parent="Archive south wall" unique_id=154705952]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.930916, 0, 0)
 shape = SubResource("Shape63")
 
-[node name="Archive entrance link floor" type="StaticBody3D" parent="."]
-position = Vector3(49, -0.15, -14)
+[node name="Archive entrance link floor" type="StaticBody3D" parent="." unique_id=483978913]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49, -0.15, -14)
 
-[node name="Mesh" type="MeshInstance3D" parent="Archive entrance link floor"]
-mesh = SubResource("Mesh64")
-material_override = SubResource("FloorMat")
-
-[node name="Collision" type="CollisionShape3D" parent="Archive entrance link floor"]
+[node name="Collision" type="CollisionShape3D" parent="Archive entrance link floor" unique_id=2053726740]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.930916, 0.2999999, 0)
 shape = SubResource("Shape64")
 
-[node name="South corridor floor" type="StaticBody3D" parent="."]
-position = Vector3(-10, -0.15, 6.55)
+[node name="South corridor floor" type="StaticBody3D" parent="." unique_id=711582491]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, -0.15, 6.55)
 
-[node name="Mesh" type="MeshInstance3D" parent="South corridor floor"]
-mesh = SubResource("Mesh65")
+[node name="Mesh" type="MeshInstance3D" parent="South corridor floor" unique_id=1141576532]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2999999, -4.0130863)
 material_override = SubResource("FloorMat")
+mesh = SubResource("Mesh65")
 
-[node name="Collision" type="CollisionShape3D" parent="South corridor floor"]
+[node name="Collision" type="CollisionShape3D" parent="South corridor floor" unique_id=361989047]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2999999, -3.8983402)
 shape = SubResource("Shape65")
 
-[node name="South corridor west wall" type="StaticBody3D" parent="."]
-position = Vector3(-12.1, 2.1, 6.55)
+[node name="South corridor west wall" type="StaticBody3D" parent="." unique_id=1090243174]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.1, 2.1, 6.55)
 
-[node name="Mesh" type="MeshInstance3D" parent="South corridor west wall"]
-mesh = SubResource("Mesh66")
+[node name="Mesh" type="MeshInstance3D" parent="South corridor west wall" unique_id=1359637395]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.9940252)
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh66")
 
-[node name="Collision" type="CollisionShape3D" parent="South corridor west wall"]
+[node name="Collision" type="CollisionShape3D" parent="South corridor west wall" unique_id=641974948]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.93783)
 shape = SubResource("Shape66")
 
-[node name="South corridor east wall" type="StaticBody3D" parent="."]
-position = Vector3(-7.9, 2.1, -2.2)
+[node name="South corridor east wall" type="StaticBody3D" parent="." unique_id=286257935]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.9, 2.1, -2.2)
 
-[node name="Mesh" type="MeshInstance3D" parent="South corridor east wall"]
-mesh = SubResource("Mesh67")
+[node name="Mesh" type="MeshInstance3D" parent="South corridor east wall" unique_id=14820150]
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh67")
 
-[node name="Collision" type="CollisionShape3D" parent="South corridor east wall"]
+[node name="Collision" type="CollisionShape3D" parent="South corridor east wall" unique_id=466661544]
 shape = SubResource("Shape67")
 
-[node name="South corridor east wall 2" type="StaticBody3D" parent="."]
-position = Vector3(-7.9, 2.1, 14.75)
+[node name="South corridor east wall 2" type="StaticBody3D" parent="." unique_id=42659759]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.9, 2.1, 14.75)
 
-[node name="Mesh" type="MeshInstance3D" parent="South corridor east wall 2"]
-mesh = SubResource("Mesh68")
+[node name="Mesh" type="MeshInstance3D" parent="South corridor east wall 2" unique_id=1173350212]
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh68")
 
-[node name="Collision" type="CollisionShape3D" parent="South corridor east wall 2"]
+[node name="Collision" type="CollisionShape3D" parent="South corridor east wall 2" unique_id=73371907]
 shape = SubResource("Shape68")
 
-[node name="South corridor east wall lower" type="StaticBody3D" parent="."]
-position = Vector3(-7.9, 2.1, 21)
+[node name="South corridor east wall lower" type="StaticBody3D" parent="." unique_id=1781248945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.9, 2.1, 21)
 
-[node name="Mesh" type="MeshInstance3D" parent="South corridor east wall lower"]
-mesh = SubResource("Mesh69")
-material_override = SubResource("WallMat")
+[node name="Security room floor" type="StaticBody3D" parent="." unique_id=966665708]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, -0.15, 10)
 
-[node name="Collision" type="CollisionShape3D" parent="South corridor east wall lower"]
-shape = SubResource("Shape69")
-
-[node name="Security room floor" type="StaticBody3D" parent="."]
-position = Vector3(-3.8, -0.15, 10)
-
-[node name="Mesh" type="MeshInstance3D" parent="Security room floor"]
-mesh = SubResource("Mesh70")
+[node name="Mesh" type="MeshInstance3D" parent="Security room floor" unique_id=1064888683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2999999, 0)
 material_override = SubResource("FloorMat")
+mesh = SubResource("Mesh70")
 
-[node name="Collision" type="CollisionShape3D" parent="Security room floor"]
+[node name="Collision" type="CollisionShape3D" parent="Security room floor" unique_id=454237654]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2999999, 0)
 shape = SubResource("Shape70")
 
-[node name="Security room east wall" type="StaticBody3D" parent="."]
-position = Vector3(0.20000000000000018, 2.1, 10)
+[node name="Security room east wall" type="StaticBody3D" parent="." unique_id=1847152935]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 2.1, 10)
 
-[node name="Mesh" type="MeshInstance3D" parent="Security room east wall"]
-mesh = SubResource("Mesh71")
+[node name="Mesh" type="MeshInstance3D" parent="Security room east wall" unique_id=1949751509]
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh71")
 
-[node name="Collision" type="CollisionShape3D" parent="Security room east wall"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Security room east wall/Mesh" unique_id=1285109770]
+mesh = SubResource("ArrayMesh_ro1xy")
+
+[node name="Collision" type="CollisionShape3D" parent="Security room east wall" unique_id=1527925675]
 shape = SubResource("Shape71")
 
-[node name="Security room west wall" type="StaticBody3D" parent="."]
-position = Vector3(-7.8, 2.1, 5.5)
+[node name="Security room west wall" type="StaticBody3D" parent="." unique_id=2053202759]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.8, 2.1, 5.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="Security room west wall"]
-mesh = SubResource("Mesh72")
+[node name="Mesh" type="MeshInstance3D" parent="Security room west wall" unique_id=1625133273]
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh72")
 
-[node name="Collision" type="CollisionShape3D" parent="Security room west wall"]
+[node name="Collision" type="CollisionShape3D" parent="Security room west wall" unique_id=1737563869]
 shape = SubResource("Shape72")
 
-[node name="Security room west wall 2" type="StaticBody3D" parent="."]
-position = Vector3(-7.8, 2.1, 14.5)
+[node name="Security room west wall 2" type="StaticBody3D" parent="." unique_id=1539798522]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.8, 2.1, 14.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="Security room west wall 2"]
+[node name="Mesh" type="MeshInstance3D" parent="Security room west wall 2" unique_id=1644809769]
+material_override = SubResource("StandardMaterial3D_ro1xy")
 mesh = SubResource("Mesh73")
-material_override = SubResource("WallMat")
 
-[node name="Collision" type="CollisionShape3D" parent="Security room west wall 2"]
+[node name="Collision" type="CollisionShape3D" parent="Security room west wall 2" unique_id=373643274]
 shape = SubResource("Shape73")
 
-[node name="Security room north wall" type="StaticBody3D" parent="."]
-position = Vector3(-3.8, 2.1, 3.5)
+[node name="Security room north wall" type="StaticBody3D" parent="." unique_id=1709175055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, 2.1, 3.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="Security room north wall"]
-mesh = SubResource("Mesh74")
+[node name="Mesh" type="MeshInstance3D" parent="Security room north wall" unique_id=1837800851]
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh74")
 
-[node name="Collision" type="CollisionShape3D" parent="Security room north wall"]
+[node name="Collision" type="CollisionShape3D" parent="Security room north wall" unique_id=1515324033]
 shape = SubResource("Shape74")
 
-[node name="Security room south wall" type="StaticBody3D" parent="."]
-position = Vector3(-3.8, 2.1, 16.5)
+[node name="Security room south wall" type="StaticBody3D" parent="." unique_id=1552632437]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, 2.1, 16.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="Security room south wall"]
-mesh = SubResource("Mesh75")
+[node name="Mesh" type="MeshInstance3D" parent="Security room south wall" unique_id=836961053]
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh75")
 
-[node name="Collision" type="CollisionShape3D" parent="Security room south wall"]
+[node name="Collision" type="CollisionShape3D" parent="Security room south wall" unique_id=1288176140]
 shape = SubResource("Shape75")
 
-[node name="Security checkpoint barrier" type="StaticBody3D" parent="."]
-position = Vector3(-11.649999999999999, 2.1, 21)
+[node name="Security checkpoint barrier" type="StaticBody3D" parent="." unique_id=836482726]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.65, 2.1, 21)
 
-[node name="Mesh" type="MeshInstance3D" parent="Security checkpoint barrier"]
-mesh = SubResource("Mesh76")
+[node name="Mesh" type="MeshInstance3D" parent="Security checkpoint barrier" unique_id=2139045768]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6.826746)
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh76")
 
-[node name="Collision" type="CollisionShape3D" parent="Security checkpoint barrier"]
+[node name="Collision" type="CollisionShape3D" parent="Security checkpoint barrier" unique_id=1406332088]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6.825056)
 shape = SubResource("Shape76")
 
-[node name="Security checkpoint barrier 2" type="StaticBody3D" parent="."]
-position = Vector3(-8.350000000000001, 2.1, 21)
+[node name="Security checkpoint barrier 2" type="StaticBody3D" parent="." unique_id=1731400398]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.35, 2.1, 21)
 
-[node name="Mesh" type="MeshInstance3D" parent="Security checkpoint barrier 2"]
-mesh = SubResource("Mesh77")
+[node name="Mesh" type="MeshInstance3D" parent="Security checkpoint barrier 2" unique_id=1639240850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6.8325653)
 material_override = SubResource("WallMat")
+mesh = SubResource("Mesh77")
 
-[node name="Collision" type="CollisionShape3D" parent="Security checkpoint barrier 2"]
+[node name="Collision" type="CollisionShape3D" parent="Security checkpoint barrier 2" unique_id=758897505]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6.835825)
 shape = SubResource("Shape77")
 
-[node name="Exit passage floor" type="StaticBody3D" parent="."]
-position = Vector3(-10, -0.15, 23)
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1305778665]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.812114, -5.4266567)
+current = true
 
-[node name="Mesh" type="MeshInstance3D" parent="Exit passage floor"]
-mesh = SubResource("Mesh78")
-material_override = SubResource("FloorMat")
-
-[node name="Collision" type="CollisionShape3D" parent="Exit passage floor"]
-shape = SubResource("Shape78")
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1092430792]
+transform = Transform3D(0.8660254, 0.3535534, -0.3535534, 0, 0.7071068, 0.7071068, 0.5, -0.61237246, 0.61237246, 0, 18.800617, -17.412897)
+shadow_enabled = true
