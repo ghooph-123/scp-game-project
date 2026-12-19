@@ -387,7 +387,7 @@ func _build_south_corridor_and_security() -> void:
 	var gd := 13.0
 	_room_floor_ceiling(Vector3(gx, 0, gz), gw, gd)
 	_wall_z("Security room east wall", gx + gw * 0.5, gz - gd * 0.5, gz + gd * 0.5)
-	_wall_z("Security room west wall", gx - gw * 0.5, gz - gd * 0.5, gz + gd * 0.5)
+	_wall_z_gaps("Security room west wall", gx - gw * 0.5, gz - gd * 0.5, gz + gd * 0.5, [Vector2(10.0, 5.0)])
 	_wall_x("Security room north wall", gx - gw * 0.5, gx + gw * 0.5, gz - gd * 0.5)
 	_wall_x("Security room south wall", gx - gw * 0.5, gx + gw * 0.5, gz + gd * 0.5)
 	# Desk and monitors are behind the observation glass.
@@ -424,7 +424,7 @@ func _add_sign(text_value: String, pos: Vector3, size_value: float) -> void:
 func _create_player() -> void:
 	player = CharacterBody3D.new()
 	player.name = "Player"
-	player.position = Vector3(0, 1.0, 5.0)
+	player.position = Vector3(0, 1.0, 0.0)
 	add_child(player)
 	var collision := CollisionShape3D.new()
 	var capsule := CapsuleShape3D.new()
