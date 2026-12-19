@@ -155,8 +155,8 @@ func _wall_x_gaps(label: String, x1: float, x2: float, z: float, openings: Array
 	sorted.sort_custom(func(a: Vector2, b: Vector2) -> bool: return a.x < b.x)
 	var cursor := x1
 	for opening in sorted:
-		var left := opening.x - opening.y * 0.5
-		var right := opening.x + opening.y * 0.5
+		var left: float = opening.x - opening.y * 0.5
+		var right: float = opening.x + opening.y * 0.5
 		_wall_x(label, cursor, left, z)
 		cursor = right
 	_wall_x(label, cursor, x2, z)
@@ -166,8 +166,8 @@ func _wall_z_gaps(label: String, x: float, z1: float, z2: float, openings: Array
 	sorted.sort_custom(func(a: Vector2, b: Vector2) -> bool: return a.x < b.x)
 	var cursor := z1
 	for opening in sorted:
-		var near_end := opening.x - opening.y * 0.5
-		var far_end := opening.x + opening.y * 0.5
+		var near_end: float = opening.x - opening.y * 0.5
+		var far_end: float = opening.x + opening.y * 0.5
 		_wall_z(label, x, cursor, near_end)
 		cursor = far_end
 	_wall_z(label, x, cursor, z2)
