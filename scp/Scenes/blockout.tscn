@@ -1,4 +1,4 @@
-[gd_scene load_steps=239 format=3]
+[gd_scene load_steps=161 format=3]
 
 [sub_resource type="StandardMaterial3D" id="WallMat"]
 albedo_color = Color(0.48, 0.5, 0.49, 1)
@@ -534,14 +534,14 @@ material_override = SubResource("WallMat")
 [node name="Collision" type="CollisionShape3D" parent="Office north wall"]
 shape = SubResource("Shape4")
 
-[node name="Office north wall" type="StaticBody3D" parent="."]
+[node name="Office north wall 2" type="StaticBody3D" parent="."]
 position = Vector3(1.2000000000000002, 2.1, -1.6)
 
-[node name="Mesh" type="MeshInstance3D" parent="Office north wall"]
+[node name="Mesh" type="MeshInstance3D" parent="Office north wall 2"]
 mesh = SubResource("Mesh5")
 material_override = SubResource("WallMat")
 
-[node name="Collision" type="CollisionShape3D" parent="Office north wall"]
+[node name="Collision" type="CollisionShape3D" parent="Office north wall 2"]
 shape = SubResource("Shape5")
 
 [node name="Central corridor floor" type="StaticBody3D" parent="."]
@@ -574,24 +574,24 @@ material_override = SubResource("WallMat")
 [node name="Collision" type="CollisionShape3D" parent="Central corridor north wall"]
 shape = SubResource("Shape8")
 
-[node name="Central corridor north wall" type="StaticBody3D" parent="."]
+[node name="Central corridor north wall 2" type="StaticBody3D" parent="."]
 position = Vector3(-13.499999999999998, 2.1, -16.1)
 
-[node name="Mesh" type="MeshInstance3D" parent="Central corridor north wall"]
+[node name="Mesh" type="MeshInstance3D" parent="Central corridor north wall 2"]
 mesh = SubResource("Mesh9")
 material_override = SubResource("WallMat")
 
-[node name="Collision" type="CollisionShape3D" parent="Central corridor north wall"]
+[node name="Collision" type="CollisionShape3D" parent="Central corridor north wall 2"]
 shape = SubResource("Shape9")
 
-[node name="Central corridor north wall" type="StaticBody3D" parent="."]
+[node name="Central corridor north wall 3" type="StaticBody3D" parent="."]
 position = Vector3(32.6, 2.1, -16.1)
 
-[node name="Mesh" type="MeshInstance3D" parent="Central corridor north wall"]
+[node name="Mesh" type="MeshInstance3D" parent="Central corridor north wall 3"]
 mesh = SubResource("Mesh10")
 material_override = SubResource("WallMat")
 
-[node name="Collision" type="CollisionShape3D" parent="Central corridor north wall"]
+[node name="Collision" type="CollisionShape3D" parent="Central corridor north wall 3"]
 shape = SubResource("Shape10")
 
 [node name="Central corridor south wall" type="StaticBody3D" parent="."]
@@ -604,64 +604,64 @@ material_override = SubResource("WallMat")
 [node name="Collision" type="CollisionShape3D" parent="Central corridor south wall"]
 shape = SubResource("Shape11")
 
-[node name="Central corridor south wall" type="StaticBody3D" parent="."]
+[node name="Central corridor south wall 2" type="StaticBody3D" parent="."]
 position = Vector3(-19, 2.1, -11.9)
 
-[node name="Mesh" type="MeshInstance3D" parent="Central corridor south wall"]
+[node name="Mesh" type="MeshInstance3D" parent="Central corridor south wall 2"]
 mesh = SubResource("Mesh12")
 material_override = SubResource("WallMat")
 
-[node name="Collision" type="CollisionShape3D" parent="Central corridor south wall"]
+[node name="Collision" type="CollisionShape3D" parent="Central corridor south wall 2"]
 shape = SubResource("Shape12")
 
-[node name="Central corridor south wall" type="StaticBody3D" parent="."]
+[node name="Central corridor south wall 3" type="StaticBody3D" parent="."]
 position = Vector3(-4.7, 2.1, -11.9)
 
-[node name="Mesh" type="MeshInstance3D" parent="Central corridor south wall"]
+[node name="Mesh" type="MeshInstance3D" parent="Central corridor south wall 3"]
 mesh = SubResource("Mesh13")
 material_override = SubResource("WallMat")
 
-[node name="Collision" type="CollisionShape3D" parent="Central corridor south wall"]
+[node name="Collision" type="CollisionShape3D" parent="Central corridor south wall 3"]
 shape = SubResource("Shape13")
 
-[node name="Central corridor south wall" type="StaticBody3D" parent="."]
+[node name="Central corridor south wall 4" type="StaticBody3D" parent="."]
 position = Vector3(4, 2.1, -11.9)
 
-[node name="Mesh" type="MeshInstance3D" parent="Central corridor south wall"]
+[node name="Mesh" type="MeshInstance3D" parent="Central corridor south wall 4"]
 mesh = SubResource("Mesh14")
 material_override = SubResource("WallMat")
 
-[node name="Collision" type="CollisionShape3D" parent="Central corridor south wall"]
+[node name="Collision" type="CollisionShape3D" parent="Central corridor south wall 4"]
 shape = SubResource("Shape14")
 
-[node name="Central corridor south wall" type="StaticBody3D" parent="."]
+[node name="Central corridor south wall 5" type="StaticBody3D" parent="."]
 position = Vector3(11.5, 2.1, -11.9)
 
-[node name="Mesh" type="MeshInstance3D" parent="Central corridor south wall"]
+[node name="Mesh" type="MeshInstance3D" parent="Central corridor south wall 5"]
 mesh = SubResource("Mesh15")
 material_override = SubResource("WallMat")
 
-[node name="Collision" type="CollisionShape3D" parent="Central corridor south wall"]
+[node name="Collision" type="CollisionShape3D" parent="Central corridor south wall 5"]
 shape = SubResource("Shape15")
 
-[node name="Central corridor south wall" type="StaticBody3D" parent="."]
+[node name="Central corridor south wall 6" type="StaticBody3D" parent="."]
 position = Vector3(18.5, 2.1, -11.9)
 
-[node name="Mesh" type="MeshInstance3D" parent="Central corridor south wall"]
+[node name="Mesh" type="MeshInstance3D" parent="Central corridor south wall 6"]
 mesh = SubResource("Mesh16")
 material_override = SubResource("WallMat")
 
-[node name="Collision" type="CollisionShape3D" parent="Central corridor south wall"]
+[node name="Collision" type="CollisionShape3D" parent="Central corridor south wall 6"]
 shape = SubResource("Shape16")
 
-[node name="Central corridor south wall" type="StaticBody3D" parent="."]
+[node name="Central corridor south wall 7" type="StaticBody3D" parent="."]
 position = Vector3(35.8, 2.1, -11.9)
 
-[node name="Mesh" type="MeshInstance3D" parent="Central corridor south wall"]
+[node name="Mesh" type="MeshInstance3D" parent="Central corridor south wall 7"]
 mesh = SubResource("Mesh17")
 material_override = SubResource("WallMat")
 
-[node name="Collision" type="CollisionShape3D" parent="Central corridor south wall"]
+[node name="Collision" type="CollisionShape3D" parent="Central corridor south wall 7"]
 shape = SubResource("Shape17")
 
 [node name="Office connector floor" type="StaticBody3D" parent="."]
@@ -744,134 +744,134 @@ material_override = SubResource("WallMat")
 [node name="Collision" type="CollisionShape3D" parent="Private office north wall"]
 shape = SubResource("Shape25")
 
-[node name="Private office north wall" type="StaticBody3D" parent="."]
+[node name="Private office north wall 2" type="StaticBody3D" parent="."]
 position = Vector3(10.1, 2.1, -11.9)
 
-[node name="Mesh" type="MeshInstance3D" parent="Private office north wall"]
+[node name="Mesh" type="MeshInstance3D" parent="Private office north wall 2"]
 mesh = SubResource("Mesh26")
 material_override = SubResource("WallMat")
 
-[node name="Collision" type="CollisionShape3D" parent="Private office north wall"]
+[node name="Collision" type="CollisionShape3D" parent="Private office north wall 2"]
 shape = SubResource("Shape26")
 
-[node name="Private office floor" type="StaticBody3D" parent="."]
+[node name="Private office floor 2" type="StaticBody3D" parent="."]
 position = Vector3(15, -0.15, -7.4)
 
-[node name="Mesh" type="MeshInstance3D" parent="Private office floor"]
+[node name="Mesh" type="MeshInstance3D" parent="Private office floor 2"]
 mesh = SubResource("Mesh27")
 material_override = SubResource("FloorMat")
 
-[node name="Collision" type="CollisionShape3D" parent="Private office floor"]
+[node name="Collision" type="CollisionShape3D" parent="Private office floor 2"]
 shape = SubResource("Shape27")
 
-[node name="Private office west wall" type="StaticBody3D" parent="."]
+[node name="Private office west wall 2" type="StaticBody3D" parent="."]
 position = Vector3(12.4, 2.1, -7.4)
 
-[node name="Mesh" type="MeshInstance3D" parent="Private office west wall"]
+[node name="Mesh" type="MeshInstance3D" parent="Private office west wall 2"]
 mesh = SubResource("Mesh28")
 material_override = SubResource("WallMat")
 
-[node name="Collision" type="CollisionShape3D" parent="Private office west wall"]
+[node name="Collision" type="CollisionShape3D" parent="Private office west wall 2"]
 shape = SubResource("Shape28")
 
-[node name="Private office east wall" type="StaticBody3D" parent="."]
+[node name="Private office east wall 2" type="StaticBody3D" parent="."]
 position = Vector3(17.6, 2.1, -7.4)
 
-[node name="Mesh" type="MeshInstance3D" parent="Private office east wall"]
+[node name="Mesh" type="MeshInstance3D" parent="Private office east wall 2"]
 mesh = SubResource("Mesh29")
 material_override = SubResource("WallMat")
 
-[node name="Collision" type="CollisionShape3D" parent="Private office east wall"]
+[node name="Collision" type="CollisionShape3D" parent="Private office east wall 2"]
 shape = SubResource("Shape29")
 
-[node name="Private office south wall" type="StaticBody3D" parent="."]
+[node name="Private office south wall 2" type="StaticBody3D" parent="."]
 position = Vector3(15, 2.1, -2.9000000000000004)
 
-[node name="Mesh" type="MeshInstance3D" parent="Private office south wall"]
+[node name="Mesh" type="MeshInstance3D" parent="Private office south wall 2"]
 mesh = SubResource("Mesh30")
 material_override = SubResource("WallMat")
 
-[node name="Collision" type="CollisionShape3D" parent="Private office south wall"]
+[node name="Collision" type="CollisionShape3D" parent="Private office south wall 2"]
 shape = SubResource("Shape30")
 
-[node name="Private office north wall" type="StaticBody3D" parent="."]
+[node name="Private office north wall 3" type="StaticBody3D" parent="."]
 position = Vector3(12.9, 2.1, -11.9)
 
-[node name="Mesh" type="MeshInstance3D" parent="Private office north wall"]
+[node name="Mesh" type="MeshInstance3D" parent="Private office north wall 3"]
 mesh = SubResource("Mesh31")
 material_override = SubResource("WallMat")
 
-[node name="Collision" type="CollisionShape3D" parent="Private office north wall"]
+[node name="Collision" type="CollisionShape3D" parent="Private office north wall 3"]
 shape = SubResource("Shape31")
 
-[node name="Private office north wall" type="StaticBody3D" parent="."]
+[node name="Private office north wall 4" type="StaticBody3D" parent="."]
 position = Vector3(17.1, 2.1, -11.9)
 
-[node name="Mesh" type="MeshInstance3D" parent="Private office north wall"]
+[node name="Mesh" type="MeshInstance3D" parent="Private office north wall 4"]
 mesh = SubResource("Mesh32")
 material_override = SubResource("WallMat")
 
-[node name="Collision" type="CollisionShape3D" parent="Private office north wall"]
+[node name="Collision" type="CollisionShape3D" parent="Private office north wall 4"]
 shape = SubResource("Shape32")
 
-[node name="Private office floor" type="StaticBody3D" parent="."]
+[node name="Private office floor 3" type="StaticBody3D" parent="."]
 position = Vector3(22, -0.15, -7.4)
 
-[node name="Mesh" type="MeshInstance3D" parent="Private office floor"]
+[node name="Mesh" type="MeshInstance3D" parent="Private office floor 3"]
 mesh = SubResource("Mesh33")
 material_override = SubResource("FloorMat")
 
-[node name="Collision" type="CollisionShape3D" parent="Private office floor"]
+[node name="Collision" type="CollisionShape3D" parent="Private office floor 3"]
 shape = SubResource("Shape33")
 
-[node name="Private office west wall" type="StaticBody3D" parent="."]
+[node name="Private office west wall 3" type="StaticBody3D" parent="."]
 position = Vector3(19.4, 2.1, -7.4)
 
-[node name="Mesh" type="MeshInstance3D" parent="Private office west wall"]
+[node name="Mesh" type="MeshInstance3D" parent="Private office west wall 3"]
 mesh = SubResource("Mesh34")
 material_override = SubResource("WallMat")
 
-[node name="Collision" type="CollisionShape3D" parent="Private office west wall"]
+[node name="Collision" type="CollisionShape3D" parent="Private office west wall 3"]
 shape = SubResource("Shape34")
 
-[node name="Private office east wall" type="StaticBody3D" parent="."]
+[node name="Private office east wall 3" type="StaticBody3D" parent="."]
 position = Vector3(24.6, 2.1, -7.4)
 
-[node name="Mesh" type="MeshInstance3D" parent="Private office east wall"]
+[node name="Mesh" type="MeshInstance3D" parent="Private office east wall 3"]
 mesh = SubResource("Mesh35")
 material_override = SubResource("WallMat")
 
-[node name="Collision" type="CollisionShape3D" parent="Private office east wall"]
+[node name="Collision" type="CollisionShape3D" parent="Private office east wall 3"]
 shape = SubResource("Shape35")
 
-[node name="Private office south wall" type="StaticBody3D" parent="."]
+[node name="Private office south wall 3" type="StaticBody3D" parent="."]
 position = Vector3(22, 2.1, -2.9000000000000004)
 
-[node name="Mesh" type="MeshInstance3D" parent="Private office south wall"]
+[node name="Mesh" type="MeshInstance3D" parent="Private office south wall 3"]
 mesh = SubResource("Mesh36")
 material_override = SubResource("WallMat")
 
-[node name="Collision" type="CollisionShape3D" parent="Private office south wall"]
+[node name="Collision" type="CollisionShape3D" parent="Private office south wall 3"]
 shape = SubResource("Shape36")
 
-[node name="Private office north wall" type="StaticBody3D" parent="."]
+[node name="Private office north wall 5" type="StaticBody3D" parent="."]
 position = Vector3(19.9, 2.1, -11.9)
 
-[node name="Mesh" type="MeshInstance3D" parent="Private office north wall"]
+[node name="Mesh" type="MeshInstance3D" parent="Private office north wall 5"]
 mesh = SubResource("Mesh37")
 material_override = SubResource("WallMat")
 
-[node name="Collision" type="CollisionShape3D" parent="Private office north wall"]
+[node name="Collision" type="CollisionShape3D" parent="Private office north wall 5"]
 shape = SubResource("Shape37")
 
-[node name="Private office north wall" type="StaticBody3D" parent="."]
+[node name="Private office north wall 6" type="StaticBody3D" parent="."]
 position = Vector3(24.1, 2.1, -11.9)
 
-[node name="Mesh" type="MeshInstance3D" parent="Private office north wall"]
+[node name="Mesh" type="MeshInstance3D" parent="Private office north wall 6"]
 mesh = SubResource("Mesh38")
 material_override = SubResource("WallMat")
 
-[node name="Collision" type="CollisionShape3D" parent="Private office north wall"]
+[node name="Collision" type="CollisionShape3D" parent="Private office north wall 6"]
 shape = SubResource("Shape38")
 
 [node name="East north corridor floor" type="StaticBody3D" parent="."]
@@ -924,14 +924,14 @@ material_override = SubResource("WallMat")
 [node name="Collision" type="CollisionShape3D" parent="West north corridor west wall"]
 shape = SubResource("Shape43")
 
-[node name="West north corridor west wall" type="StaticBody3D" parent="."]
+[node name="West north corridor west wall 2" type="StaticBody3D" parent="."]
 position = Vector3(-44.1, 2.1, -16.75)
 
-[node name="Mesh" type="MeshInstance3D" parent="West north corridor west wall"]
+[node name="Mesh" type="MeshInstance3D" parent="West north corridor west wall 2"]
 mesh = SubResource("Mesh44")
 material_override = SubResource("WallMat")
 
-[node name="Collision" type="CollisionShape3D" parent="West north corridor west wall"]
+[node name="Collision" type="CollisionShape3D" parent="West north corridor west wall 2"]
 shape = SubResource("Shape44")
 
 [node name="West north corridor east wall" type="StaticBody3D" parent="."]
@@ -1014,14 +1014,14 @@ material_override = SubResource("WallMat")
 [node name="Collision" type="CollisionShape3D" parent="Cafeteria east wall"]
 shape = SubResource("Shape52")
 
-[node name="Cafeteria east wall" type="StaticBody3D" parent="."]
+[node name="Cafeteria east wall 2" type="StaticBody3D" parent="."]
 position = Vector3(-48, 2.1, -11.7)
 
-[node name="Mesh" type="MeshInstance3D" parent="Cafeteria east wall"]
+[node name="Mesh" type="MeshInstance3D" parent="Cafeteria east wall 2"]
 mesh = SubResource("Mesh53")
 material_override = SubResource("WallMat")
 
-[node name="Collision" type="CollisionShape3D" parent="Cafeteria east wall"]
+[node name="Collision" type="CollisionShape3D" parent="Cafeteria east wall 2"]
 shape = SubResource("Shape53")
 
 [node name="Cafeteria south wall" type="StaticBody3D" parent="."]
@@ -1084,14 +1084,14 @@ material_override = SubResource("WallMat")
 [node name="Collision" type="CollisionShape3D" parent="Archive west wall"]
 shape = SubResource("Shape59")
 
-[node name="Archive west wall" type="StaticBody3D" parent="."]
+[node name="Archive west wall 2" type="StaticBody3D" parent="."]
 position = Vector3(50, 2.1, -7.6)
 
-[node name="Mesh" type="MeshInstance3D" parent="Archive west wall"]
+[node name="Mesh" type="MeshInstance3D" parent="Archive west wall 2"]
 mesh = SubResource("Mesh60")
 material_override = SubResource("WallMat")
 
-[node name="Collision" type="CollisionShape3D" parent="Archive west wall"]
+[node name="Collision" type="CollisionShape3D" parent="Archive west wall 2"]
 shape = SubResource("Shape60")
 
 [node name="Archive east wall" type="StaticBody3D" parent="."]
@@ -1164,14 +1164,14 @@ material_override = SubResource("WallMat")
 [node name="Collision" type="CollisionShape3D" parent="South corridor east wall"]
 shape = SubResource("Shape67")
 
-[node name="South corridor east wall" type="StaticBody3D" parent="."]
+[node name="South corridor east wall 2" type="StaticBody3D" parent="."]
 position = Vector3(-7.9, 2.1, 14.75)
 
-[node name="Mesh" type="MeshInstance3D" parent="South corridor east wall"]
+[node name="Mesh" type="MeshInstance3D" parent="South corridor east wall 2"]
 mesh = SubResource("Mesh68")
 material_override = SubResource("WallMat")
 
-[node name="Collision" type="CollisionShape3D" parent="South corridor east wall"]
+[node name="Collision" type="CollisionShape3D" parent="South corridor east wall 2"]
 shape = SubResource("Shape68")
 
 [node name="South corridor east wall lower" type="StaticBody3D" parent="."]
@@ -1214,14 +1214,14 @@ material_override = SubResource("WallMat")
 [node name="Collision" type="CollisionShape3D" parent="Security room west wall"]
 shape = SubResource("Shape72")
 
-[node name="Security room west wall" type="StaticBody3D" parent="."]
+[node name="Security room west wall 2" type="StaticBody3D" parent="."]
 position = Vector3(-7.8, 2.1, 14.5)
 
-[node name="Mesh" type="MeshInstance3D" parent="Security room west wall"]
+[node name="Mesh" type="MeshInstance3D" parent="Security room west wall 2"]
 mesh = SubResource("Mesh73")
 material_override = SubResource("WallMat")
 
-[node name="Collision" type="CollisionShape3D" parent="Security room west wall"]
+[node name="Collision" type="CollisionShape3D" parent="Security room west wall 2"]
 shape = SubResource("Shape73")
 
 [node name="Security room north wall" type="StaticBody3D" parent="."]
@@ -1254,14 +1254,14 @@ material_override = SubResource("WallMat")
 [node name="Collision" type="CollisionShape3D" parent="Security checkpoint barrier"]
 shape = SubResource("Shape76")
 
-[node name="Security checkpoint barrier" type="StaticBody3D" parent="."]
+[node name="Security checkpoint barrier 2" type="StaticBody3D" parent="."]
 position = Vector3(-8.350000000000001, 2.1, 21)
 
-[node name="Mesh" type="MeshInstance3D" parent="Security checkpoint barrier"]
+[node name="Mesh" type="MeshInstance3D" parent="Security checkpoint barrier 2"]
 mesh = SubResource("Mesh77")
 material_override = SubResource("WallMat")
 
-[node name="Collision" type="CollisionShape3D" parent="Security checkpoint barrier"]
+[node name="Collision" type="CollisionShape3D" parent="Security checkpoint barrier 2"]
 shape = SubResource("Shape77")
 
 [node name="Exit passage floor" type="StaticBody3D" parent="."]
