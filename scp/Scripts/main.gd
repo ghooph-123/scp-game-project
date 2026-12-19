@@ -292,9 +292,9 @@ func _build_vertical_corridor(label: String, x: float, z_start: float, z_end: fl
 func _build_cafeteria() -> void:
 	# Large room directly off the central corridor's south side, west of the office.
 	var x := -28.0
-	var z := -7.0
+	var z := -2.0
 	var w := 18.0
-	var d := 18.0
+	var d := 20.0
 	_room_floor_ceiling(Vector3(x, 0, z), w, d)
 	_wall_z("Cafeteria west wall", x - w * 0.5, z - d * 0.5, z + d * 0.5)
 	_wall_z("Cafeteria east wall", x + w * 0.5, z - d * 0.5, z + d * 0.5)
@@ -308,7 +308,7 @@ func _build_cafeteria() -> void:
 		for pz in [z + 1.9, z + 4.1]:
 			_box("Cafeteria chair seat", Vector3(0.72, 0.15, 0.72), Vector3(px, 0.48, pz), dark_mat)
 			_box("Cafeteria chair back", Vector3(0.72, 0.8, 0.12), Vector3(px, 0.9, pz + 0.3), dark_mat)
-	_box("Cafeteria serving counter", Vector3(5.5, 1.0, 0.85), Vector3(-28.0, 0.5, -12.0), trim_mat)
+	_box("Cafeteria serving counter", Vector3(5.5, 1.0, 0.85), Vector3(-28.0, 0.5, z + 7.0), trim_mat)
 	_box("Cafeteria ceiling light", Vector3(5.0, 0.12, 0.9), Vector3(x, 3.82, z), dark_mat, false)
 	_box("Cafeteria diffuser", Vector3(4.5, 0.035, 0.65), Vector3(x, 3.74, z), light_mat, false)
 	_light(Vector3(x, 3.3, z), 1.5, 11.0)
@@ -329,7 +329,7 @@ func _build_archive() -> void:
 	var w := 20.0
 	var d := 22.0
 	_room_floor_ceiling(Vector3(x, 0, z), w, d)
-	_wall_z("Archive west wall", x - w * 0.5, z - d * 0.5, z + d * 0.5)
+	_wall_z_gaps("Archive west wall", x - w * 0.5, z - d * 0.5, z + d * 0.5, [Vector2(z, 3.6)])
 	_wall_z("Archive east wall", x + w * 0.5, z - d * 0.5, z + d * 0.5)
 	_wall_x("Archive north wall", x - w * 0.5, x + w * 0.5, z - d * 0.5)
 	_wall_x("Archive south wall", x - w * 0.5, x + w * 0.5, z + d * 0.5)
