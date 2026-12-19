@@ -344,7 +344,7 @@ func _build_archive() -> void:
 			for level in [0.55, 1.25, 1.95, 2.65]:
 				_box("Archive shelf", Vector3(3.35, 0.07, 0.72), Vector3(sx, level, sz), metal_mat)
 				for k in range(5):
-					var book_x := sx - 1.35 + float(k) * 0.65
+					var book_x: float = float(sx) - 1.35 + float(k) * 0.65
 					_box("Archive document binder", Vector3(0.48, 0.48, 0.52), Vector3(book_x, level + 0.27, sz), _mat(Color(0.22 + 0.025 * float(k), 0.20, 0.16), 0.9))
 	for lx in [54.0, 61.0, 68.0]:
 		_light(Vector3(lx, 3.35, -14.0), 0.75, 7.0)
