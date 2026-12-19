@@ -241,15 +241,14 @@ func _build_central_corridor() -> void:
 	var length := MAIN_X_MAX - MAIN_X_MIN
 	_box("Central corridor floor", Vector3(length, 0.3, HALL_W), Vector3(0, -0.15, MAIN_Z), floor_mat)
 	_box("Central corridor ceiling", Vector3(length, 0.3, HALL_W), Vector3(0, WALL_H, MAIN_Z), ceiling_mat)
-	_wall_z("Central corridor north wall", MAIN_X_MIN, MAIN_Z - HALL_W * 0.5, MAIN_Z + HALL_W * 0.5)
-	_wall_z("Central corridor south wall", MAIN_X_MAX, MAIN_Z - HALL_W * 0.5, MAIN_Z + HALL_W * 0.5)
+	_wall_z("Central corridor west end wall", MAIN_X_MIN, MAIN_Z - HALL_W * 0.5, MAIN_Z + HALL_W * 0.5)
 	_wall_x_gaps("Central corridor north wall", MAIN_X_MIN, MAIN_X_MAX, MAIN_Z - HALL_W * 0.5, [Vector2(-42.0, 4.4), Vector2(15.0, 4.4)])
 	_wall_x_gaps("Central corridor south wall", MAIN_X_MIN, MAIN_X_MAX, MAIN_Z + HALL_W * 0.5, [Vector2(-28.0, 4.4), Vector2(-10.0, 4.4), Vector2(0.0, 3.2), Vector2(8.0, 3.2), Vector2(15.0, 3.2), Vector2(22.0, 3.2)])
 	# Office-to-corridor connector, aligned with the office's north door.
-	_box("Office connector floor", Vector3(1.25, 0.3, 9.6), Vector3(0, -0.15, -7.2), floor_mat)
-	_box("Office connector ceiling", Vector3(1.25, 0.3, 9.6), Vector3(0, WALL_H, -7.2), ceiling_mat)
-	_wall_z("Office connector west wall", -0.625, -12.0, -2.4)
-	_wall_z("Office connector east wall", 0.625, -12.0, -2.4)
+	_box("Office connector floor", Vector3(3.2, 0.3, 9.6), Vector3(0, -0.15, -7.2), floor_mat)
+	_box("Office connector ceiling", Vector3(3.2, 0.3, 9.6), Vector3(0, WALL_H, -7.2), ceiling_mat)
+	_wall_z("Office connector west wall", -1.6, -12.0, -2.4)
+	_wall_z("Office connector east wall", 1.6, -12.0, -2.4)
 	for x in [-35.0, -22.0, -8.0, 7.0, 29.0, 42.0]:
 		_box("Corridor light housing", Vector3(2.5, 0.12, 0.8), Vector3(x, 3.82, MAIN_Z), dark_mat, false)
 		_box("Corridor light diffuser", Vector3(2.2, 0.035, 0.55), Vector3(x, 3.74, MAIN_Z), light_mat, false)
@@ -298,31 +297,33 @@ func _build_vertical_corridor(label: String, x: float, z_start: float, z_end: fl
 		_light(Vector3(x, 3.35, float(z)), 0.95, 7.0)
 
 func _build_cafeteria() -> void:
-	# Cafeteria is on the WEST side of the facility, opposite the archive.
-	var x := -28.0
-	var z := -2.0
+	# Cafeteria is on the WEST end of the facility. The window faces west;
+	# the entrance is reached from the west-north corridor.
+	var x := -57.0
+	var z := MAIN_Z
 	var w := 18.0
-	var d := 20.0
+	var d := 16.0
 	_room_floor_ceiling(Vector3(x, 0, z), w, d)
-	_wall_z("Cafeteria east wall", x + w * 0.5, z - d * 0.5, z + d * 0.5)
-	# Five-metre floor-to-ceiling panoramic window in the outer west wall.
-	_wall_z_gaps("Cafeteria west wall", x - w * 0.5, z - d * 0.5, z + d * 0.5, [Vector2(z, 5.0)])
-	_box("Cafeteria panoramic glass", Vector3(0.10, 3.88, 5.0), Vector3(x - w * 0.5 + 0.04, 1.96, z), glass_mat, false)
-	# Restrained metal framing, without breaking the broad view.
-	for wz in [z - 2.5, z + 2.5]:
-		_box("Panoramic window edge frame", Vector3(0.16, 3.95, 0.12), Vector3(x - w * 0.5 + 0.12, 1.98, wz), dark_mat)
-	_wall_x_gaps("Cafeteria north wall", x - w * 0.5, x + w * 0.5, z - d * 0.5, [Vector2(x, 3.6)])
+	_wall_z("Cafeteria west wall", x - w * 0.5, z - d * 0.5, z + d * 0.5)
+	_wall_z_gaps("Cafeteria panoramic west wall", x - w * 0.5, z - d * 0.5, z + d * 0.5, [Vector2(z, 5.0)])
+	_box("Cafeteria panoramic glass", Vector3(0.10, 3.92, 5.0), Vector3(x - w * 0.5 + 0.04, 1.96, z), glass_mat, true)
+	_wall_x("Cafeteria north wall", x - w * 0.5, x + w * 0.5, z - d * 0.5)
+	_wall_z_gaps("Cafeteria east wall", x + w * 0.5, z - d * 0.5, z + d * 0.5, [Vector2(z - 5.0, 3.2)])
+	_door_frame(Vector3(x + w * 0.5, 0, z - 5.0), 3.2, 2.9, 0.24, true, false)
 	_wall_x("Cafeteria south wall", x - w * 0.5, x + w * 0.5, z + d * 0.5)
-	_door_frame(Vector3(x, 0, z - d * 0.5), 3.6, 2.9, 0.24)
-	# Warm timber tables, teal seats and a practical serving counter.
-	for px in [-33.0, -28.0, -23.0]:
-		_box("Cafeteria dining table", Vector3(3.0, 0.12, 1.35), Vector3(px, 0.78, z + 3.0), wood_mat)
-		_box("Cafeteria table pedestal", Vector3(0.22, 0.68, 0.22), Vector3(px, 0.38, z + 3.0), dark_mat)
-		for pz in [z + 1.9, z + 4.1]:
+	# Short, broad connector from the cafeteria entrance to the west-north corridor.
+	_box("Cafeteria connector floor", Vector3(4.0, 0.3, 3.2), Vector3(-46.0, -0.15, z - 5.0), floor_mat)
+	_box("Cafeteria connector ceiling", Vector3(4.0, 0.3, 3.2), Vector3(-46.0, WALL_H, z - 5.0), ceiling_mat)
+	_wall_z("Cafeteria connector north wall", -46.0, z - 6.6, z - 3.4)
+	_wall_z("Cafeteria connector south wall", -46.0, z - 6.6, z - 3.4)
+	for px in [-62.0, -57.0, -52.0]:
+		_box("Cafeteria dining table", Vector3(3.0, 0.12, 1.35), Vector3(px, 0.78, z + 2.5), wood_mat)
+		_box("Cafeteria table pedestal", Vector3(0.22, 0.68, 0.22), Vector3(px, 0.38, z + 2.5), dark_mat)
+		for pz in [z + 1.4, z + 3.6]:
 			_box("Cafeteria chair seat", Vector3(0.72, 0.15, 0.72), Vector3(px, 0.48, pz), upholstery_mat)
 			_box("Cafeteria chair back", Vector3(0.72, 0.8, 0.12), Vector3(px, 0.9, pz + 0.3), upholstery_mat)
-	_box("Cafeteria serving counter", Vector3(5.5, 1.0, 0.85), Vector3(-28.0, 0.5, z + 7.0), accent_mat)
-	_box("Cafeteria counter top", Vector3(5.65, 0.10, 0.95), Vector3(-28.0, 1.05, z + 7.0), wood_mat)
+	_box("Cafeteria serving counter", Vector3(5.5, 1.0, 0.85), Vector3(-57.0, 0.5, z + 6.0), accent_mat)
+	_box("Cafeteria counter top", Vector3(5.65, 0.10, 0.95), Vector3(-57.0, 1.05, z + 6.0), wood_mat)
 	_box("Cafeteria ceiling light", Vector3(5.0, 0.12, 0.9), Vector3(x, 3.82, z), dark_mat, false)
 	_box("Cafeteria diffuser", Vector3(4.5, 0.035, 0.65), Vector3(x, 3.74, z), light_mat, false)
 	_light(Vector3(x, 3.3, z), 1.55, 12.0)
@@ -330,10 +331,9 @@ func _build_cafeteria() -> void:
 
 func _glass() -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
-	m.albedo_color = Color(0.18, 0.25, 0.28, 0.38)
-	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	m.roughness = 0.22
-	m.metallic = 0.25
+	m.albedo_color = Color(0.10, 0.22, 0.24)
+	m.roughness = 0.18
+	m.metallic = 0.45
 	return m
 
 func _build_archive() -> void:
