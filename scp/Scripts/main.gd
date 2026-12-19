@@ -34,6 +34,10 @@ var dark_mat: StandardMaterial3D
 var metal_mat: StandardMaterial3D
 var trim_mat: StandardMaterial3D
 var light_mat: StandardMaterial3D
+var accent_mat: StandardMaterial3D
+var wood_mat: StandardMaterial3D
+var upholstery_mat: StandardMaterial3D
+var glass_mat: StandardMaterial3D
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -64,13 +68,17 @@ func _add_key(action: String, key: Key) -> void:
 	InputMap.action_add_event(action, event)
 
 func _create_materials() -> void:
-	wall_mat = _mat(Color(0.39, 0.41, 0.41), 0.86)
-	floor_mat = _mat(Color(0.16, 0.18, 0.18), 0.92)
-	ceiling_mat = _mat(Color(0.27, 0.29, 0.29), 0.9)
-	dark_mat = _mat(Color(0.035, 0.045, 0.05), 0.62)
-	metal_mat = _mat(Color(0.22, 0.25, 0.26), 0.48)
-	trim_mat = _mat(Color(0.10, 0.13, 0.14), 0.55)
-	light_mat = _emission(Color(0.72, 0.80, 0.84))
+	wall_mat = _mat(Color(0.48, 0.51, 0.50), 0.88)
+	floor_mat = _mat(Color(0.20, 0.23, 0.24), 0.82)
+	ceiling_mat = _mat(Color(0.34, 0.37, 0.37), 0.9)
+	dark_mat = _mat(Color(0.045, 0.060, 0.065), 0.58)
+	metal_mat = _mat(Color(0.30, 0.34, 0.35), 0.42)
+	trim_mat = _mat(Color(0.085, 0.12, 0.13), 0.5)
+	light_mat = _emission(Color(0.92, 0.78, 0.55))
+	accent_mat = _mat(Color(0.12, 0.34, 0.34), 0.55)
+	wood_mat = _mat(Color(0.32, 0.20, 0.12), 0.72)
+	upholstery_mat = _mat(Color(0.20, 0.29, 0.30), 0.9)
+	glass_mat = _glass()
 
 func _mat(color: Color, roughness: float) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
@@ -91,19 +99,15 @@ func _build_environment() -> void:
 	env.background_mode = Environment.BG_COLOR
 	env.background_color = Color(0.018, 0.025, 0.03)
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.55, 0.60, 0.64)
-	env.ambient_light_energy = 0.34
+	env.ambient_light_color = Color(0.72, 0.75, 0.70)
+	env.ambient_light_energy = 0.55
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	env.ssao_enabled = true
 	env.ssao_radius = 1.5
 	env.ssao_intensity = 0.8
 	env.glow_enabled = true
 	env.glow_intensity = 0.16
-	env.fog_enabled = true
-	env.fog_light_color = Color(0.22, 0.26, 0.29)
-	env.fog_density = 0.012
-	env.fog_depth_begin = 18.0
-	env.fog_depth_end = 95.0
+	env.fog_enabled = false
 	world.environment = env
 	add_child(world)
 
@@ -130,8 +134,8 @@ func _box(label: String, size: Vector3, pos: Vector3, material: Material, solid 
 func _light(pos: Vector3, energy := 1.15, range_value := 8.0) -> void:
 	var l := OmniLight3D.new()
 	l.position = pos
-	l.light_color = Color(0.82, 0.88, 0.91)
-	l.light_energy = energy
+	l.light_color = Color(1.0, 0.88, 0.70)
+	l.light_energy = energy * 1.12
 	l.omni_range = range_value
 	l.shadow_enabled = false
 	add_child(l)
@@ -200,34 +204,38 @@ func _build_first_location() -> void:
 
 func _build_player_office() -> void:
 	var c := Vector3(0, 0, 0)
-	_room_floor_ceiling(c, 14.0, 18.0)
-	_wall_z("Office west wall", -7.0, -9.0, 9.0)
-	_wall_z("Office east wall", 7.0, -9.0, 9.0)
-	_wall_x("Office south wall", -7.0, 7.0, 9.0)
-	_wall_x_gaps("Office north wall", -7.0, 7.0, -9.0, [Vector2(0, 3.2)])
-	_door_frame(Vector3(0, 0, -9.0), 3.2, 2.85, 0.25, false, false)
-	# Work desk and computer, placed near the south end of the east wall.
-	_box("Office desk top", Vector3(2.4, 0.12, 1.0), Vector3(5.35, 0.78, 4.8), metal_mat)
-	_box("Office desk pedestal", Vector3(0.42, 0.68, 0.82), Vector3(4.55, 0.34, 4.8), dark_mat)
-	_box("Office monitor", Vector3(0.95, 0.62, 0.10), Vector3(5.25, 1.18, 4.55), dark_mat)
-	_box("Monitor screen", Vector3(0.82, 0.48, 0.025), Vector3(5.25, 1.19, 4.49), _emission(Color(0.12, 0.22, 0.24)), false)
-	_box("Office keyboard", Vector3(0.72, 0.035, 0.26), Vector3(5.25, 0.87, 5.05), dark_mat, false)
-	# Filing cabinet north of the desk.
+	# Compact employee office: approximately 4.4 x 4.8 metres.
+	_room_floor_ceiling(c, 4.4, 4.8)
+	_wall_z("Office west wall", -2.2, -2.4, 2.4)
+	_wall_z("Office east wall", 2.2, -2.4, 2.4)
+	_wall_x("Office south wall", -2.2, 2.2, 2.4)
+	_wall_x_gaps("Office north wall", -2.2, 2.2, -2.4, [Vector2(0, 1.25)])
+	_door_frame(Vector3(0, 0, -2.4), 1.25, 2.55, 0.22, false, false)
+	# Desk is aligned lengthwise against the east wall.
+	_box("Office desk top", Vector3(0.82, 0.12, 1.75), Vector3(1.62, 0.78, 0.75), wood_mat)
+	_box("Office desk pedestal", Vector3(0.58, 0.68, 0.62), Vector3(1.45, 0.34, 0.15), dark_mat)
+	_box("Office monitor", Vector3(0.10, 0.58, 0.82), Vector3(1.35, 1.18, 0.55), dark_mat)
+	_box("Monitor screen", Vector3(0.025, 0.45, 0.70), Vector3(1.29, 1.19, 0.55), _emission(Color(0.12, 0.34, 0.32)), false)
+	_box("Office keyboard", Vector3(0.28, 0.035, 0.55), Vector3(1.18, 0.87, 1.05), dark_mat, false)
+	# Small filing cabinet and compact visitor corner.
+	_box("Document cabinet", Vector3(0.55, 1.25, 0.65), Vector3(-1.72, 0.63, -1.35), metal_mat)
 	for i in range(3):
-		_box("Document cabinet", Vector3(1.05, 0.72, 0.72), Vector3(5.95, 0.38 + i * 0.72, 1.0), metal_mat)
-		_box("Cabinet drawer pull", Vector3(0.42, 0.035, 0.025), Vector3(5.95, 0.55 + i * 0.72, 0.62), dark_mat, false)
-	# Small table, two chairs and wall-mounted television.
-	_box("Office coffee table", Vector3(1.65, 0.12, 0.9), Vector3(-4.1, 0.55, 0.0), trim_mat)
-	_box("Office coffee table leg", Vector3(0.12, 0.52, 0.12), Vector3(-4.1, 0.26, 0.0), dark_mat)
-	for z in [-1.25, 1.25]:
-		_box("Office visitor chair seat", Vector3(0.75, 0.16, 0.72), Vector3(-4.1, 0.52, z), dark_mat)
-		_box("Office visitor chair back", Vector3(0.75, 0.82, 0.12), Vector3(-4.1, 0.98, z + (0.32 if z < 0 else -0.32)), dark_mat)
-	_box("Wall television", Vector3(2.0, 1.15, 0.12), Vector3(-6.72, 2.45, 0.0), dark_mat)
-	_box("Television screen", Vector3(1.82, 0.97, 0.025), Vector3(-6.64, 2.45, 0.0), _emission(Color(0.055, 0.075, 0.08)), false)
-	_box("Office ceiling light", Vector3(2.8, 0.10, 0.65), Vector3(0, 3.85, 0), dark_mat, false)
-	_box("Office ceiling diffuser", Vector3(2.5, 0.035, 0.42), Vector3(0, 3.78, 0), light_mat, false)
-	_light(Vector3(0, 3.35, 0), 1.25, 9.0)
-	_add_sign("PERSONNEL OFFICE  /  01", Vector3(0, 3.05, -8.78), 0.12)
+		_box("Cabinet drawer pull", Vector3(0.025, 0.035, 0.30), Vector3(-1.42, 0.35 + float(i) * 0.36, -1.35), dark_mat, false)
+	_box("Office coffee table top", Vector3(1.05, 0.10, 0.72), Vector3(-0.95, 0.58, 0.95), wood_mat)
+	for leg_x in [-1.38, -0.52]:
+		for leg_z in [0.68, 1.22]:
+			_box("Coffee table leg", Vector3(0.09, 0.54, 0.09), Vector3(leg_x, 0.27, leg_z), dark_mat)
+	# Two upholstered visitor chairs with solid collision bodies.
+	for chair_z in [0.05, 1.85]:
+		_box("Office visitor chair seat", Vector3(0.72, 0.18, 0.68), Vector3(-1.0, 0.52, chair_z), upholstery_mat)
+		_box("Office visitor chair back", Vector3(0.72, 0.78, 0.14), Vector3(-1.0, 0.98, chair_z - 0.27), upholstery_mat)
+	_box("Wall television", Vector3(0.10, 0.82, 1.45), Vector3(-2.04, 2.35, 0.1), dark_mat)
+	_box("Television screen", Vector3(0.025, 0.68, 1.28), Vector3(-1.98, 2.35, 0.1), _emission(Color(0.055, 0.12, 0.13)), false)
+	_box("Office accent wall panel", Vector3(0.08, 2.7, 1.9), Vector3(-2.02, 1.75, -1.35), accent_mat, false)
+	_box("Office ceiling light", Vector3(1.8, 0.10, 0.55), Vector3(0, 3.85, 0), dark_mat, false)
+	_box("Office ceiling diffuser", Vector3(1.55, 0.035, 0.38), Vector3(0, 3.78, 0), light_mat, false)
+	_light(Vector3(0, 3.35, 0), 1.15, 7.0)
+	_add_sign("PERSONNEL OFFICE  /  01", Vector3(0, 2.95, -2.18), 0.09)
 
 func _build_central_corridor() -> void:
 	var length := MAIN_X_MAX - MAIN_X_MIN
@@ -238,10 +246,10 @@ func _build_central_corridor() -> void:
 	_wall_x_gaps("Central corridor north wall", MAIN_X_MIN, MAIN_X_MAX, MAIN_Z - HALL_W * 0.5, [Vector2(-42.0, 4.4), Vector2(15.0, 4.4)])
 	_wall_x_gaps("Central corridor south wall", MAIN_X_MIN, MAIN_X_MAX, MAIN_Z + HALL_W * 0.5, [Vector2(-28.0, 4.4), Vector2(-10.0, 4.4), Vector2(0.0, 3.2), Vector2(8.0, 3.2), Vector2(15.0, 3.2), Vector2(22.0, 3.2)])
 	# Office-to-corridor connector, aligned with the office's north door.
-	_box("Office connector floor", Vector3(3.2, 0.3, 3.0), Vector3(0, -0.15, -10.5), floor_mat)
-	_box("Office connector ceiling", Vector3(3.2, 0.3, 3.0), Vector3(0, WALL_H, -10.5), ceiling_mat)
-	_wall_z("Office connector west wall", -1.6, -12.0, -9.0)
-	_wall_z("Office connector east wall", 1.6, -12.0, -9.0)
+	_box("Office connector floor", Vector3(1.25, 0.3, 9.6), Vector3(0, -0.15, -7.2), floor_mat)
+	_box("Office connector ceiling", Vector3(1.25, 0.3, 9.6), Vector3(0, WALL_H, -7.2), ceiling_mat)
+	_wall_z("Office connector west wall", -0.625, -12.0, -2.4)
+	_wall_z("Office connector east wall", 0.625, -12.0, -2.4)
 	for x in [-35.0, -22.0, -8.0, 7.0, 29.0, 42.0]:
 		_box("Corridor light housing", Vector3(2.5, 0.12, 0.8), Vector3(x, 3.82, MAIN_Z), dark_mat, false)
 		_box("Corridor light diffuser", Vector3(2.2, 0.035, 0.55), Vector3(x, 3.74, MAIN_Z), light_mat, false)
@@ -290,28 +298,34 @@ func _build_vertical_corridor(label: String, x: float, z_start: float, z_end: fl
 		_light(Vector3(x, 3.35, float(z)), 0.95, 7.0)
 
 func _build_cafeteria() -> void:
-	# Large room directly off the central corridor's south side, west of the office.
+	# Cafeteria is on the WEST side of the facility, opposite the archive.
 	var x := -28.0
 	var z := -2.0
 	var w := 18.0
 	var d := 20.0
 	_room_floor_ceiling(Vector3(x, 0, z), w, d)
-	_wall_z("Cafeteria west wall", x - w * 0.5, z - d * 0.5, z + d * 0.5)
 	_wall_z("Cafeteria east wall", x + w * 0.5, z - d * 0.5, z + d * 0.5)
+	# Five-metre floor-to-ceiling panoramic window in the outer west wall.
+	_wall_z_gaps("Cafeteria west wall", x - w * 0.5, z - d * 0.5, z + d * 0.5, [Vector2(z, 5.0)])
+	_box("Cafeteria panoramic glass", Vector3(0.10, 3.88, 5.0), Vector3(x - w * 0.5 + 0.04, 1.96, z), glass_mat, false)
+	# Restrained metal framing, without breaking the broad view.
+	for wz in [z - 2.5, z + 2.5]:
+		_box("Panoramic window edge frame", Vector3(0.16, 3.95, 0.12), Vector3(x - w * 0.5 + 0.12, 1.98, wz), dark_mat)
 	_wall_x_gaps("Cafeteria north wall", x - w * 0.5, x + w * 0.5, z - d * 0.5, [Vector2(x, 3.6)])
 	_wall_x("Cafeteria south wall", x - w * 0.5, x + w * 0.5, z + d * 0.5)
 	_door_frame(Vector3(x, 0, z - d * 0.5), 3.6, 2.9, 0.24)
-	# Panoramic window wall facing the outer side of the facility.
-	_box("Cafeteria panoramic glass", Vector3(0.10, 2.55, 11.5), Vector3(x - w * 0.5 + 0.08, 2.15, z + 0.2), _glass(), false)
+	# Warm timber tables, teal seats and a practical serving counter.
 	for px in [-33.0, -28.0, -23.0]:
-		_box("Cafeteria dining table", Vector3(3.0, 0.12, 1.35), Vector3(px, 0.78, z + 3.0), metal_mat)
+		_box("Cafeteria dining table", Vector3(3.0, 0.12, 1.35), Vector3(px, 0.78, z + 3.0), wood_mat)
+		_box("Cafeteria table pedestal", Vector3(0.22, 0.68, 0.22), Vector3(px, 0.38, z + 3.0), dark_mat)
 		for pz in [z + 1.9, z + 4.1]:
-			_box("Cafeteria chair seat", Vector3(0.72, 0.15, 0.72), Vector3(px, 0.48, pz), dark_mat)
-			_box("Cafeteria chair back", Vector3(0.72, 0.8, 0.12), Vector3(px, 0.9, pz + 0.3), dark_mat)
-	_box("Cafeteria serving counter", Vector3(5.5, 1.0, 0.85), Vector3(-28.0, 0.5, z + 7.0), trim_mat)
+			_box("Cafeteria chair seat", Vector3(0.72, 0.15, 0.72), Vector3(px, 0.48, pz), upholstery_mat)
+			_box("Cafeteria chair back", Vector3(0.72, 0.8, 0.12), Vector3(px, 0.9, pz + 0.3), upholstery_mat)
+	_box("Cafeteria serving counter", Vector3(5.5, 1.0, 0.85), Vector3(-28.0, 0.5, z + 7.0), accent_mat)
+	_box("Cafeteria counter top", Vector3(5.65, 0.10, 0.95), Vector3(-28.0, 1.05, z + 7.0), wood_mat)
 	_box("Cafeteria ceiling light", Vector3(5.0, 0.12, 0.9), Vector3(x, 3.82, z), dark_mat, false)
 	_box("Cafeteria diffuser", Vector3(4.5, 0.035, 0.65), Vector3(x, 3.74, z), light_mat, false)
-	_light(Vector3(x, 3.3, z), 1.5, 11.0)
+	_light(Vector3(x, 3.3, z), 1.55, 12.0)
 	_add_sign("STAFF CAFETERIA", Vector3(x, 3.05, z - d * 0.5 + 0.2), 0.14)
 
 func _glass() -> StandardMaterial3D:
@@ -351,7 +365,8 @@ func _build_archive() -> void:
 	_add_sign("CENTRAL RECORDS ARCHIVE", Vector3(60.0, 3.05, -24.0), 0.14)
 
 func _build_south_corridor_and_security() -> void:
-	# South branch is perpendicular to the central corridor: it runs strictly +Z.
+	# The south corridor runs straight south (+Z). The guard booth is on its LEFT
+	# when walking south: the east (+X) side of the corridor.
 	var x := -10.0
 	var z_start := MAIN_Z + 2.1
 	var z_end := 25.0
@@ -360,29 +375,40 @@ func _build_south_corridor_and_security() -> void:
 	_box("South corridor floor", Vector3(4.2, 0.3, length), Vector3(x, -0.15, center_z), floor_mat)
 	_box("South corridor ceiling", Vector3(4.2, 0.3, length), Vector3(x, WALL_H, center_z), ceiling_mat)
 	_wall_z("South corridor west wall", x - 2.1, z_start, z_end)
-	_wall_z("South corridor east wall", x + 2.1, z_start, z_end)
+	# East wall has a large observation window facing the security room.
+	_wall_z_gaps("South corridor east wall", x + 2.1, z_start, 17.0, [Vector2(10.0, 5.0)])
+	_wall_z("South corridor east wall lower section", x + 2.1, 17.0, z_end)
 	for z in [0.0, 9.0, 18.0]:
 		_light(Vector3(x, 3.35, z), 0.95, 7.0)
-	# Guard post at the southern end.
-	var gx := -10.0
-	var gz := 31.0
-	var gw := 16.0
-	var gd := 12.0
+	# Security room sits beside the corridor, not in the corridor.
+	var gx := -3.8
+	var gz := 10.0
+	var gw := 8.0
+	var gd := 13.0
 	_room_floor_ceiling(Vector3(gx, 0, gz), gw, gd)
-	_wall_z("Security post west wall", gx - gw * 0.5, gz - gd * 0.5, gz + gd * 0.5)
-	_wall_z("Security post east wall", gx + gw * 0.5, gz - gd * 0.5, gz + gd * 0.5)
-	_wall_x_gaps("Security post north wall", gx - gw * 0.5, gx + gw * 0.5, gz - gd * 0.5, [Vector2(gx, 4.0)])
-	_wall_x_gaps("Security post south wall", gx - gw * 0.5, gx + gw * 0.5, gz + gd * 0.5, [Vector2(gx, 3.8)])
-	_door_frame(Vector3(gx, 0, gz - gd * 0.5), 4.0, 2.9, 0.25)
-	_door_frame(Vector3(gx, 0, gz + gd * 0.5), 3.8, 3.1, 0.35, false, true, true)
-	_box("Security desk", Vector3(5.0, 0.16, 1.25), Vector3(gx, 0.92, gz - 1.2), dark_mat)
-	_box("Security desk front", Vector3(5.0, 0.85, 0.16), Vector3(gx, 0.45, gz - 0.62), trim_mat)
-	for sx in [-11.5, -10.0, -8.5]:
-		_box("Security monitor housing", Vector3(1.15, 0.82, 0.12), Vector3(sx, 1.62, gz - 1.45), dark_mat)
-		_box("Security monitor display", Vector3(1.0, 0.65, 0.025), Vector3(sx, 1.63, gz - 1.52), _emission(Color(0.07, 0.15, 0.16)), false)
-	_light(Vector3(gx, 3.35, gz), 1.2, 9.0)
-	_add_sign("SECURITY CHECKPOINT  /  EXIT CONTROL", Vector3(gx, 3.05, gz - gd * 0.5 + 0.2), 0.10)
-	_add_sign("EXIT  /  AUTHORIZED PERSONNEL ONLY", Vector3(gx, 3.05, gz + gd * 0.5 - 0.2), 0.09)
+	_wall_z("Security room east wall", gx + gw * 0.5, gz - gd * 0.5, gz + gd * 0.5)
+	_wall_z("Security room west wall", gx - gw * 0.5, gz - gd * 0.5, gz + gd * 0.5)
+	_wall_x("Security room north wall", gx - gw * 0.5, gx + gw * 0.5, gz - gd * 0.5)
+	_wall_x("Security room south wall", gx - gw * 0.5, gx + gw * 0.5, gz + gd * 0.5)
+	# Desk and monitors are behind the observation glass.
+	_box("Security desk", Vector3(5.4, 0.16, 1.15), Vector3(gx, 0.92, gz + 1.0), wood_mat)
+	_box("Security desk front", Vector3(5.4, 0.85, 0.16), Vector3(gx, 0.45, gz + 1.58), trim_mat)
+	for sx in [-5.2, -3.8, -2.4]:
+		_box("Security monitor housing", Vector3(1.15, 0.82, 0.12), Vector3(sx, 1.62, gz + 0.75), dark_mat)
+		_box("Security monitor display", Vector3(1.0, 0.65, 0.025), Vector3(sx, 1.63, gz + 0.68), _emission(Color(0.12, 0.30, 0.25)), false)
+	# Wide, low observation window in the wall facing the corridor.
+	_box("Security observation window", Vector3(0.10, 1.25, 4.8), Vector3(-7.82, 2.25, 10.0), glass_mat, false)
+	_box("Security window lower sill", Vector3(0.24, 0.18, 5.1), Vector3(-7.82, 1.55, 10.0), dark_mat)
+	_box("Security window upper frame", Vector3(0.20, 0.16, 5.1), Vector3(-7.82, 2.95, 10.0), dark_mat)
+	_light(Vector3(gx, 3.35, gz), 1.25, 9.0)
+	_add_sign("SECURITY CONTROL", Vector3(gx, 3.05, gz - gd * 0.5 + 0.2), 0.11)
+	# The checkpoint door is farther down the corridor, beyond the booth.
+	_wall_x_gaps("Security checkpoint barrier", x - 2.1, x + 2.1, 21.0, [Vector2(x, 2.4)])
+	_door_frame(Vector3(x, 0, 21.0), 2.4, 3.1, 0.32, false, true, true)
+	_add_sign("AUTHORIZED ACCESS ONLY", Vector3(x, 3.05, 20.7), 0.09)
+	# Short continuation beyond the checkpoint leads to the sealed zone transition.
+	_box("Exit passage floor", Vector3(4.2, 0.3, 4.0), Vector3(x, -0.15, 23.0), floor_mat)
+	_box("Exit passage ceiling", Vector3(4.2, 0.3, 4.0), Vector3(x, WALL_H, 23.0), ceiling_mat)
 
 func _add_sign(text_value: String, pos: Vector3, size_value: float) -> void:
 	var label := Label3D.new()
